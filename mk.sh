@@ -98,8 +98,58 @@ detect_ccache() {
 }
 
 # -----------------------------
-# vcpkg cache management
+# vcpkg management
 # -----------------------------
+
+ensure_vcpkg() {
+    if [[ -f "${VCPKG_ROOT}/vcpkg" || -f "${VCPKG_ROOT}/vcpkg.exe" ]]; then
+        return 0
+    fi
+
+    info "vcpkg not found at ${VCPKG_ROOT}. Starting automatic installation..."
+    
+    # Check if git is installed
+    if ! command -v git &>/dev/null; then
+        eprint "Error: git is required to clone vcpkg but was not found in PATH."
+        return 1
+    fi
+
+    # If VCPKG_ROOT exists but doesn't contain vcpkg, let's check if we can clone into it
+    if [[ -d "${VCPKG_ROOT}" ]]; then
+        if [[ -f "${VCPKG_ROOT}/bootstrap-vcpkg.sh" ]]; then
+            info "vcpkg directory exists and contains bootstrap-vcpkg.sh. Bootstrapping..."
+        else
+            warn "Directory ${VCPKG_ROOT} exists but is incomplete. Removing and re-cloning..."
+            rm -rf "${VCPKG_ROOT}"
+        fi
+    fi
+
+    if [[ ! -d "${VCPKG_ROOT}" ]]; then
+        local parent_dir
+        parent_dir=$(dirname "${VCPKG_ROOT}")
+        ensure_dir "${parent_dir}"
+
+        info "Cloning vcpkg into ${VCPKG_ROOT}..."
+        if ! git clone https://github.com/microsoft/vcpkg.git "${VCPKG_ROOT}"; then
+            eprint "Error: Failed to clone vcpkg repository."
+            return 1
+        fi
+    fi
+
+    info "Bootstrapping vcpkg..."
+    local bootstrap_script="${VCPKG_ROOT}/bootstrap-vcpkg.sh"
+    if [[ ! -f "${bootstrap_script}" ]]; then
+        eprint "Error: bootstrap-vcpkg.sh not found in ${VCPKG_ROOT}."
+        return 1
+    fi
+
+    if ! bash "${bootstrap_script}" -disableMetrics; then
+        eprint "Error: Failed to bootstrap vcpkg."
+        return 1
+    fi
+
+    info "vcpkg installed and bootstrapped successfully at ${VCPKG_ROOT}."
+}
 
 clean_vcpkg_all() {
     local build_dir="${1:-}"
@@ -334,8 +384,8 @@ main() {
         return 1
     fi
     
-    if [[ ! -f "${VCPKG_ROOT}/vcpkg" && ! -f "${VCPKG_ROOT}/vcpkg.exe" ]]; then
-        eprint "Error: vcpkg not found: ${VCPKG_ROOT}/vcpkg"
+    if ! ensure_vcpkg; then
+        eprint "Error: Failed to set up vcpkg."
         return 1
     fi
     

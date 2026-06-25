@@ -47,7 +47,29 @@ By running our local smoke test, you will spin up a mock C++ scheduler and clien
 
 ## 🚀 Quick Start (One-Click Build & Run)
 
-### 1. Environment Setup
+### 1. Prerequisites (系统依赖准备)
+
+Before building, please ensure your system has the standard development tools and package managers installed. While the build script `./mk.sh` will **automatically clone and bootstrap `vcpkg`** if it is missing, it **cannot** automatically install system-level packages (which require `sudo` privileges).
+
+Please run the appropriate command for your Linux distribution:
+
+* **For Ubuntu / Debian derivatives**:
+  ```bash
+  sudo apt-get update
+  sudo apt-get install -y git curl zip unzip tar g++ cmake build-essential perl libasan8 libubsan1
+  ```
+
+* **For Fedora / CentOS / RHEL derivatives**:
+  ```bash
+  sudo dnf install -y git curl zip unzip tar gcc-c++ cmake make perl-IPC-Cmd perl-FindBin perl-File-Compare perl-File-Copy libasan libubsan
+  ```
+
+> 💡 **First-time Installation Notes (初次安装注意事项)**:
+> 1. **Network Connectivity (网络要求)**: The first build will clone `vcpkg` from GitHub and download various third-party dependencies (such as `openssl`, `llama.cpp`, `yaml-cpp`, `fmt`). Ensure your machine has stable internet access.
+> 2. **Build Time (编译耗时)**: The initial build downloads and compiles all dependencies from source, which may take **5 to 15 minutes** depending on your CPU and network speed. Subsequent incremental builds will be extremely fast (under a few seconds).
+
+### 2. Environment Setup
+
 InferLoop uses a single file `profile/profile.sh` as the source of truth for build and runtime environment variables.
 
 Add the following to your `~/.bashrc` (replace `/path/to/inferloop` with your actual repository path):
@@ -56,8 +78,7 @@ echo 'source /path/to/inferloop/profile/profile.sh' >> ~/.bashrc
 source ~/.bashrc
 ```
 
-### 2. One-Click Build
-InferLoop is extremely lightweight and has minimal dependencies. It uses `vcpkg` for dependency management and `cmake` for building.
+### 3. One-Click Build
 
 To compile the release build:
 ```bash
@@ -65,13 +86,13 @@ To compile the release build:
 ```
 *The compiled binaries (`inferloop_server`, `inferloop_agent`) and libraries will be installed to `~/work/bin` and `~/work/lib`.*
 
-### 3. One-Click Smoke Run
+### 4. One-Click Smoke Run
 Run the local benchmarking suite to verify the closed-loop scheduler under a high-concurrency burst:
 ```bash
 ./scripts/smoke.sh
 ```
 
-### 4. Inspecting Benchmarking Results
+### 5. Inspecting Benchmarking Results
 Once the smoke run completes, you can inspect the detailed CSV results and logs under `~/work/smoke`:
 * **Client Results**: `~/work/smoke/results/mock_client_results.csv` (contains TTFT, E2E latency, and token counts for each request).
 * **Overload Results**: `~/work/smoke/results/mock_overload_results.csv` (shows preemption and recovery statistics under burst load).

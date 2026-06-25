@@ -132,3 +132,4 @@ papers/**/preprint/*.synctex.gz
 papers/**/preprint/*.toc
 papers/**/preprint/*.xdv
 papers/**/preprint/*.build.log
+.dbg/

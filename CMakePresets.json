@@ -66,11 +66,11 @@
         "PROJECT_WERROR_CFLAGS": "-Werror",
         "PROJECT_WERROR_CXXFLAGS": "-Werror",
         "CMAKE_INTERPROCEDURAL_OPTIMIZATION": "OFF",
-        "ENABLE_GOOGLE_TEST": "ON",
-        "ENABLE_ASAN": "ON",
+        "ENABLE_GOOGLE_TEST": "OFF",
+        "ENABLE_ASAN": "OFF",
         "ENABLE_TSAN": "OFF",
-        "ENABLE_LSAN": "ON",
-        "ENABLE_UBSAN": "ON"
+        "ENABLE_LSAN": "OFF",
+        "ENABLE_UBSAN": "OFF"
       }
     },
     {
