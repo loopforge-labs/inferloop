@@ -1,3 +1,6 @@
+// Copyright (C) 2026 InferLoopLabs
+// SPDX-License-Identifier: AGPL-3.0-only
+
 // RMSNorm CUDA kernel (TRT-LLM adapted, Apache-2.0).
 // Real implementation compiled only when INFERLOOP_HAS_CUDA_RUNTIME=1.
 // The stub in hw_ops.h returns false in mock mode so this file is never

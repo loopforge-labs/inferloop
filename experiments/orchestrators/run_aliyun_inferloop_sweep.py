@@ -372,12 +372,12 @@ set -euo pipefail
 cd {shlex.quote(work_root)}
 export WORK_ROOT={shlex.quote(work_root)}
 export WORK_DATA_ROOT={shlex.quote(work_root)}
-TRTLLM_LIBS="$HOME/workshop/.venv-trtllm312/lib/python3.12/site-packages/tensorrt_llm/libs"
-TRT_LIBS="$HOME/workshop/.venv-trtllm312/lib/python3.12/site-packages/tensorrt_libs"
-CUDA_LIBS="$HOME/workshop/.venv-trtllm312/lib/python3.12/site-packages/nvidia/cuda_runtime/lib"
-CUBLAS_LIBS="$HOME/workshop/.venv-trtllm312/lib/python3.12/site-packages/nvidia/cublas/lib"
-CUDNN_LIBS="$HOME/workshop/.venv-trtllm312/lib/python3.12/site-packages/nvidia/cudnn/lib"
-CU13_LIBS="$HOME/workshop/.venv-trtllm312/lib/python3.12/site-packages/nvidia/cu13/lib"
+TRTLLM_LIBS="$HOME/inferloop/.venv-trtllm312/lib/python3.12/site-packages/tensorrt_llm/libs"
+TRT_LIBS="$HOME/inferloop/.venv-trtllm312/lib/python3.12/site-packages/tensorrt_libs"
+CUDA_LIBS="$HOME/inferloop/.venv-trtllm312/lib/python3.12/site-packages/nvidia/cuda_runtime/lib"
+CUBLAS_LIBS="$HOME/inferloop/.venv-trtllm312/lib/python3.12/site-packages/nvidia/cublas/lib"
+CUDNN_LIBS="$HOME/inferloop/.venv-trtllm312/lib/python3.12/site-packages/nvidia/cudnn/lib"
+CU13_LIBS="$HOME/inferloop/.venv-trtllm312/lib/python3.12/site-packages/nvidia/cu13/lib"
 export INFERLOOP_TRTLLM_LIB_DIR="$TRTLLM_LIBS"
 export LD_LIBRARY_PATH={shlex.quote(work_root)}/lib:{shlex.quote(work_root)}/plugin:$TRTLLM_LIBS:$TRT_LIBS:$CUDA_LIBS:$CUBLAS_LIBS:$CUDNN_LIBS:$CU13_LIBS:${{LD_LIBRARY_PATH:-}}
 {extra_env_exports}
@@ -633,9 +633,9 @@ def main() -> int:
     parser.add_argument("--agent-host", default="", help="Public SSH host for agent/client machine (defaults to server-host).")
     parser.add_argument("--server-private-ip", default="127.0.0.1", help="IP that the agent uses to reach the GPU server.")
     parser.add_argument("--server-private-ip-2", default="", help="Optional second private IP that the CPU agent uses to reach a second GPU server.")
-    parser.add_argument("--server-work-root", default="/home/ubuntu/workshop/out-inferloop-run")
-    parser.add_argument("--agent-work-root", default="/home/ubuntu/workshop/out-inferloop-run")
-    parser.add_argument("--server-build-root", default="/home/ubuntu/workshop/out/linux-cloud",
+    parser.add_argument("--server-work-root", default="/home/ubuntu/inferloop/out-inferloop-run")
+    parser.add_argument("--agent-work-root", default="/home/ubuntu/inferloop/out-inferloop-run")
+    parser.add_argument("--server-build-root", default="/home/ubuntu/inferloop/out/linux-cloud",
                         help="Build output root on GPU server host (source of server/plugin/libsdp binaries).")
     parser.add_argument("--agent-build-root", default="",
                         help="Optional build output root on agent host (source of agent/client/libsdp binaries).")

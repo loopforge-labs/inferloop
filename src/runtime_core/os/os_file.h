@@ -1,3 +1,6 @@
+// Copyright (C) 2026 InferLoopLabs
+// SPDX-License-Identifier: AGPL-3.0-only
+
 /**
  * @file os_file.h
  * @brief File I/O operations for the Linux runtime

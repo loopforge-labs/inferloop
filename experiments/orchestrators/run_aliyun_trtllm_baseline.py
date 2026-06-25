@@ -129,7 +129,7 @@ def remote_kill_trtllm(ssh_key, user, host):
 def remote_start_trtllm(ssh_key, user, host, engine_dir, tokenizer_path,
                          port, kv_fraction, max_batch_size, remote_log_path):
     remote_cmd = f"""bash -c '
-VENV=$HOME/workshop/.venv-trtllm312
+VENV=$HOME/inferloop/.venv-trtllm312
 export PATH=$VENV/bin:$HOME/python312/bin:$PATH
 export LD_LIBRARY_PATH=$VENV/lib/python3.12/site-packages/tensorrt_libs:$VENV/lib/python3.12/site-packages/tensorrt_llm/libs:$VENV/lib/python3.12/site-packages/nvidia/cuda_runtime/lib:$VENV/lib/python3.12/site-packages/nvidia/cublas/lib:$VENV/lib/python3.12/site-packages/nvidia/cudnn/lib:$VENV/lib/python3.12/site-packages/nvidia/cu13/lib:$HOME/python312/lib:${{LD_LIBRARY_PATH:-}}
 export HF_HUB_OFFLINE=1

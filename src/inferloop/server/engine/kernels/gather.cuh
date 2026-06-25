@@ -1,3 +1,6 @@
+// Copyright (C) 2026 InferLoopLabs
+// SPDX-License-Identifier: AGPL-3.0-only
+
 // Embedding gather CUDA kernel (InferLoop, Apache-2.0).
 // out[b, :] = table[token_ids[b], :]
 #pragma once

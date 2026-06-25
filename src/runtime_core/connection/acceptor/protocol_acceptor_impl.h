@@ -1,3 +1,6 @@
+// Copyright (C) 2026 InferLoopLabs
+// SPDX-License-Identifier: AGPL-3.0-only
+
 /**
  * @file protocol_acceptor_impl.h
  * @brief Unified implementation for Protocol Acceptors (Policy-based Design)

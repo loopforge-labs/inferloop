@@ -1,3 +1,6 @@
+// Copyright (C) 2026 InferLoopLabs
+// SPDX-License-Identifier: AGPL-3.0-only
+
 /**
  * @file linux_reactor.h
  * @brief Linux-specific implementation of the reactor pattern using epoll

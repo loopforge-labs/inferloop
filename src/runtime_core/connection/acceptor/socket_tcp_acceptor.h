@@ -1,3 +1,6 @@
+// Copyright (C) 2026 InferLoopLabs
+// SPDX-License-Identifier: AGPL-3.0-only
+
 /**
  * @file socket_tcp_acceptor.h
  * @brief Template-based SIO TCP Acceptor for reactor pattern

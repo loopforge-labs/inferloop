@@ -1,3 +1,6 @@
+// Copyright (C) 2026 InferLoopLabs
+// SPDX-License-Identifier: AGPL-3.0-only
+
 #include "ifl_agent_appmanager.h"
 
 #include "runtime_core/configure/configure.h"

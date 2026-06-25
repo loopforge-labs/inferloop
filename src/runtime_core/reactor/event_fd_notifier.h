@@ -1,3 +1,6 @@
+// Copyright (C) 2026 InferLoopLabs
+// SPDX-License-Identifier: AGPL-3.0-only
+
 /**
  * @file event_fd_notifier.h
  * @brief Linux eventfd-based notifier policy

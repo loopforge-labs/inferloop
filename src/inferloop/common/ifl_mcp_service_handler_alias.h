@@ -1,3 +1,6 @@
+// Copyright (C) 2026 InferLoopLabs
+// SPDX-License-Identifier: AGPL-3.0-only
+
 #pragma once
 
 #include "common/exp_mcp_client_service_handler.h"

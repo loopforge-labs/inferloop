@@ -1,3 +1,6 @@
+// Copyright (C) 2026 InferLoopLabs
+// SPDX-License-Identifier: AGPL-3.0-only
+
 #pragma once
 
 inline void runtime::socket::setLastError(const std::int32_t error) noexcept

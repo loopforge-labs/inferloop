@@ -1,3 +1,6 @@
+// Copyright (C) 2026 InferLoopLabs
+// SPDX-License-Identifier: AGPL-3.0-only
+
 #include "runtime_core/configure/configure.h"
 
 std::int32_t runtime::Config::getProfileStr(const char* keyName, RuntimeString& value) noexcept

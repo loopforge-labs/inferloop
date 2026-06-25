@@ -1,3 +1,6 @@
+// Copyright (C) 2026 InferLoopLabs
+// SPDX-License-Identifier: AGPL-3.0-only
+
 // File: src/runtime_core/message_bit_fields.h
 #pragma once
 

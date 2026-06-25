@@ -1,3 +1,6 @@
+// Copyright (C) 2026 InferLoopLabs
+// SPDX-License-Identifier: AGPL-3.0-only
+
 #pragma once
 
 /**
@@ -5,7 +8,7 @@
  * @brief Minimal service factory abstractions for the HTTP protocol layer.
  *
  * Provides IServiceFactory, ITask, and stub registration functions that
- * replace the SDP multi-process service container. In InferLoop's single-process
+ * replace the previous multi-process service container. In InferLoop's single-process
  * architecture these are thin wrappers; the caller is responsible for lifecycle.
  */
 
@@ -16,7 +19,7 @@
 namespace runtime
 {
     // ------------------------------------------------------------------
-    // ITask — minimal task interface (mirrors SDP::ITask)
+    // ITask — minimal task interface.
     // ------------------------------------------------------------------
     class ITask
     {
@@ -24,7 +27,7 @@ namespace runtime
         virtual ~ITask() noexcept = default;
         [[nodiscard]] virtual std::uint16_t GetTaskType() const noexcept = 0;
 
-        // Stub: In SDP this sends a message to the task's reactor.
+        // Stub: In the legacy runtime this sent a message to the task's reactor.
         // In InferLoop, CDispatcherCenter returns empty lists so this is never called.
         template <typename MSG>
         std::int32_t PostTaskSysMsg(MSG& /*msg*/) noexcept { return 0; }
@@ -42,7 +45,7 @@ namespace runtime
 
     // ------------------------------------------------------------------
     // Stub: RegisterAcceptorService
-    // In SDP this would register the service with a global container.
+    // In the legacy runtime this would register the service with a global container.
     // In InferLoop the service owns its own reactor; this is a no-op.
     // ------------------------------------------------------------------
     inline std::int32_t RegisterAcceptorService(IServiceFactory* /*factory*/) noexcept

@@ -1,3 +1,6 @@
+// Copyright (C) 2026 InferLoopLabs
+// SPDX-License-Identifier: AGPL-3.0-only
+
 #pragma once
 
 #include <cassert>
@@ -316,7 +319,7 @@ std::int32_t runtime::JsonBindAttr(T& rAttr, SJsonReader* pJsonReader) noexcept
 
     rAttr.JsonBind();  // reset fields to default
 
-    SJsonBuf sdp_buf;
+    SJsonBuf nameBuf;
     std::int32_t nRes;
     constexpr std::size_t kAttrCount = static_cast<std::size_t>(T::EN_JSON_BIND_ATTR_NUM);
     std::array<bool, kAttrCount == 0 ? 1 : kAttrCount> flags{};
@@ -334,11 +337,11 @@ std::int32_t runtime::JsonBindAttr(T& rAttr, SJsonReader* pJsonReader) noexcept
         {
             return K_JSON_DECODE_RESULT_ERROR;
         }
-        if (RUNTIME_CORE_UNLIKELY(JsonReaderGetName(sdp_buf, pJsonReader)))
+        if (RUNTIME_CORE_UNLIKELY(JsonReaderGetName(nameBuf, pJsonReader)))
         {
             return K_JSON_DECODE_RESULT_ERROR;
         }
-        if (rAttr.JsonBind(pJsonReader, sdp_buf, flags.data()))
+        if (rAttr.JsonBind(pJsonReader, nameBuf, flags.data()))
         {
             JSON_CODEC_FORWARD_CALL(runtime::SkipNode(pJsonReader));
         }

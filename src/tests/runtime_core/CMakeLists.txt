@@ -50,7 +50,7 @@ target_link_libraries(test_runtime_core
         Threads::Threads
 )
 
-workshop_add_test(
+inferloop_add_test(
     NAME runtime_core.unit
     TARGET test_runtime_core
     LABELS "unit;runtime_core"

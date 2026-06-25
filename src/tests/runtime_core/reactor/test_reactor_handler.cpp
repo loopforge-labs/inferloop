@@ -1,3 +1,6 @@
+// Copyright (C) 2026 InferLoopLabs
+// SPDX-License-Identifier: AGPL-3.0-only
+
 #include <cerrno>
 #include <fcntl.h>
 #include <sys/socket.h>

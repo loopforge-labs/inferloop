@@ -1,3 +1,6 @@
+// Copyright (C) 2026 InferLoopLabs
+// SPDX-License-Identifier: AGPL-3.0-only
+
 /**
  * @file detail_protocol.h
  * @brief Common detail traits and helpers for protocol implementations

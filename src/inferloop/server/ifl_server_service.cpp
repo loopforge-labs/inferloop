@@ -1,3 +1,6 @@
+// Copyright (C) 2026 InferLoopLabs
+// SPDX-License-Identifier: AGPL-3.0-only
+
 #include "runtime_core/app_manager.h"
 #include "runtime_core/configure/configure.h"
 #include "runtime_core/dispatcher/dispatcher_center.h"

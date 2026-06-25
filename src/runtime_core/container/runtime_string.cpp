@@ -1,3 +1,6 @@
+// Copyright (C) 2026 InferLoopLabs
+// SPDX-License-Identifier: AGPL-3.0-only
+
 #include "runtime_core/container/runtime_string.h"
 #include "runtime_core/allocator.h"
 
@@ -2156,7 +2159,7 @@ void runtime::RuntimeString::TrimSuffix(const RuntimeStringView& suffix) noexcep
 // Replace all occurrences of 'from' with 'to'.
 // Two fixes vs the previous implementation:
 //   1. The temporary `out` now inherits *this's allocator. Otherwise, in a
-//      PMR setup (CSdpPmrString), the temporary would be built on the default
+//      PMR-backed setup, the temporary would be built on the default
 //      memory_resource and the final `*this = std::move(out)` would degrade
 //      into a deep copy because move-assignment must respect unequal
 //      allocators - turning every ReplaceAll into "allocate twice + copy".

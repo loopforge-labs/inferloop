@@ -1,3 +1,6 @@
+// Copyright (C) 2026 InferLoopLabs
+// SPDX-License-Identifier: AGPL-3.0-only
+
 #include "runtime_core/os/os_socket.h"
 
 inline runtime::socket::handle_type runtime::IHandleStream::GetHandle() const noexcept

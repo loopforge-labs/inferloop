@@ -6,9 +6,9 @@ if(POLICY CMP0135)
   cmake_policy(SET CMP0135 NEW)
 endif()
 
-project(workshop
+project(inferloop
     VERSION 1.0.0
-    DESCRIPTION "Workshop project with SDP library and demo applications"
+    DESCRIPTION "InferLoop unified C++ LLM serving framework"
     LANGUAGES C CXX
 )
 
@@ -36,8 +36,8 @@ endif()
 # ============================================================================
 # Package metadata
 set(CPACK_PACKAGE_NAME "${CMAKE_PROJECT_NAME}")
-set(CPACK_PACKAGE_VENDOR "mywork")
-set(CPACK_PACKAGE_CONTACT "dev@example.com")
+set(CPACK_PACKAGE_VENDOR "InferLoopLabs")
+set(CPACK_PACKAGE_CONTACT "GitHub Issues/Discussions")
 set(CPACK_PACKAGE_DESCRIPTION_SUMMARY "${PROJECT_DESCRIPTION}")
 set(CPACK_PACKAGE_VERSION "${PROJECT_VERSION}")
 set(CPACK_PACKAGE_VERSION_MAJOR "${PROJECT_VERSION_MAJOR}")
@@ -54,7 +54,7 @@ else()
 endif()
 
 # Debian-specific configuration
-set(CPACK_DEBIAN_PACKAGE_MAINTAINER "Dev Team")
+set(CPACK_DEBIAN_PACKAGE_MAINTAINER "InferLoopLabs")
 set(CPACK_DEBIAN_PACKAGE_SHLIBDEPS ON)
 
 # Output directory

@@ -1,3 +1,6 @@
+// Copyright (C) 2026 InferLoopLabs
+// SPDX-License-Identifier: AGPL-3.0-only
+
 /**
  * @file message_reactor.h
  * @brief Message reactor: adds message queue and cross-thread message forwarding to base reactors

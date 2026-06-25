@@ -54,7 +54,10 @@
 \setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
 \setlength{\floatsep}{6pt plus 2pt minus 2pt}
 \setlength{\intextsep}{6pt plus 2pt minus 2pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
 \pgfplotsset{compat=1.18}
+\lstset{columns=fullflexible,keepspaces=true}
 
 \hypersetup{colorlinks=true,linkcolor=blue!60!black,
             citecolor=blue!60!black,urlcolor=blue!60!black}
@@ -68,7 +71,12 @@
 \title{\Large\bfseries {\normalfont\scshape InferLoop}: A Unified C++ Framework\\
        for LLM Serving with Native Admission Control}
 
-\author{InferLoop Team}
+\author{%
+  Wen Fang\\
+  \textit{Independent Researcher}\\
+  \small\texttt{fangw717161@gmail.com}\\
+  \small ORCID: 0009-0009-6550-9901%
+}
 \date{June 2026}
 
 \begin{document}
@@ -222,7 +230,7 @@ only hardware-level inference.
 the same interface maps to Huawei Ascend (CANN/MindIE) and
 Hygon DCU (ROCm-compatible)---one framework, consistent scheduling
 semantics, heterogeneous hardware.
-This enables LLM serving on 信创 (domestic secure IT)
+This enables LLM serving on \textit{xinchuang} (domestic secure-IT)
 platforms without Python runtime overhead.
 
 \subsection{Document Structure}
@@ -264,15 +272,17 @@ $\lambda{=}25$~req/s (60~requests, 2{,}048 output tokens) to map
 the concurrency--preemption frontier (Table~\ref{tab:frontier}).
 
 \begin{table}[t]
-\centering\small
+\centering\scriptsize
 \caption{vLLM concurrency--preemption frontier (Qwen2.5-7B, A10,
   2048 output tokens, $\lambda$=25~req/s, 60~requests).  No static
   \texttt{max\_num\_seqs} achieves both low latency and zero
   preemption.}
 \label{tab:frontier}
+\setlength{\tabcolsep}{2pt}
 \begin{tabular}{@{}r r r r r@{}}
 \toprule
-\texttt{max\_num\_seqs} & Preemptions & E2E P50 (s) & E2E P99 (s) & TTFT P99 (s) \\
+\texttt{max seqs} & Pre. & E2E P50 & E2E P99 & TTFT P99 \\
+ &  & (s) & (s) & (s) \\
 \midrule
   8 &  0 & 372 & 741 & 651 \\
  16 &  0 & 200 & 395 & 298 \\
@@ -417,11 +427,15 @@ The Agent tracks per-server EWMA of inter-token latency (ITL):
 A RED-style~\cite{red93} linear ramp probabilistically throttles
 admission:
 \begin{equation}
+r_k = \dfrac{\overline{\text{ITL}}_k - T_{\min}}
+           {T_{\max} - T_{\min}}
+\end{equation}
+\begin{equation}
 p_{\text{drop}}(k) = \begin{cases}
-  0 & \text{if } \overline{\text{ITL}}_k \le T_{\min} \\
-  p_{\max} \cdot \dfrac{\overline{\text{ITL}}_k - T_{\min}}{T_{\max} - T_{\min}}
-    & \text{if } T_{\min} < \overline{\text{ITL}}_k < T_{\max} \\
-  1 & \text{if } \overline{\text{ITL}}_k \ge T_{\max}
+  0, & \overline{\text{ITL}}_k \le T_{\min} \\
+  p_{\max} \cdot r_k,
+    & T_{\min} < \overline{\text{ITL}}_k < T_{\max} \\
+  1, & \overline{\text{ITL}}_k \ge T_{\max}
 \end{cases}
 \label{eq:red}
 \end{equation}
@@ -564,9 +578,10 @@ void OnIdle() {
 }
 \end{lstlisting}
 
-The key property: \texttt{on\_completion\_and\_promote()} executes in the \emph{same} reactor
-tick.  A completion immediately triggers dispatch of the next staged or evicted
-request---the GPU pipeline is never idle between batches.
+The key property is that \texttt{on\_completion\allowbreak\_and\allowbreak\_promote()}
+executes in the \emph{same} reactor tick.  A completion immediately triggers
+dispatch of the next staged or evicted request---the GPU pipeline is never idle
+between batches.
 
 % ============================================================================
 % SECTION 4: IMPLEMENTATION
@@ -576,18 +591,18 @@ request---the GPU pipeline is never idle between batches.
 
 \subsection{Code Structure}
 
-\sys{} is ${\sim}$4\,k lines of C++17, structured as plugins on an
+\sys{} is ${\sim}$4\,k lines of C++17 built on an
 in-house share-nothing RTC reactor framework:
 
 \begin{itemize}[nosep,leftmargin=*]
-\item \texttt{exp\_inferloop\_agent\_service}: Agent reactor plugin.
+\item \texttt{ifl\_agent\_service}: Agent reactor component.
   Credit ledger, admission logic, proportional routing, latency gate,
   TCP backpressure.
-\item \texttt{exp\_inferloop\_server\_service}: Net Reactor plugin.
+\item \texttt{ifl\_server\_service}: Net Reactor component.
   Protocol handling, staging queue, speculative admission, eviction cache,
   credit reporting.
-\item \texttt{exp\_inferloop\_cuda\_service}: CUDA Reactor plugin.
-  TRT-LLM executor integration, batch management, KV budget query.
+\item \texttt{ifl\_infer\_scheduler} / \texttt{ifl\_cuda\_engine}: CUDA Reactor components.
+  Continuous-batch scheduling, KV budget management, GPU execution.
 \end{itemize}
 
 \subsection{Backend Interface}
@@ -604,34 +619,44 @@ class ILlmExecutor {
 };
 \end{lstlisting}
 
-\paragraph{TensorRT-LLM (current, production).}
-Submit $\to$ \texttt{executor.enqueueRequest()};
-Poll $\to$ \texttt{executor.awaitResponses()};
-QueryBudget $\to$ derived from \texttt{getKvCacheStats()}.
-Adapter: ${\sim}$350 lines C++.
+\paragraph{Self-developed C++ CUDA engine (current, open-source).}
+\sys{}'s default backend is a self-contained C++ inference engine
+(\texttt{ifl\_cuda\_engine}, ${\sim}$1\,k lines).
+Attention, RoPE, RMSNorm, and SwiGLU kernels are adapted from
+TensorRT-LLM (Apache-2.0); GEMM is delegated to cuBLAS or CANN BLAS
+for hardware portability.
+Weight loading reads the GGUF format directly (\texttt{llama.cpp}
+metadata API via vcpkg), making any GGUF-packaged model loadable
+without format conversion.
+The engine owns KV allocation, in-flight batching, and per-token
+sampling---no third-party proprietary SDK dependency.
+Adapter (scheduler + engine): ${\sim}$2{,}900 lines C++.
 
-\paragraph{llama.cpp (in progress).}
-\texttt{llama\_batch} submit, synchronous completion wrapped in
+\paragraph{TensorRT-LLM C++ SDK (evaluation baseline).}
+The head-to-head evaluation in \S\ref{sec:eval} uses TRT-LLM
+(\texttt{executor.enqueueRequest()} / \texttt{awaitResponses()} /
+\texttt{getKvCacheStats()}) as the GPU execution backend to match the
+vLLM baseline on identical hardware.  The \sys{} admission-control
+and credit layers sit above TRT-LLM unchanged; only the backend
+adapter (${\sim}$350 lines) differs.  This backend is not included
+in the open-source release due to TRT-LLM SDK licensing constraints.
+
+\paragraph{llama.cpp GGUF path (in progress).}
+\texttt{llama\_batch} submit, synchronous decode wrapped in
 the CUDA Reactor's async message interface.  Targets commodity GPU
-and CPU-only edge deployments.  Adapter: ${\sim}$250 lines.
+and CPU-only edge deployments.  Completes weight loading; batch
+execution integration in progress.  Adapter: ${\sim}$250 lines.
 
-\paragraph{Huawei Ascend / MindIE (planned).}
-MindIE provides a C++ inference API compatible with our submit/poll
-pattern.  Memory reporting via Ascend runtime's
-\texttt{aclrtGetMemInfo()}.  Adapter: ${\sim}$300 lines estimated.
-
-\paragraph{Hygon DCU / DTK (planned).}
-Hygon's ROCm-compatible toolkit (DTK) mirrors CUDA's
-allocator/executor pattern.  Mapping is structurally identical to
-TRT-LLM adapter with DTK-specific headers.  Adapter: ${\sim}$200
+\paragraph{Huawei Ascend / CANN (in progress).}
+\texttt{CIflInferEngine<AscendOps>} template instantiation present;
+BLAS and attention ops route to CANN.
+Memory reporting via \texttt{aclrtGetMemInfo()}.  Adapter: ${\sim}$300
 lines estimated.
 
-\paragraph{Self-developed C++ engine (planned).}
-A from-scratch C++ inference engine targeting maximal control over
-KV allocation, enabling features not exposed by third-party SDKs
-(e.g., KV block export/import for zero-copy eviction recovery,
-fine-grained memory pressure callbacks).  This is the long-term
-path to eliminating the backend abstraction boundary entirely.
+\paragraph{Hygon DCU / DTK (planned).}
+Hygon's ROCm-compatible toolkit mirrors the CUDA allocator/executor
+pattern.  Structurally identical to the CUDA adapter with DTK headers.
+Adapter: ${\sim}$200 lines estimated.
 
 \subsubsection{Why C++ End-to-End}
 
@@ -670,22 +695,26 @@ class ILlmBackend : public ILlmExecutor {
   KvBudget QueryBudget();
 
   // Optional: advanced eviction support
-  virtual Status ExportKvContext(SeqId id,
-                                 KvSnapshot* out);
-  virtual Status ImportKvContext(SeqId id,
-                                 const KvSnapshot& in);
+  virtual Status ExportKvContext(
+      SeqId id,
+      KvSnapshot* out);
+  virtual Status ImportKvContext(
+      SeqId id,
+      const KvSnapshot& in);
 };
 \end{lstlisting}
 
-The optional \texttt{ExportKvContext}/\texttt{ImportKvContext} methods
+The optional \texttt{ExportKvContext()} and
+\texttt{ImportKvContext()} methods
 enable zero-re-prefill eviction recovery: when a sequence is evicted,
 its KV state is exported to host memory; on re-dispatch, it is
 imported back without re-running prefill.  Backends that do not
-support this (current TRT-LLM) fall back to re-prefill on
+implement these methods (including the current open-source CUDA engine
+and the TRT-LLM adapter) fall back to re-prefill on
 re-dispatch---still faster than vLLM's scheduler re-queuing because
 re-dispatch is local and immediate.
 
-Each backend: ${\sim}$200--500 lines of adapter code.  The entire
+Each external-SDK adapter: ${\sim}$200--500 lines of adapter code.  The entire
 admission control, staging, credit protocol, routing, latency gate,
 and observability stack remains unchanged across backends.
 
@@ -937,7 +966,7 @@ The framework's narrow C++ executor interface enables consistent
 serving across TensorRT-LLM, llama.cpp, Huawei Ascend, and Hygon DCU
 backends---one deployment, heterogeneous hardware, uniform behavior.
 
-Source code: \url{[repository URL]}.
+Source code: \url{https://github.com/loopforge-labs/inferloop}.
 
 % ============================================================================
 \begin{thebibliography}{20}

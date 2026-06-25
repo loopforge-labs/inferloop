@@ -1,3 +1,6 @@
+// Copyright (C) 2026 InferLoopLabs
+// SPDX-License-Identifier: AGPL-3.0-only
+
 #include <cassert>
 #include "runtime_core/log.h"
 #if defined(ENABLE_SSL) && ENABLE_SSL
@@ -11,7 +14,7 @@
 #include "runtime_core/protocol/http/http_service_factory.h"
 #include "runtime_core/protocol/http/server_http_dispatcher.h"
 
-runtime::CServerHttpDispatcher::INestServerHttpSdpServiceFactory::~INestServerHttpSdpServiceFactory() noexcept = default;
+runtime::CServerHttpDispatcher::INestServerHttpServiceFactory::~INestServerHttpServiceFactory() noexcept = default;
 
 std::int32_t runtime::CServerHttpDispatcher::OnExit() noexcept
 {
@@ -201,13 +204,13 @@ void runtime::CServerHttpDispatcher::OnSdpMsg(const CRegistereServerHttpServiceM
 
         return;
     }
-    if (CNestServerHttpService* pHttpSdpService = msg.m_pServiceFactory->CreateNestServerHttpService())
+    if (CNestServerHttpService* pHttpService = msg.m_pServiceFactory->CreateNestServerHttpService())
     {
-        OnRegisterService(pHttpSdpService);
+        OnRegisterService(pHttpService);
     }
     else
     {
-        RUNTIME_CORE_RUN_WARNING_LOG("create SdpService error");
+        RUNTIME_CORE_RUN_WARNING_LOG("create HTTP service error");
     }
 
     // sync signal removed in InferLoop
@@ -256,12 +259,12 @@ void runtime::CServerHttpDispatcher::OnHttpReadErrorMsg(CServerHttpHandler* pSer
     {
         *(pServerHttpHandler->GetServerHttpReqRef().GetBodyRef().GetBuffer() + pServerHttpHandler->GetServerHttpReqRef().GetBodyRef().GetSize() - 1) = 0;
 
-        RUNTIME_CORE_RUN_ERROR_LOG("http SOS::Read error, sessionid:{}, url:{}, message:{}", pServerHttpHandler->GetSessionID(), pServerHttpHandler->GetServerHttpReqRef().GetHttpReqMethodRef().GetURLRef().c_str(),
+        RUNTIME_CORE_RUN_ERROR_LOG("http read error, sessionid:{}, url:{}, message:{}", pServerHttpHandler->GetSessionID(), pServerHttpHandler->GetServerHttpReqRef().GetHttpReqMethodRef().GetURLRef().c_str(),
                          pServerHttpHandler->GetServerHttpReqRef().GetBodyRef().GetBuffer());
     }
     else
     {
-        RUNTIME_CORE_RUN_ERROR_LOG("http SOS::Read error, sessionid:{}, url:{}", pServerHttpHandler->GetSessionID(), pServerHttpHandler->GetServerHttpReqRef().GetHttpReqMethodRef().GetURLRef().c_str());
+        RUNTIME_CORE_RUN_ERROR_LOG("http read error, sessionid:{}, url:{}", pServerHttpHandler->GetSessionID(), pServerHttpHandler->GetServerHttpReqRef().GetHttpReqMethodRef().GetURLRef().c_str());
     }
 
     ReleaseHandler(pServerHttpHandler);
@@ -273,7 +276,7 @@ void runtime::CServerHttpDispatcher::OnHttpReadErrorMsg(CServerHttpHandler* pSer
  * This function updates the URL in-place by dropping everything
  * after the final '/' in the path component (excluding query and fragment).
  *
- * @param rStrUrl The URL string to modify, e.g. "http://example.com/foo/bar/"
+ * @param rStrUrl The URL string to modify, e.g. "http://host/foo/bar/"
  * @return 0 on success, -1 if URL is empty or no removable segment
  */
 std::int32_t runtime::CServerHttpDispatcher::TrimLastUrlPath(RuntimeString& rStrUrl) noexcept
@@ -394,54 +397,54 @@ std::int32_t runtime::CServerHttpDispatcher::TrimLastUrlPath(RuntimeString& rStr
 
 namespace
 {
-    class CNestServerHttpSdpServiceFactory final : public runtime::IServiceFactory
+    class CNestServerHttpServiceFactory final : public runtime::IServiceFactory
     {
     public:
-        explicit CNestServerHttpSdpServiceFactory(runtime::CNestServerHttpService* pHttpSdpService) noexcept
-            : m_pHttpSdpService(pHttpSdpService)
+        explicit CNestServerHttpServiceFactory(runtime::CNestServerHttpService* pHttpService) noexcept
+            : m_pHttpService(pHttpService)
         {
         }
 
-        ~CNestServerHttpSdpServiceFactory() noexcept override;
+        ~CNestServerHttpServiceFactory() noexcept override;
 
         runtime::ServiceReactor* CreateSvc() noexcept override
         {
-            return m_pHttpSdpService;
+            return m_pHttpService;
         }
 
     private:
-        runtime::CNestServerHttpService* m_pHttpSdpService;
+        runtime::CNestServerHttpService* m_pHttpService;
     };
 
-    CNestServerHttpSdpServiceFactory::~CNestServerHttpSdpServiceFactory() noexcept = default;
+    CNestServerHttpServiceFactory::~CNestServerHttpServiceFactory() noexcept = default;
 } // namespace
 
-std::int32_t runtime::CServerHttpDispatcher::OnRegisterService(CNestServerHttpService* pHttpSdpService) noexcept
+std::int32_t runtime::CServerHttpDispatcher::OnRegisterService(CNestServerHttpService* pHttpService) noexcept
 {
-    assert(pHttpSdpService);
-    if (!pHttpSdpService)
+    assert(pHttpService);
+    if (!pHttpService)
     {
         RUNTIME_CORE_RUN_ERROR_LOG("Null HTTP service provided for registration");
         return -1;
     }
 
     // Create factory and register the service
-    CNestServerHttpSdpServiceFactory nestServerHttpSdpServiceFactory(pHttpSdpService);
-    if (runtime::RegisterService(&nestServerHttpSdpServiceFactory) != 0)
+    CNestServerHttpServiceFactory nestServerHttpServiceFactory(pHttpService);
+    if (runtime::RegisterService(&nestServerHttpServiceFactory) != 0)
     {
         RUNTIME_CORE_RUN_ERROR_LOG("Failed to register HTTP service with service container");
         return -1;
     }
 
     // Get URL list from the service
-    std::forward_list<CServerUrlInfo>& urlList = pHttpSdpService->GetUrlList();
+    std::forward_list<CServerUrlInfo>& urlList = pHttpService->GetUrlList();
     std::forward_list<RuntimeString> lstRollBack;
 
     // Check if service has a valid port
-    if (pHttpSdpService->GetPortNo() <= 0)
+    if (pHttpService->GetPortNo() <= 0)
     {
-        RUNTIME_CORE_RUN_ERROR_LOG("Invalid port number: {}", pHttpSdpService->GetPortNo());
-        pHttpSdpService->OnExit();
+        RUNTIME_CORE_RUN_ERROR_LOG("Invalid port number: {}", pHttpService->GetPortNo());
+        pHttpService->OnExit();
         return -1;
     }
 
@@ -449,16 +452,16 @@ std::int32_t runtime::CServerHttpDispatcher::OnRegisterService(CNestServerHttpSe
     for (auto it = urlList.begin(); it != urlList.end(); ++it)
     {
         RuntimeString sKey = it->m_sUrl;
-        sKey += pHttpSdpService->GetPortNo();
+        sKey += pHttpService->GetPortNo();
         lstRollBack.push_front(sKey);
 
         UrlProcPtr urlProc{it->m_pUrlProc};
-        const std::pair<url_sdp_service_map_type::iterator, bool> pr = m_mapUrlProc.emplace(sKey, std::move(urlProc));
+        const std::pair<url_service_map_type::iterator, bool> pr = m_mapUrlProc.emplace(sKey, std::move(urlProc));
 
         if (!pr.second)
         {
-            RUNTIME_CORE_RUN_ERROR_LOG("Failed to bind SdpService for URL '{}' on port {}. URL already exists.",
-                              it->m_sUrl.c_str(), pHttpSdpService->GetPortNo());
+            RUNTIME_CORE_RUN_ERROR_LOG("Failed to bind HTTP service for URL '{}' on port {}. URL already exists.",
+                              it->m_sUrl.c_str(), pHttpService->GetPortNo());
 
             // Rollback all previously registered URLs
             for (auto& rollbackUrl : lstRollBack)
@@ -470,15 +473,15 @@ std::int32_t runtime::CServerHttpDispatcher::OnRegisterService(CNestServerHttpSe
                 }
             }
 
-            pHttpSdpService->OnExit();
+            pHttpService->OnExit();
             return -1;
         }
 
-        RUNTIME_CORE_RUN_INFO_LOG("SdpService added URL: {} with port: {}", it->m_sUrl.c_str(), pHttpSdpService->GetPortNo());
+        RUNTIME_CORE_RUN_INFO_LOG("HTTP service added URL: {} with port: {}", it->m_sUrl.c_str(), pHttpService->GetPortNo());
     }
 
     // Successfully registered all URLs
-    pHttpSdpService->SetServerHttpDispatcher(this);
+    pHttpService->SetServerHttpDispatcher(this);
     return 0;
 }
 
@@ -493,22 +496,22 @@ std::int32_t runtime::CServerHttpDispatcher::OnRegisterService(CNestServerHttpSe
  * The method ensures proper resource cleanup when a service
  * is being shut down or removed from the HTTP dispatcher.
  *
- * @param pHttpSdpService Pointer to the HTTP service to unregister
+ * @param pHttpService Pointer to the HTTP service to unregister
  */
-void runtime::CServerHttpDispatcher::UnRegisterService(CNestServerHttpService* pHttpSdpService) noexcept
+void runtime::CServerHttpDispatcher::UnRegisterService(CNestServerHttpService* pHttpService) noexcept
 {
-    assert(pHttpSdpService);
-    if (!pHttpSdpService)
+    assert(pHttpService);
+    if (!pHttpService)
     {
         RUNTIME_CORE_RUN_ERROR_LOG("Null HTTP service provided for unregistration");
         return;
     }
 
-    const std::forward_list<CServerUrlInfo>& urlList = pHttpSdpService->GetUrlList();
+    const std::forward_list<CServerUrlInfo>& urlList = pHttpService->GetUrlList();
     for (const auto& it : urlList)
     {
         RuntimeString sKey = it.m_sUrl;
-        sKey += pHttpSdpService->GetPortNo();
+        sKey += pHttpService->GetPortNo();
 
         if (auto itm = m_mapUrlProc.find(sKey); itm != m_mapUrlProc.end())
         {
@@ -522,7 +525,7 @@ void runtime::CServerHttpDispatcher::UnRegisterService(CNestServerHttpService* p
             assert(it.m_pUrlProc == itm->second.get());
             m_mapUrlProc.erase(itm);
             RUNTIME_CORE_RUN_INFO_LOG("Unregistered URL: {} with port: {}",
-                              it.m_sUrl.c_str(), pHttpSdpService->GetPortNo());
+                              it.m_sUrl.c_str(), pHttpService->GetPortNo());
         }
     }
     RUNTIME_CORE_RUN_INFO_LOG("Completed unregistration of HTTP service with {} URLs",
@@ -644,7 +647,7 @@ runtime::IServerUrlProc* runtime::CServerHttpDispatcher::GetUrlProc(HttpBuffer& 
      * Logs the failure to find a matching processor using std::string_view
      * to avoid modifying the buffer (which may be read-only or cause UB).
      */
-    RUNTIME_CORE_RUN_ERROR_LOG("Cannot find SdpService for [port:{} url:{}]",
+    RUNTIME_CORE_RUN_ERROR_LOG("Cannot find HTTP service for [port:{} url:{}]",
                       nPortNo,
                       std::string_view(uri.m_pBuffer, uri.m_nBufferLen));
     return nullptr;
@@ -702,7 +705,7 @@ std::int32_t runtime::RegisterServerHttpDispatcher(const std::uint16_t nTaskType
     return RegisterService(&serverHttpDispatcherFactory, nTaskType);
 }
 
-std::int32_t runtime::CServerHttpDispatcher::RegisterNestServerHttpSdpService(INestServerHttpSdpServiceFactory* pHttpSdpServiceFactory, const std::uint16_t nTaskType) noexcept
+std::int32_t runtime::CServerHttpDispatcher::RegisterNestServerHttpService(INestServerHttpServiceFactory* pHttpServiceFactory, const std::uint16_t nTaskType) noexcept
 {
     std::vector<ITask*> taskList;
 
@@ -716,9 +719,9 @@ std::int32_t runtime::CServerHttpDispatcher::RegisterNestServerHttpSdpService(IN
     CDispatcherCenter::Instance().GetSdpTaskListByType(taskList, runtime::EN_SERVER_HTTP_DISPATCHER_TYPE);
 
 #if CPP_STANDARD >= 20
-    CRegistereServerHttpServiceMsg msg = {.m_nSysID = 0, .m_pServiceFactory = pHttpSdpServiceFactory};
+    CRegistereServerHttpServiceMsg msg = {.m_nSysID = 0, .m_pServiceFactory = pHttpServiceFactory};
 #else
-    runtime::CServerHttpDispatcher::CRegistereServerHttpServiceMsg msg = {0, pHttpSdpServiceFactory};
+    runtime::CServerHttpDispatcher::CRegistereServerHttpServiceMsg msg = {0, pHttpServiceFactory};
 #endif
 
     for (const auto& it : taskList)

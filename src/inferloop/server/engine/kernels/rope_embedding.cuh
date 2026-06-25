@@ -1,3 +1,6 @@
+// Copyright (C) 2026 InferLoopLabs
+// SPDX-License-Identifier: AGPL-3.0-only
+
 // RoPE embedding CUDA kernel (TRT-LLM adapted, Apache-2.0).
 // Applied to Q and K tensors before attention.
 #pragma once

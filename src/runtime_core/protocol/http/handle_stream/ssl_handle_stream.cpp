@@ -1,3 +1,6 @@
+// Copyright (C) 2026 InferLoopLabs
+// SPDX-License-Identifier: AGPL-3.0-only
+
 #include "runtime_core/protocol/http/handle_stream/ssl_handle_stream.h"
 
 #include <algorithm>

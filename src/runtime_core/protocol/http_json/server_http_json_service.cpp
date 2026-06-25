@@ -1,3 +1,6 @@
+// Copyright (C) 2026 InferLoopLabs
+// SPDX-License-Identifier: AGPL-3.0-only
+
 #include "runtime_core/log.h"
 #include "runtime_core/protocol/http_json/server_http_json_service.h"
 

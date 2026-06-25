@@ -238,7 +238,7 @@ def main() -> int:
     parser.add_argument("--server-private-ip-1", required=True, help="Private IP of GPU server 1")
     parser.add_argument("--server-private-ip-2", required=True, help="Private IP of GPU server 2")
     parser.add_argument("--agent-host", required=True, help="Public IP of Agent/Client machine")
-    parser.add_argument("--work-root", default="/home/ubuntu/workshop/out-inferloop-run")
+    parser.add_argument("--work-root", default="/home/ubuntu/inferloop/out-inferloop-run")
     parser.add_argument("--model-path", required=True, help="GGUF model path on GPU servers")
     parser.add_argument("--out-dir", required=True, help="Local output directory")
     parser.add_argument("--skip-pll", action="store_true", help="Skip InferLoop PLL run")

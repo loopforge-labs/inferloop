@@ -1,3 +1,6 @@
+// Copyright (C) 2026 InferLoopLabs
+// SPDX-License-Identifier: AGPL-3.0-only
+
 // Experimental channel server service handler (uses experimental IO handler).
 #pragma once
 

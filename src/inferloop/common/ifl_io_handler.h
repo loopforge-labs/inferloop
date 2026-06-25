@@ -1,3 +1,6 @@
+// Copyright (C) 2026 InferLoopLabs
+// SPDX-License-Identifier: AGPL-3.0-only
+
 // Experimental IO handler with backpressure hooks.
 #if defined(__GNUC__) || defined(__clang__)
 #pragma GCC diagnostic push

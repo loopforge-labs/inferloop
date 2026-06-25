@@ -1,3 +1,6 @@
+// Copyright (C) 2026 InferLoopLabs
+// SPDX-License-Identifier: AGPL-3.0-only
+
 #pragma once
 
 #include "runtime_core/socket/socket_common.h"
@@ -8,9 +11,10 @@
  * @file http_types.h
  * @brief Core HTTP buffer types and socket I/O wrappers used by the HTTP protocol layer.
  *
- * Provides HttpBuffer (non-owning view) and HttpBlob (owned buffer) which replace
- * the SDP-specific CSdpBuffer and CSdpBlob in the ported HTTP stack.
- * Also provides ReadMsg/SendMsg socket helpers mapped from the SOS:: abstraction.
+ * Provides HttpBuffer (non-owning view) and HttpBlob (owned buffer) for the
+ * current HTTP stack.
+ * Also provides ReadMsg/SendMsg socket helpers aligned with the legacy
+ * argument order expected by the HTTP layer.
  */
 
 #include <cstddef>
@@ -25,7 +29,7 @@
 namespace runtime
 {
     // -------------------------------------------------------------------------
-    // HttpBuffer — non-owning buffer view  (replaces SDP::CSdpBuffer)
+    // HttpBuffer — non-owning buffer view
     // -------------------------------------------------------------------------
     struct HttpBuffer
     {
@@ -34,7 +38,7 @@ namespace runtime
     };
 
     // -------------------------------------------------------------------------
-    // HttpBlob — owned binary buffer  (replaces SDP::CSdpBlob)
+    // HttpBlob — owned binary buffer
     // -------------------------------------------------------------------------
     class RUNTIME_CORE_EXPORT HttpBlob
     {
@@ -73,8 +77,9 @@ namespace runtime
     };
 
     // -------------------------------------------------------------------------
-    // Socket I/O helpers  (replaces SOS::ReadMsg / SOS::SendMsg)
-    // These preserve the (buf, len, handle) argument order used in the SDP HTTP stack.
+    // Socket I/O helpers.
+    // These preserve the historical (buf, len, handle) argument order used by
+    // the HTTP layer.
     // -------------------------------------------------------------------------
     namespace http
     {
@@ -92,7 +97,7 @@ namespace runtime
     } // namespace http
 } // namespace runtime
 
-// Helper macro used by http_common.cpp (replaces SDP_ADD_STRING)
+// Helper macro used by http_common.cpp.
 #ifndef RUNTIME_CORE_ADD_STRING
 #define RUNTIME_CORE_ADD_STRING(BUF, STR)              \
     std::memcpy(BUF, STR, RUNTIME_CORE_STR_LEN(STR));  \

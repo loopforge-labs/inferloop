@@ -1,3 +1,6 @@
+// Copyright (C) 2026 InferLoopLabs
+// SPDX-License-Identifier: AGPL-3.0-only
+
 #pragma once
 #include <forward_list>
 #include <list>
@@ -25,10 +28,10 @@ namespace runtime
         static constexpr std::int32_t TIME_OUT_VALUE = 30;
 
     public:
-        class RUNTIME_CORE_EXPORT INestServerHttpSdpServiceFactory
+        class RUNTIME_CORE_EXPORT INestServerHttpServiceFactory
         {
         public:
-            virtual ~INestServerHttpSdpServiceFactory() noexcept;
+            virtual ~INestServerHttpServiceFactory() noexcept;
             virtual CNestServerHttpService* CreateNestServerHttpService() noexcept = 0;
         };
 
@@ -39,10 +42,10 @@ namespace runtime
 
 
             std::uint32_t m_nSysID;
-            INestServerHttpSdpServiceFactory* m_pServiceFactory;
+            INestServerHttpServiceFactory* m_pServiceFactory;
         };
 
-        static std::int32_t RegisterNestServerHttpSdpService(INestServerHttpSdpServiceFactory* pHttpSdpServiceFactory, std::uint16_t nTaskType = runtime::EN_SERVICE_CONTAINER_TYPE) noexcept;
+        static std::int32_t RegisterNestServerHttpService(INestServerHttpServiceFactory* pHttpServiceFactory, std::uint16_t nTaskType = runtime::EN_SERVICE_CONTAINER_TYPE) noexcept;
 
 #if defined(ENABLE_SSL) && ENABLE_SSL
 #ifdef __GNUC__
@@ -83,22 +86,22 @@ namespace runtime
         void setTaskID([[maybe_unused]] std::uint16_t id) noexcept {}
         void OnHttpAccept(runtime::socket::handle_type handle, std::uint16_t nPortNo) noexcept;
         void OnHttpAcceptSocket(runtime::socket::UniqueSocket&& socket, std::uint16_t nPortNo) noexcept;
-        void UnRegisterService(CNestServerHttpService* pHttpSdpService) noexcept;
+        void UnRegisterService(CNestServerHttpService* pHttpService) noexcept;
 
         void OnSdpMsg(CAcceptNewHttpRequestMsg& msg) noexcept;
         void OnSdpMsg(const CRegistereServerHttpServiceMsg& msg) noexcept;
 
     private:
         void ReleaseHandler(CServerHttpHandler* pServerHttpHandler) noexcept;
-        std::int32_t OnRegisterService(CNestServerHttpService* pHttpSdpService) noexcept;
+        std::int32_t OnRegisterService(CNestServerHttpService* pHttpService) noexcept;
         static std::int32_t TrimLastUrlPath(RuntimeString& rStrUrl) noexcept;
         void OnAccept(IHandleStream* pHandleStream, std::uint16_t nPortNo) noexcept;
 
     public:
         // Expose registration to plugins (thin wrapper around OnRegisterService).
-        std::int32_t RegisterHttpService(CNestServerHttpService* pHttpSdpService) noexcept
+        std::int32_t RegisterHttpService(CNestServerHttpService* pHttpService) noexcept
         {
-            return OnRegisterService(pHttpSdpService);
+            return OnRegisterService(pHttpService);
         }
 
         struct UrlProcDeleter
@@ -112,9 +115,9 @@ namespace runtime
             }
         };
         using UrlProcPtr = std::unique_ptr<IServerUrlProc, UrlProcDeleter>;
-        using url_sdp_service_map_type = std::map<RuntimeString, UrlProcPtr>;
+        using url_service_map_type = std::map<RuntimeString, UrlProcPtr>;
 
-        url_sdp_service_map_type m_mapUrlProc;
+        url_service_map_type m_mapUrlProc;
     };
 
     RUNTIME_CORE_EXPORT std::int32_t RegisterServerHttpDispatcher(std::uint16_t nTaskType = runtime::EN_SERVICE_CONTAINER_TYPE) noexcept;

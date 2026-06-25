@@ -1,3 +1,6 @@
+// Copyright (C) 2026 InferLoopLabs
+// SPDX-License-Identifier: AGPL-3.0-only
+
 // moved to http_handler_base.cpp
 
 inline char* runtime::CHttpHandlerBase::GetWritePtr() noexcept

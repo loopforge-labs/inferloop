@@ -1,3 +1,6 @@
+// Copyright (C) 2026 InferLoopLabs
+// SPDX-License-Identifier: AGPL-3.0-only
+
 // SwiGLU activation CUDA kernel (TRT-LLM adapted, Apache-2.0).
 // Fused: gate_out[i] = silu(gate[i]) * up[i]
 #pragma once

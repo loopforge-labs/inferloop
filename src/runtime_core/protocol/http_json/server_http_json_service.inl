@@ -1,3 +1,6 @@
+// Copyright (C) 2026 InferLoopLabs
+// SPDX-License-Identifier: AGPL-3.0-only
+
 template <typename HTTP_HEAD_TYPE, typename HTTP_BODY_TYPE, typename SERVICE_TYPE>
 inline runtime::CServerJsonUrlProc<HTTP_HEAD_TYPE, HTTP_BODY_TYPE, SERVICE_TYPE>::CServerJsonUrlProc(SERVICE_TYPE& rService) noexcept
     : CServerUrlProc<HTTP_HEAD_TYPE, SERVICE_TYPE>::CServerUrlProc(rService)

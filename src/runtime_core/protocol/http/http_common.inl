@@ -1,3 +1,6 @@
+// Copyright (C) 2026 InferLoopLabs
+// SPDX-License-Identifier: AGPL-3.0-only
+
 template <typename STRING_PARA>
 void runtime::AddString(char*& pBuffer, const STRING_PARA& str) noexcept
 {

@@ -9,7 +9,7 @@
 include_guard(GLOBAL)
 
 # ----------------------------------------------------------------------------
-# workshop_add_test
+# inferloop_add_test
 # ----------------------------------------------------------------------------
 # Registers a test with CTest using a target executable.
 #
@@ -31,17 +31,17 @@ include_guard(GLOBAL)
 #   add_executable(mytest test_main.cpp)
 #   
 #   # Basic usage
-#   workshop_add_test(TARGET mytest)
+#   inferloop_add_test(TARGET mytest)
 #   
 #   # With custom name and timeout
-#   workshop_add_test(
+#   inferloop_add_test(
 #       TARGET mytest
 #       NAME "MyCustomTest"
 #       TIMEOUT 120
 #   )
 #   
 #   # With labels and dependencies
-#   workshop_add_test(
+#   inferloop_add_test(
 #       TARGET integration_test
 #       LABELS "integration;slow"
 #       DEPENDS "unit_test"
@@ -54,11 +54,11 @@ include_guard(GLOBAL)
 #   ctest -R MyCustomTest              # Run specific test by name
 #   ctest --timeout 60                 # Override timeout
 #
-function(workshop_add_test)
+function(inferloop_add_test)
     # BUILD_TESTING is normally created by include(CTest). If a caller includes
     # this helper directly without CTest, quietly skip registration.
     if(NOT DEFINED BUILD_TESTING)
-        message(VERBOSE "workshop_add_test(): BUILD_TESTING is undefined; include(CTest) before registering tests")
+        message(VERBOSE "inferloop_add_test(): BUILD_TESTING is undefined; include(CTest) before registering tests")
         return()
     endif()
 
@@ -74,7 +74,7 @@ function(workshop_add_test)
 
     # Validate required arguments
     if(NOT WORKSHOP_TEST_TARGET)
-        message(FATAL_ERROR "workshop_add_test(): TARGET argument is required")
+        message(FATAL_ERROR "inferloop_add_test(): TARGET argument is required")
     endif()
 
     # Set defaults

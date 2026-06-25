@@ -1,3 +1,6 @@
+// Copyright (C) 2026 InferLoopLabs
+// SPDX-License-Identifier: AGPL-3.0-only
+
 #pragma once
 
 #if defined(_LINUX_PLATFORM_) || defined(_ANDROID_PLATFORM_) || defined(_ARM_LINUX_PLATFORM_)

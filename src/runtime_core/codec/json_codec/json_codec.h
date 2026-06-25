@@ -1,3 +1,6 @@
+// Copyright (C) 2026 InferLoopLabs
+// SPDX-License-Identifier: AGPL-3.0-only
+
 #pragma once
 
 #include <array>
@@ -85,20 +88,20 @@ namespace runtime
     template <typename T>
     inline std::int32_t JsonBindAttr(std::vector<T>& rAttr) noexcept;
 
-    std::int32_t JsonBindAttr(RuntimeString& rAttr) noexcept;
-    std::int32_t JsonBindAttr(RuntimeStringView& rAttr) noexcept;
-    std::int32_t JsonBindAttr(std::string& rAttr) noexcept;
-    std::int32_t JsonBindAttr(std::int8_t& rAttr) noexcept;
-    std::int32_t JsonBindAttr(std::int16_t& rAttr) noexcept;
-    std::int32_t JsonBindAttr(std::int32_t& rAttr) noexcept;
-    std::int32_t JsonBindAttr(std::int64_t& rAttr) noexcept;
-    std::int32_t JsonBindAttr(std::uint8_t& rAttr) noexcept;
-    std::int32_t JsonBindAttr(std::uint16_t& rAttr) noexcept;
-    std::int32_t JsonBindAttr(std::uint32_t& rAttr) noexcept;
-    std::int32_t JsonBindAttr(std::uint64_t& rAttr) noexcept;
-    std::int32_t JsonBindAttr(float& rAttr) noexcept;
-    std::int32_t JsonBindAttr(double& rAttr) noexcept;
-    std::int32_t JsonBindAttr(bool& rAttr) noexcept;
+    RUNTIME_CORE_EXPORT std::int32_t JsonBindAttr(RuntimeString& rAttr) noexcept;
+    RUNTIME_CORE_EXPORT std::int32_t JsonBindAttr(RuntimeStringView& rAttr) noexcept;
+    RUNTIME_CORE_EXPORT std::int32_t JsonBindAttr(std::string& rAttr) noexcept;
+    RUNTIME_CORE_EXPORT std::int32_t JsonBindAttr(std::int8_t& rAttr) noexcept;
+    RUNTIME_CORE_EXPORT std::int32_t JsonBindAttr(std::int16_t& rAttr) noexcept;
+    RUNTIME_CORE_EXPORT std::int32_t JsonBindAttr(std::int32_t& rAttr) noexcept;
+    RUNTIME_CORE_EXPORT std::int32_t JsonBindAttr(std::int64_t& rAttr) noexcept;
+    RUNTIME_CORE_EXPORT std::int32_t JsonBindAttr(std::uint8_t& rAttr) noexcept;
+    RUNTIME_CORE_EXPORT std::int32_t JsonBindAttr(std::uint16_t& rAttr) noexcept;
+    RUNTIME_CORE_EXPORT std::int32_t JsonBindAttr(std::uint32_t& rAttr) noexcept;
+    RUNTIME_CORE_EXPORT std::int32_t JsonBindAttr(std::uint64_t& rAttr) noexcept;
+    RUNTIME_CORE_EXPORT std::int32_t JsonBindAttr(float& rAttr) noexcept;
+    RUNTIME_CORE_EXPORT std::int32_t JsonBindAttr(double& rAttr) noexcept;
+    RUNTIME_CORE_EXPORT std::int32_t JsonBindAttr(bool& rAttr) noexcept;
 
     // =========================================================================
     // JsonBindAttr — write overloads (T → SJsonWriter)
@@ -123,20 +126,20 @@ namespace runtime
     template <typename T>
     inline std::int32_t JsonBindAttrImpi(T& rAttr, SJsonWriter* pJsonWriter) noexcept;
 
-    std::int32_t JsonBindAttr(RuntimeString& rAttr, SJsonWriter* pJsonWriter) noexcept;
-    std::int32_t JsonBindAttr(RuntimeStringView& rAttr, SJsonWriter* pJsonWriter) noexcept;
-    std::int32_t JsonBindAttr(std::string& rAttr, SJsonWriter* pJsonWriter) noexcept;
-    std::int32_t JsonBindAttr(std::int8_t rAttr, SJsonWriter* pJsonWriter) noexcept;
-    std::int32_t JsonBindAttr(std::int16_t rAttr, SJsonWriter* pJsonWriter) noexcept;
-    std::int32_t JsonBindAttr(std::int32_t rAttr, SJsonWriter* pJsonWriter) noexcept;
-    std::int32_t JsonBindAttr(std::int64_t rAttr, SJsonWriter* pJsonWriter) noexcept;
-    std::int32_t JsonBindAttr(std::uint8_t rAttr, SJsonWriter* pJsonWriter) noexcept;
-    std::int32_t JsonBindAttr(std::uint16_t rAttr, SJsonWriter* pJsonWriter) noexcept;
-    std::int32_t JsonBindAttr(std::uint32_t rAttr, SJsonWriter* pJsonWriter) noexcept;
-    std::int32_t JsonBindAttr(std::uint64_t rAttr, SJsonWriter* pJsonWriter) noexcept;
-    std::int32_t JsonBindAttr(float rAttr, SJsonWriter* pJsonWriter) noexcept;
-    std::int32_t JsonBindAttr(double rAttr, SJsonWriter* pJsonWriter) noexcept;
-    std::int32_t JsonBindAttr(bool rAttr, SJsonWriter* pJsonWriter) noexcept;
+    RUNTIME_CORE_EXPORT std::int32_t JsonBindAttr(RuntimeString& rAttr, SJsonWriter* pJsonWriter) noexcept;
+    RUNTIME_CORE_EXPORT std::int32_t JsonBindAttr(RuntimeStringView& rAttr, SJsonWriter* pJsonWriter) noexcept;
+    RUNTIME_CORE_EXPORT std::int32_t JsonBindAttr(std::string& rAttr, SJsonWriter* pJsonWriter) noexcept;
+    RUNTIME_CORE_EXPORT std::int32_t JsonBindAttr(std::int8_t rAttr, SJsonWriter* pJsonWriter) noexcept;
+    RUNTIME_CORE_EXPORT std::int32_t JsonBindAttr(std::int16_t rAttr, SJsonWriter* pJsonWriter) noexcept;
+    RUNTIME_CORE_EXPORT std::int32_t JsonBindAttr(std::int32_t rAttr, SJsonWriter* pJsonWriter) noexcept;
+    RUNTIME_CORE_EXPORT std::int32_t JsonBindAttr(std::int64_t rAttr, SJsonWriter* pJsonWriter) noexcept;
+    RUNTIME_CORE_EXPORT std::int32_t JsonBindAttr(std::uint8_t rAttr, SJsonWriter* pJsonWriter) noexcept;
+    RUNTIME_CORE_EXPORT std::int32_t JsonBindAttr(std::uint16_t rAttr, SJsonWriter* pJsonWriter) noexcept;
+    RUNTIME_CORE_EXPORT std::int32_t JsonBindAttr(std::uint32_t rAttr, SJsonWriter* pJsonWriter) noexcept;
+    RUNTIME_CORE_EXPORT std::int32_t JsonBindAttr(std::uint64_t rAttr, SJsonWriter* pJsonWriter) noexcept;
+    RUNTIME_CORE_EXPORT std::int32_t JsonBindAttr(float rAttr, SJsonWriter* pJsonWriter) noexcept;
+    RUNTIME_CORE_EXPORT std::int32_t JsonBindAttr(double rAttr, SJsonWriter* pJsonWriter) noexcept;
+    RUNTIME_CORE_EXPORT std::int32_t JsonBindAttr(bool rAttr, SJsonWriter* pJsonWriter) noexcept;
 
     // =========================================================================
     // JsonBindAttr — read overloads (SJsonReader → T)
@@ -167,19 +170,19 @@ namespace runtime
     std::int32_t NumberBindAttrImpi(T& rAttr, SJsonReader* pJsonReader) noexcept;
 
     RUNTIME_CORE_EXPORT std::int32_t JsonBindAttr(RuntimeString& rAttr, SJsonReader* pJsonReader) noexcept;
-    std::int32_t JsonBindAttr(RuntimeStringView& rAttr, SJsonReader* pJsonReader) noexcept;
+    RUNTIME_CORE_EXPORT std::int32_t JsonBindAttr(RuntimeStringView& rAttr, SJsonReader* pJsonReader) noexcept;
     RUNTIME_CORE_EXPORT std::int32_t JsonBindAttr(std::string& rAttr, SJsonReader* pJsonReader) noexcept;
-    std::int32_t JsonBindAttr(std::int8_t& rAttr, SJsonReader* pJsonReader) noexcept;
-    std::int32_t JsonBindAttr(std::int16_t& rAttr, SJsonReader* pJsonReader) noexcept;
-    std::int32_t JsonBindAttr(std::int32_t& rAttr, SJsonReader* pJsonReader) noexcept;
-    std::int32_t JsonBindAttr(std::int64_t& rAttr, SJsonReader* pJsonReader) noexcept;
-    std::int32_t JsonBindAttr(std::uint8_t& rAttr, SJsonReader* pJsonReader) noexcept;
-    std::int32_t JsonBindAttr(std::uint16_t& rAttr, SJsonReader* pJsonReader) noexcept;
-    std::int32_t JsonBindAttr(std::uint32_t& rAttr, SJsonReader* pJsonReader) noexcept;
-    std::int32_t JsonBindAttr(std::uint64_t& rAttr, SJsonReader* pJsonReader) noexcept;
-    std::int32_t JsonBindAttr(float& rAttr, SJsonReader* pJsonReader) noexcept;
-    std::int32_t JsonBindAttr(double& rAttr, SJsonReader* pJsonReader) noexcept;
-    std::int32_t JsonBindAttr(bool& rAttr, SJsonReader* pJsonReader) noexcept;
+    RUNTIME_CORE_EXPORT std::int32_t JsonBindAttr(std::int8_t& rAttr, SJsonReader* pJsonReader) noexcept;
+    RUNTIME_CORE_EXPORT std::int32_t JsonBindAttr(std::int16_t& rAttr, SJsonReader* pJsonReader) noexcept;
+    RUNTIME_CORE_EXPORT std::int32_t JsonBindAttr(std::int32_t& rAttr, SJsonReader* pJsonReader) noexcept;
+    RUNTIME_CORE_EXPORT std::int32_t JsonBindAttr(std::int64_t& rAttr, SJsonReader* pJsonReader) noexcept;
+    RUNTIME_CORE_EXPORT std::int32_t JsonBindAttr(std::uint8_t& rAttr, SJsonReader* pJsonReader) noexcept;
+    RUNTIME_CORE_EXPORT std::int32_t JsonBindAttr(std::uint16_t& rAttr, SJsonReader* pJsonReader) noexcept;
+    RUNTIME_CORE_EXPORT std::int32_t JsonBindAttr(std::uint32_t& rAttr, SJsonReader* pJsonReader) noexcept;
+    RUNTIME_CORE_EXPORT std::int32_t JsonBindAttr(std::uint64_t& rAttr, SJsonReader* pJsonReader) noexcept;
+    RUNTIME_CORE_EXPORT std::int32_t JsonBindAttr(float& rAttr, SJsonReader* pJsonReader) noexcept;
+    RUNTIME_CORE_EXPORT std::int32_t JsonBindAttr(double& rAttr, SJsonReader* pJsonReader) noexcept;
+    RUNTIME_CORE_EXPORT std::int32_t JsonBindAttr(bool& rAttr, SJsonReader* pJsonReader) noexcept;
 
     // -------------------------------------------------------------------------
     // CheckParamExist — used by JSON_BIND_ATTR macros

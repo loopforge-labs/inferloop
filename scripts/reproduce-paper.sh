@@ -25,9 +25,9 @@ args=(
     --ssh-user "${SSH_USER:-ubuntu}"
     --server-host "${SERVER_HOST}"
     --server-private-ip "${SERVER_PRIVATE_IP}"
-    --server-work-root "${REMOTE_WORK_ROOT:-/home/${SSH_USER:-ubuntu}/workshop/out-inferloop-run}"
-    --agent-work-root "${REMOTE_WORK_ROOT:-/home/${SSH_USER:-ubuntu}/workshop/out-inferloop-run}"
-    --server-build-root "${REMOTE_BUILD_ROOT:-/home/${SSH_USER:-ubuntu}/workshop/out/linux-cloud}"
+    --server-work-root "${REMOTE_WORK_ROOT:-/home/${SSH_USER:-ubuntu}/inferloop/out-inferloop-run}"
+    --agent-work-root "${REMOTE_WORK_ROOT:-/home/${SSH_USER:-ubuntu}/inferloop/out-inferloop-run}"
+    --server-build-root "${REMOTE_BUILD_ROOT:-/home/${SSH_USER:-ubuntu}/inferloop/out/linux-cloud}"
     --backend "${BACKEND}"
     --model-path "${MODEL_PATH}"
     --rates "${INFERLOOP_RATES:-5,10,15,20}"
@@ -44,7 +44,7 @@ if [[ "${TOPOLOGY}" != "single" && -z "${CPU_PUBLIC_HOST:-}" ]]; then
 fi
 
 if [[ "${TOPOLOGY}" != "single" && -n "${CPU_PUBLIC_HOST:-}" ]]; then
-    args+=(--agent-host "${CPU_PUBLIC_HOST}" --agent-build-root "${REMOTE_AGENT_BUILD_ROOT:-${REMOTE_BUILD_ROOT:-/home/${SSH_USER:-ubuntu}/workshop/out/linux-cloud}}")
+    args+=(--agent-host "${CPU_PUBLIC_HOST}" --agent-build-root "${REMOTE_AGENT_BUILD_ROOT:-${REMOTE_BUILD_ROOT:-/home/${SSH_USER:-ubuntu}/inferloop/out/linux-cloud}}")
 fi
 
 if [[ -n "${GPU_PUBLIC_HOST_2:-}" && -n "${GPU2_PRIVATE_IP:-}" ]]; then

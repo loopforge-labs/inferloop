@@ -590,7 +590,7 @@ def main() -> int:
     parser.add_argument("--ssh-user", default="ubuntu")
     parser.add_argument("--server-host", required=True, help="GPU host (Machine G1).")
     parser.add_argument("--server-private-ip", required=True, help="Private IP used by Machine C to reach vLLM.")
-    parser.add_argument("--repo-root", default="/home/ubuntu/workshop")
+    parser.add_argument("--repo-root", default="/home/ubuntu/inferloop")
     parser.add_argument("--model-path", required=True)
     parser.add_argument("--tokenizer", required=True)
     parser.add_argument("--rates", default="10,30")

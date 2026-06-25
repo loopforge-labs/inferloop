@@ -1,3 +1,6 @@
+// Copyright (C) 2026 InferLoopLabs
+// SPDX-License-Identifier: AGPL-3.0-only
+
 #include "runtime_core/project_assert.h"
 
 #include "runtime_core/timer/timer_handler_node.h"

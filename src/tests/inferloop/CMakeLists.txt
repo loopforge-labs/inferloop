@@ -23,7 +23,7 @@ target_link_libraries(test_inferloop
         Threads::Threads
 )
 
-workshop_add_test(
+inferloop_add_test(
     NAME inferloop.unit
     TARGET test_inferloop
     LABELS "unit;inferloop"
