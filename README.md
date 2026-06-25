@@ -109,13 +109,13 @@ We are launching a **Crowdfunding & Co-creation Program** to bridge the gap betw
 ### How to Participate:
 
 1. **Hardware Providers (算力众筹)**:
-   * If you have access to GPU/NPU hardware (NVIDIA A10/L40S/RTX4090, AMD MI300, Huawei Ascend 910B/910C, Hygon DCU) and are willing to provide a temporary remote test environment (SSH, Dev Container, or Jupyter Notebook) for debugging, please **[Open an Issue with the `hardware-provider` label](https://github.com/loopforge-labs/inferloop/issues/new?title=[Hardware]+Lending+<GPU_MODEL>+for+Testing)**.
+   * If you have access to GPU/NPU hardware (NVIDIA A10/L40S/RTX4090, AMD MI300, Huawei Ascend 910B/910C, Hygon DCU) and are willing to provide a temporary remote test environment (SSH, Dev Container, or Jupyter Notebook) for debugging, please **[Open an Issue with the `hardware-provider` label](https://github.com/inferlooplabs/inferloop/issues/new?title=[Hardware]+Lending+<GPU_MODEL>+for+Testing)**.
    * Our core engineering team will log into your environment, adapt the native kernels (CANN, ROCm, cuBLAS), and ensure the benchmarking suite passes.
 
 2. **Paper Co-authorship (论文众筹)**:
    * Our preprint paper is hosted in `papers/inferloop/preprint/main.tex`. 
    * If you contribute significant hardware resources or help implement/optimize core C++ operators (e.g., adapting CANN attention ops or ROCm GEMM kernels), you will be invited as a **Co-author** on our TechRxiv preprint and subsequent formal conference submissions!
-   * Please pitch your ideas, claim tasks, or discuss optimization strategies in our **[GitHub Discussions](https://github.com/loopforge-labs/inferloop/discussions)**.
+   * Please pitch your ideas, claim tasks, or discuss optimization strategies in our **[GitHub Discussions](https://github.com/inferlooplabs/inferloop/discussions)**.
 
 ### 🔒 Privacy & Open Source Compliance
 * **No Public Emails**: To protect your privacy and prevent spam, we do not list personal emails or WeChat contacts. All technical discussions, hardware coordination, and task assignments are conducted openly and transparently via GitHub Issues and Discussions.
