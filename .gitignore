@@ -1,38 +1,34 @@
-# Prerequisites
+# Build prerequisites
 *.d
 
-# Compiled Object files
+# Compiled object files
 *.slo
 *.lo
 *.o
 *.obj
 
-# Precompiled Headers
+# Precompiled headers
 *.gch
 *.pch
 
-# Linker files
+# Linker and debugger files
 *.ilk
-
-# Debugger Files
 *.pdb
+*.dwo
 
-# Compiled Dynamic libraries
+# Compiled libraries
 *.so
+*.so.*
 *.dylib
 *.dll
-*.so.*
-
-
-# Fortran module files
-*.mod
-*.smod
-
-# Compiled Static libraries
 *.lai
 *.la
 *.a
 *.lib
+
+# Fortran module files
+*.mod
+*.smod
 
 # Executables
 *.exe
@@ -40,30 +36,99 @@
 *.app
 
 # Build directories
-build/
-Build/
-build-*/
+/build/
+/Build/
+/build-*/
+/out/
+/out-*/
+/cmake-build-*/
 
 # CMake generated files
-CMakeFiles/
-CMakeCache.txt
-cmake_install.cmake
-Makefile
-install_manifest.txt
-compile_commands.json
+/CMakeFiles/
+/CMakeCache.txt
+/cmake_install.cmake
+/Makefile
+/install_manifest.txt
+/compile_commands.json
+Testing/
+.cache/
+
+# Local runtime, test, and experiment directories
+/.dbg/
+/.debug-run/
+/log/
+/.runtime-test/
+/.testrun/
+/.tmp*/
+/.work/
+/.env
+artifact/**/results/
+inferloop-release/results/
+papers/**/experiment/result/
+/configs/*.local
+/configs/*.env.local
+
+# Local dependency caches
+/.vcpkg-local/
+/.vcpkg-root/
+/.vcpkg-writable/
+/vcpkg_installed/
+
+# Editor and IDE metadata
+/.vs/
+/.vscode/
+/.idea/
+/.cursor/
 
 # Temporary files
 *.tmp
 *.log
 *.bak
 *.swp
+*.swo
 
-# vcpkg
-vcpkg_installed/
+# Python cache
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+ENV/
 
-# debug information files
-*.dwo
+# OS and shell leftovers
+.DS_Store
+/.bash_history
 
-# test output & cache
-Testing/
-.cache/
+# LaTeX build artifacts
+papers/**/article/*.aux
+papers/**/article/*.bbl
+papers/**/article/*.blg
+papers/**/article/*.fdb_latexmk
+papers/**/article/*.fls
+papers/**/article/*.lof
+papers/**/article/*.log
+papers/**/article/*.lot
+papers/**/article/*.nav
+papers/**/article/*.out
+papers/**/article/*.pdf
+papers/**/article/*.snm
+papers/**/article/*.synctex.gz
+papers/**/article/*.toc
+papers/**/article/*.xdv
+papers/**/article/*.build.log
+papers/**/preprint/*.aux
+papers/**/preprint/*.bbl
+papers/**/preprint/*.blg
+papers/**/preprint/*.fdb_latexmk
+papers/**/preprint/*.fls
+papers/**/preprint/*.lof
+papers/**/preprint/*.log
+papers/**/preprint/*.lot
+papers/**/preprint/*.nav
+papers/**/preprint/*.out
+papers/**/preprint/*.pdf
+papers/**/preprint/*.snm
+papers/**/preprint/*.synctex.gz
+papers/**/preprint/*.toc
+papers/**/preprint/*.xdv
+papers/**/preprint/*.build.log

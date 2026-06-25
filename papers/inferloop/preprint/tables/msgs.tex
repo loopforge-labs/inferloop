@@ -1,0 +1,32 @@
+\begin{table}[ht]
+\centering
+\caption{Wire-protocol message types.}
+\label{tab:msgs}
+\small
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lll}
+\toprule
+\textbf{Message} & \textbf{Direction} & \textbf{Key fields} \\
+\midrule
+\texttt{InferReq} & Client$\to$Agent$\to$Server
+  & requestId, promptTokens, maxNewTokens \\
+\texttt{ServerCredit} & Server$\to$Agent (once)
+  & totalTaskCapacity, taskCounts$^{\dag}$ \\
+\texttt{GpuSubmit} & NetReactor$\to$CudaReactor
+  & requestId, reservedKvBytes \\
+\texttt{GpuFirstToken} & CudaReactor$\to$NetReactor
+  & requestId \\
+\texttt{GpuComplete} & CudaReactor$\to$NetReactor
+  & requestId, statusCode, capacityCounts$^{\dag}$ \\
+\texttt{Token} & Server$\to$Agent$\to$Client
+  & requestId (first-token notice) \\
+\texttt{InferRsp} & Server$\to$Agent$\to$Client
+  & requestId, statusCode, ttftUs, e2eUs, capacityCounts$^{\dag}$ \\
+\bottomrule
+\end{tabular}%
+}
+
+\smallskip\noindent{\footnotesize $^{\dag}$The current prototype
+propagates capacity as task counts (remaining slots); the GPU-boundary
+reservation (\texttt{GpuSubmit}) operates at token/byte granularity.}
+\end{table}

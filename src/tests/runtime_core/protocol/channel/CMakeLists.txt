@@ -1,0 +1,13 @@
+target_sources(test_runtime_core
+    PRIVATE
+        ${CMAKE_CURRENT_LIST_DIR}/test_channel_async_acceptor.cpp
+        ${CMAKE_CURRENT_LIST_DIR}/test_channel_client_handler.cpp
+        ${CMAKE_CURRENT_LIST_DIR}/test_channel_client_server_service.cpp
+        ${CMAKE_CURRENT_LIST_DIR}/test_channel_client_service.cpp
+        ${CMAKE_CURRENT_LIST_DIR}/test_channel_connector_impl.cpp
+        ${CMAKE_CURRENT_LIST_DIR}/test_channel_server_handler.cpp
+        ${CMAKE_CURRENT_LIST_DIR}/test_channel_service.cpp
+        ${CMAKE_CURRENT_LIST_DIR}/test_channel_socket_service.cpp
+        ${CMAKE_CURRENT_LIST_DIR}/test_channel_tcp_acceptor.cpp
+        ${CMAKE_CURRENT_LIST_DIR}/test_channel_tcp_connector.cpp
+)

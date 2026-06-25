@@ -1,0 +1,9 @@
+target_sources(test_runtime_core
+    PRIVATE
+        ${CMAKE_CURRENT_LIST_DIR}/test_os_file.cpp
+        ${CMAKE_CURRENT_LIST_DIR}/test_os_last_error.cpp
+        ${CMAKE_CURRENT_LIST_DIR}/test_os_signal.cpp
+        ${CMAKE_CURRENT_LIST_DIR}/test_os_socket.cpp
+        ${CMAKE_CURRENT_LIST_DIR}/test_os_thread.cpp
+        ${CMAKE_CURRENT_LIST_DIR}/test_os_time.cpp
+)

@@ -1,0 +1,112 @@
+\begin{figure}[t]
+\centering
+\resizebox{\columnwidth}{!}{%
+\begin{tikzpicture}[
+  >=stealth,
+  box/.style={draw, rounded corners, minimum width=1.2cm,
+              minimum height=0.5cm, font=\scriptsize, align=center},
+  rbox/.style={draw, thick, rounded corners, fill=blue!8,
+               minimum width=1.4cm, minimum height=0.9cm,
+               font=\scriptsize, align=center},
+  abox/.style={draw, thick, rounded corners, fill=green!8,
+               minimum width=1.4cm, minimum height=0.8cm,
+               font=\scriptsize, align=center},
+  lbbox/.style={draw, thick, rounded corners, fill=gray!15,
+                minimum width=2.0cm, minimum height=0.5cm,
+                font=\scriptsize\bfseries, align=center},
+  grp/.style={draw, thick, dashed, rounded corners,
+              fill=orange!6, inner sep=0pt},
+  arr/.style={->, thick},
+  p2p/.style={<->, thick, blue!60!black},
+  credit/.style={->, thick, red!70!black, dashed},
+  lbl/.style={font=\scriptsize\itshape, text=gray!60!black, align=right},
+]
+
+% Y-coordinates
+\def\ycl{0}
+\def\ylb{-1.0}
+\def\yag{-2.5}
+\def\ysv{-4.6}
+
+% X-coordinates
+\def\xlbl{-2.1}
+\def\xa{0}
+\def\xb{3.2}
+
+% === Tier labels (left) ===
+\node[lbl] at (\xlbl, \ycl) {Client tier};
+\node[lbl] at (\xlbl, \ylb) {L4 TCP LB\\{\tiny TCP backpressure}};
+\node[lbl] at (\xlbl, \yag) {Agent tier\\{\tiny ($N$ reactors)}\\{\tiny credit + gate}};
+\node[lbl] at (\xlbl, \ysv) {GPU Server tier\\{\tiny ($M$ reactors)}\\{\tiny greedy + recovery}\\{\tiny RTC + P2P}};
+
+% === Client tier ===
+\node[box, fill=yellow!15] (c1) at (\xa, \ycl) {Client};
+\node[box, fill=yellow!15] (c2) at (\xb, \ycl) {Client};
+\path (c1) -- (c2) node[midway, font=\scriptsize] {$\cdots$};
+
+% === L4 Load Balancer (VIP) ===
+\node[lbbox] (lb) at (1.6, \ylb) {L4 LB / VIP};
+
+% === Agent tier ===
+\node[abox] (a1) at (\xa, \yag) {Agent$_1$\\{\tiny budget table}};
+\node[abox] (a2) at (\xb, \yag) {Agent$_N$\\{\tiny budget table}};
+\path (a1) -- (a2) node[midway, font=\scriptsize] {$\cdots$};
+
+% === GPU Server tier ===
+% Draw Server Group background FIRST
+\node[grp, minimum width=3.4cm, minimum height=1.9cm] (sg1) at (\xa, \ysv) {};
+\node[font=\tiny\bfseries, text=orange!70!black, anchor=north, yshift=-1mm]
+  at (sg1.north) {Server Group (Node 1)};
+\node[font=\tiny, text=orange!60!black, anchor=south, yshift=1mm]
+  at (sg1.south) {shared host overdraft pool $O^{\max}_{\mathrm{node}}$};
+
+% Draw Servers OVER the background
+\node[rbox] (r1) at (\xa-0.8, \ysv) {Server$_1$\\{\tiny KV+GPU$_1$}};
+\node[rbox] (r2) at (\xa+0.8, \ysv) {Server$_2$\\{\tiny KV+GPU$_2$}};
+
+\node[rbox] (r3) at (\xb, \ysv) {Server$_M$\\{\tiny KV+GPU$_M$}};
+\path (sg1.east) -- (r3.west) node[midway, font=\scriptsize] {$\cdots$};
+
+% === Clients -> LB ===
+\draw[arr] (c1.south) -- (lb.north);
+\draw[arr] (c2.south) -- (lb.north);
+
+% === LB -> Agents ===
+\draw[arr] (lb.south) -- (a1.north);
+\draw[arr] (lb.south) -- (a2.north);
+
+% === Agent <-> Servers ===
+\draw[p2p] (a1.south) -- (r1.north);
+\draw[p2p] (a1.south) -- (r2.north);
+\draw[p2p] (a2.south) -- (r3.north);
+
+% === Annotations ===
+\draw[credit] (r2.north east) .. controls (\xa+1.6, \ysv+1.0) and (\xa+1.0, \yag-0.5) .. (a1.south east)
+  node[pos=0.4, right, font=\tiny, text=red!70!black, align=left] {credit\\feedback};
+
+\node[font=\tiny, text=blue!60!black, anchor=east] at (\xa-0.6, \yag-0.8) {thread-level P2P};
+
+% === Partition brackets ===
+\draw[decorate, decoration={brace, amplitude=3pt, mirror}, thick, gray!50]
+  (\xa-1.8, \ysv-1.1) -- (\xa+1.8, \ysv-1.1)
+  node[midway, below=3pt, font=\tiny, text=gray!60!black] {Agent$_1$ partition};
+
+\draw[decorate, decoration={brace, amplitude=3pt, mirror}, thick, gray!50]
+  (\xb-0.8, \ysv-1.1) -- (\xb+0.8, \ysv-1.1)
+  node[midway, below=3pt, font=\tiny, text=gray!60!black] {Agent$_N$ partition};
+
+\end{tikzpicture}%
+}
+\caption{\sys{} three-tier architecture.
+  Clients connect via an L4 load balancer; TCP backpressure
+  propagates overload to clients.
+  Each Agent owns a \emph{disjoint} partition of GPU Servers,
+  connected by thread-level P2P TCP; responses carry credit
+  feedback.
+  On multi-GPU nodes, co-resident Servers form a
+  \emph{Server Group} sharing a node-level staging pool, and the same
+  grouping transparently supports tensor parallelism.
+  Within each Server, an RTC reactor runs greedy admission and
+  performs local priority recovery when the engine preempts.}
+\label{fig:arch}
+\end{figure}

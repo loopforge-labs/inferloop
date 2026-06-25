@@ -1,0 +1,6 @@
+/.vs
+/out
+*.o
+/build
+/Debug
+/.cache
