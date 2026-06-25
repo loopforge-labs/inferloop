@@ -16,6 +16,12 @@
 #include <cstdint>
 #include <new>
 
+#ifdef INFERLOOP_HAS_CUDA_RUNTIME
+#include <cuda_runtime.h>
+#include <cuda_fp16.h>
+#include <cublas_v2.h>
+#endif
+
 // ─────────────────────────────────────────────────────────────────────────────
 // Shared inline no-op stubs used by all three backends in mock mode.
 // ─────────────────────────────────────────────────────────────────────────────

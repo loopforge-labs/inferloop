@@ -339,7 +339,7 @@ vLLM 的调度器采用 Python 编写，这带来了三个无法规避的性能�
 * **学术回报**：对于有实质性智力贡献（Intellectual Contribution）的开发者，我们将直接邀请您加入 InferLoop 预印本转化为正式顶会投递稿时的 **Co-author（联合作者）** 列表，共享核心学术荣誉。
 
 ### 👉 参与大本营
-请直接在 GitHub 仓库中 **[提交一个带有 `hardware-provider` 标签的 Issue](https://github.com/inferlooplabs/inferloop/issues/new?title=[Hardware]+Lending+<GPU_MODEL>+for+Testing)**。日常的优化想法或技术碰撞，请前往 **[GitHub Discussions](https://github.com/inferlooplabs/inferloop/discussions)**。
+请直接在 GitHub 仓库中 **[提交一个带有 `hardware-provider` 标签的 Issue](https://github.com/loopforge-labs/inferloop/issues/new?title=[Hardware]+Lending+<GPU_MODEL>+for+Testing)**。日常的优化想法或技术碰撞，请前往 **[GitHub Discussions](https://github.com/loopforge-labs/inferloop/discussions)**。
 
 ### 🔒 隐私与开源规范保证
 为了保护所有参与者的隐私，我们**不公布任何个人真实邮箱、微信或钉钉联系方式**。所有的算力协调、技术细节讨论和任务分配均在 GitHub Issues 和 Discussions 中公开、透明、规范地进行。
@@ -349,6 +349,6 @@ vLLM 的调度器采用 Python 编写，这带来了三个无法规避的性能�
 git config --global user.email "YOUR_GITHUB_ID+username@users.noreply.github.com"
 ```
 
-👉 **GitHub 仓库大本营**：[github.com/inferlooplabs/inferloop](https://github.com/inferlooplabs/inferloop)
+👉 **GitHub 仓库大本营**：[github.com/loopforge-labs/inferloop](https://github.com/loopforge-labs/inferloop)
 
 在这里，没有商业套路，只有 `git commit`、`pdflatex` 和真金白银的算力调优。我们在 GitHub Issues 和 Discussions 里等你。

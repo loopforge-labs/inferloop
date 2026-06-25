@@ -31,7 +31,7 @@ terms of that license.
 
 If your intended use requires a separate commercial arrangement,
 production support commitment, or custom licensing terms, please contact
-InferLoopLabs separately through GitHub Issues or GitHub Discussions.
+InferLoopLabs separately through GitHub Issues, GitHub Discussions, or email.
 
 ## Contact
 
@@ -39,6 +39,7 @@ To discuss commercial cooperation, please open:
 
 - a GitHub Issue for concrete requirements, deployment constraints, or hardware targets
 - a GitHub Discussion for broader collaboration, roadmap alignment, or partnership topics
+- or email `fangw717161@gmail.com` for direct commercial contact
 
 To help us respond efficiently, please include:
 
@@ -47,10 +48,12 @@ To help us respond efficiently, please include:
 - expected workload profile
 - whether you need licensing, support, optimization, or custom integration
 
-## No Public Direct Contact List
+## Preferred Contact Path
 
-To reduce spam and keep project communication transparent, this repository
-does not publish personal email addresses or private contact handles in
-the source tree.
+GitHub Issues and GitHub Discussions remain the preferred public collaboration
+channels for most topics.
 
-Please use the repository's public collaboration channels first.
+For direct commercial inquiries, private licensing discussions, or production
+support conversations, you may also contact:
+
+- `fangw717161@gmail.com`

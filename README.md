@@ -1,4 +1,4 @@
-# InferLoop: A Unified C++ LLM Serving Framework with Closed-Loop Admission Control
+# InferLoop
 
 [![License](https://img.shields.io/badge/License-AGPL_3.0_only-blue.svg)](https://www.gnu.org/licenses/agpl-3.0.en.html)
 [![Language](https://img.shields.io/badge/Language-C%2B%2B17-orange.svg)](https://en.cppreference.com/w/cpp/17)
@@ -6,97 +6,227 @@
 [![Hardware](https://img.shields.io/badge/Hardware-CUDA%20%7C%20ROCm%20%7C%20CANN-blueviolet.svg)](#)
 [![Paper](https://img.shields.io/badge/Paper-TechRxiv_Preprint-red.svg)](papers/inferloop/preprint/main.tex)
 
-**InferLoop** is a high-performance, unified C++ LLM serving framework designed specifically for low-latency, high-concurrency online streaming workloads on heterogeneous hardware (NVIDIA CUDA, AMD ROCm, Huawei Ascend CANN, Hygon DCU). 
+**InferLoop is a pure C++ inference service stack for predictable LLM latency under bursty online traffic.**
 
-By replacing traditional static concurrency thresholds with a **closed-loop, credit-based flow control protocol** and introducing a **server-side local bounded cache**, InferLoop eliminates the catastrophic preemption-recompute spirals that plague high-concurrency LLM deployments while maintaining $>99\%$ GPU kernel utilization.
+It is built for the failure mode that many online deployments eventually hit: **not eviction itself, but unbounded requeue after eviction**. InferLoop keeps admission deterministic at the Agent edge and keeps recovery local at the GPU boundary.
 
----
+> InferLoop is **not anti-eviction**.  
+> It is **anti-unbounded-eviction-spiral**.
 
-## 🌟 Key Architectural Contributions
-
-### 1. GPU-Capacity-Aware Agent (C1) — Closed-Loop Flow Control
-Traditional API gateways use static concurrency caps (`max_concurrent=N`)—a blind guess that is either too conservative (starving the GPU) or too aggressive (triggering OOM/preemption). 
-* **Credit Protocol**: InferLoop's Agent maintains a real-time credit ledger for each GPU Server. Credits are **piggybacked on every streaming token response** with zero extra network round-trips.
-* **Deterministic Admission**: A request is routed only when a server has confirmed physical capacity. When all servers are saturated, the Agent queues requests locally and propagates **TCP backpressure** upstream, preventing server-side overload.
-
-### 2. Server-Side Local Bounded Cache (C2) — Bounded Preemption Spirals
-In traditional engines (like vLLM), when memory pressure forces preemption, evicted requests are thrown back to a global external queue where they must re-compete for admission, triggering an unbounded preemption-recompute spiral.
-* **Local Staging Cache**: InferLoop retains preempted requests' metadata in a co-located host-memory cache (`m_cachedJobs`) at the GPU boundary.
-* **Priority Re-dispatch**: Upon the next completion that frees KV capacity, the local cache is popped **before** admitting new staged requests, re-dispatching the evicted request locally in the *same event-loop tick*.
-* **Bounded Spiral**: The local cache is strictly bounded by `m_maxCachedJobs`. Once full, new requests are rejected with `QUEUE_FULL`, ensuring **zero OOM** and keeping the preemption spiral mathematically bounded.
-
-### 3. Unified C++ Multi-Backend Framework (C3) — Sub-Microsecond Event Loop
-InferLoop is built entirely in C++17 on top of a share-nothing Run-to-Completion (RTC) reactor framework, eliminating PyTorch/Python overhead:
-* **No GIL / No IPC**: The entire admission control, staging queue, and GPU dispatch execute in a single address space, avoiding Python's Global Interpreter Lock (GIL) and ZMQ IPC overhead (~100μs per message).
-* **Hardware Portability**: A narrow, hardware-agnostic executor interface (`Submit`, `Poll`, `QueryBudget`) wraps native backends (TensorRT-LLM, llama.cpp, CANN, ROCm) with consistent scheduling semantics.
+**Tagline**: Pure C++ online LLM serving with deterministic admission and bounded local recovery.
 
 ---
 
-## 🔍 Why Clone InferLoop?
+## Why InferLoop
 
-> **Don't take our word for it—watch the preemption spiral collapse in real time.**
+Most online LLM stacks fail in one of three ways:
 
-You don't need an expensive H100 or a complex Kubernetes cluster to see InferLoop in action. We have built a fully-functional **C++ Scheduler Mock & Benchmarking Suite** that lets you simulate sustained, high-concurrency online bursts on your local machine.
+- **Pessimistic reservation** wastes GPU capacity by reserving for worst-case outputs.
+- **Optimistic oversubscription** reaches high throughput, but can devolve into repeated preemption and recompute when admission is blind.
+- **Static concurrency caps** are blind to both request-side KV demand and real-time GPU-side KV supply.
 
-By running our local smoke test, you will spin up a mock C++ scheduler and client, and see with your own eyes:
-1. How a sustained overload burst triggers local evictions.
-2. How the evicted requests are immediately parked in the local bounded cache and re-dispatched with top priority.
-3. How the system remains perfectly stable, completing all requests without OOM, while a static-threshold system under the same load collapses into an infinite preemption-recompute loop.
+InferLoop takes a different path:
+
+- **Agent-assisted admission control**: the Agent routes only when a server can actually absorb work.
+- **Bounded local recovery**: evicted requests stay near the GPU and are re-dispatched locally instead of being thrown back into an unbounded global queue.
+- **Pure C++ service path**: no Python control plane, no GIL, no control-plane IPC in the hot path.
 
 ---
 
-## 🚀 Quick Start (One-Click Build & Run)
+## Why Not vLLM
 
-### 1. Prerequisites (系统依赖准备)
+InferLoop is **not** trying to deny the value of on-demand KV allocation or eviction. Those are necessary for high-throughput GPU serving.
 
-Before building, please ensure your system has the standard development tools and package managers installed. While the build script `./mk.sh` will **automatically clone and bootstrap `vcpkg`** if it is missing, it **cannot** automatically install system-level packages (which require `sudo` privileges).
+The design disagreement is elsewhere:
 
-Please run the appropriate command for your Linux distribution:
+- **vLLM-style optimistic serving is powerful** when outputs are well-behaved and the control plane can tolerate disturbance.
+- **Online bursty traffic is harsher** when re-prefill becomes expensive and admission is blind to real-time GPU conditions.
+- **The real target here is unbounded requeue after eviction**, where an evicted request loses locality, loses priority, and re-enters a global queue while new traffic keeps flooding in.
 
-* **For Ubuntu / Debian derivatives**:
-  ```bash
-  sudo apt-get update
-  sudo apt-get install -y git curl zip unzip tar g++ cmake build-essential perl libasan8 libubsan1
-  ```
+InferLoop responds with:
 
-* **For Fedora / CentOS / RHEL derivatives**:
-  ```bash
-  sudo dnf install -y git curl zip unzip tar gcc-c++ cmake make perl-IPC-Cmd perl-FindBin perl-File-Compare perl-File-Copy libasan libubsan
-  ```
+- **Agent-side deterministic admission**
+- **Server-side bounded oversubscription**
+- **Local priority recovery instead of global requeue**
 
-> 💡 **First-time Installation Notes (初次安装注意事项)**:
-> 1. **Network Connectivity (网络要求)**: The first build will clone `vcpkg` from GitHub and download various third-party dependencies (such as `openssl`, `llama.cpp`, `yaml-cpp`, `fmt`). Ensure your machine has stable internet access.
-> 2. **Build Time (编译耗时)**: The initial build downloads and compiles all dependencies from source, which may take **5 to 15 minutes** depending on your CPU and network speed. Subsequent incremental builds will be extremely fast (under a few seconds).
+---
 
-### 2. Environment Setup
+## 10 Seconds
 
-InferLoop uses a single file `profile/profile.sh` as the source of truth for build and runtime environment variables.
+If you only remember three things, remember these:
 
-Add the following to your `~/.bashrc` (replace `/path/to/inferloop` with your actual repository path):
+- **This is a service stack, not just an offline engine benchmark.**
+- **The target problem is unbounded eviction spiral under bursty online traffic.**
+- **The core design is Agent-side deterministic admission plus Server-side bounded local recovery.**
+
+---
+
+## 1 Minute
+
+Run the local smoke test. You do **not** need an H100 or even a GPU to see the control loop and bounded recovery behavior.
+
+```bash
+./scripts/smoke.sh
+```
+
+If your environment uses a read-only default `WORK_ROOT`, run it with an explicit writable runtime root:
+
+```bash
+WORK_ROOT=$PWD/.tmp \
+INFERLOOP_RUNTIME_ROOT=$PWD/.tmp/smoke \
+INFERLOOP_SMOKE_VENV=$PWD/.tmp/smoke/.venv \
+./scripts/smoke.sh
+```
+
+What you should expect from the smoke test:
+
+- A local mock scheduler and agent come up.
+- Sequential and overload phases both complete successfully.
+- The bounded staging queue absorbs bursts beyond active slot capacity.
+- The agent-side control loop closes and reopens admission instead of blindly flooding the server.
+
+---
+
+## Evidence
+
+This repository is still evolving, but it already exposes concrete, reproducible evidence instead of just claims:
+
+| Evidence | What you can verify now |
+|---|---|
+| `smoke.sh` | Sequential and overload phases complete successfully on a local mock path |
+| Agent control loop | Admission closes and reopens under pressure instead of flooding blindly |
+| Server recovery model | Bursts larger than active slot capacity are absorbed by a bounded local staging queue |
+| CUDA path | A real CUDA backend path is compiled in and configurable |
+| GGUF path | A GGUF-based model loading path is wired into the CUDA backend |
+
+For deeper context, pair the smoke run with:
+
+- Blog draft: [article-01-draft.md](blog/inferloop/doc/article-01-draft.md)
+- Preprint source: [main.tex](papers/inferloop/preprint/main.tex)
+
+---
+
+## 10 Minutes
+
+Validate the value proposition from three angles:
+
+1. **Read the problem statement**  
+   See the first blog draft: [article-01-draft.md](blog/inferloop/doc/article-01-draft.md)
+
+2. **Read the system design**  
+   See the preprint source: [main.tex](papers/inferloop/preprint/main.tex)
+
+3. **Inspect the implementation**  
+   Start with the scheduler and agent control path:
+   - `src/inferloop/server/ifl_infer_scheduler.cpp`
+   - `src/inferloop/agent/ifl_agent_service.cpp`
+
+---
+
+## Quick Start
+
+### 1. Install Build Dependencies
+
+InferLoop will bootstrap `vcpkg` automatically, but it still needs standard system build tools.
+
+For Ubuntu / Debian:
+
+```bash
+sudo apt-get update
+sudo apt-get install -y git curl zip unzip tar g++ cmake build-essential perl libasan8 libubsan1
+```
+
+For Fedora / RHEL / CentOS:
+
+```bash
+sudo dnf install -y git curl zip unzip tar gcc-c++ cmake make perl-IPC-Cmd perl-FindBin perl-File-Compare perl-File-Copy libasan libubsan
+```
+
+### 2. Source the Project Profile
+
 ```bash
 echo 'source /path/to/inferloop/profile/profile.sh' >> ~/.bashrc
 source ~/.bashrc
 ```
 
-### 3. One-Click Build
+### 3. Build
 
-To compile the release build:
 ```bash
 ./mk.sh -a -r
 ```
-*The compiled binaries (`inferloop_server`, `inferloop_agent`) and libraries will be installed to `~/work/bin` and `~/work/lib`.*
 
-### 4. One-Click Smoke Run
-Run the local benchmarking suite to verify the closed-loop scheduler under a high-concurrency burst:
+Release binaries are installed to `~/work/bin` and shared libraries to `~/work/lib`.
+
+### 4. Run the Smoke Test
+
 ```bash
 ./scripts/smoke.sh
 ```
 
-### 5. Inspecting Benchmarking Results
-Once the smoke run completes, you can inspect the detailed CSV results and logs under `~/work/smoke`:
-* **Client Results**: `~/work/smoke/results/mock_client_results.csv` (contains TTFT, E2E latency, and token counts for each request).
-* **Overload Results**: `~/work/smoke/results/mock_overload_results.csv` (shows preemption and recovery statistics under burst load).
-* **Stdout Logs**: `~/work/smoke/log/server_stdout.log` (watch the sub-millisecond scheduling rounds and local eviction/promotion ticks).
+### 5. Inspect Results
+
+After the smoke run, inspect:
+
+- `~/work/smoke/results/mock_client_results.csv`
+- `~/work/smoke/results/mock_overload_results.csv`
+- `~/work/smoke/log/server_stdout.log`
+
+---
+
+## Real GPU Status
+
+InferLoop already contains a real CUDA backend path and a GGUF-based model loading path. A minimal NVIDIA path can be built and initialized with:
+
+- `INFERLOOP_USE_CUDA_ENGINE=ON`
+- a visible NVIDIA device at runtime
+- a GGUF model path in `src/inferloop/server/ifl_server.yaml`
+
+Current development focus is turning the CUDA path from "compiled-in and configurable" into a fully validated real-GPU serving path across more hardware targets.
+
+---
+
+## Architecture Notes
+
+InferLoop is organized around two cooperating roles:
+
+- **Agent**: observes server-side state and performs deterministic admission.
+- **Server**: executes bounded oversubscription, local eviction, and local priority re-dispatch.
+
+This split is intentional. The system does not try to eliminate eviction. It tries to keep eviction **bounded, local, and recoverable**.
+
+In one sentence:
+
+- **Agent decides whether work may enter. Server decides how local recovery happens once pressure appears.**
+
+### Minimal Mental Model
+
+```text
+Client traffic
+    |
+    v
+Agent
+  - observes queue pressure and response timing
+  - performs deterministic admission
+    |
+    v
+Server
+  - runs bounded oversubscription
+  - keeps evicted work local
+  - re-dispatches locally before admitting new global work
+    |
+    v
+GPU
+```
+
+The important boundary is this:
+
+- **Admission happens before overload reaches the server.**
+- **Recovery happens locally after pressure appears.**
+
+For the detailed narrative and motivation, see:
+
+- Blog draft: [article-01-draft.md](blog/inferloop/doc/article-01-draft.md)
+- Preprint source: [main.tex](papers/inferloop/preprint/main.tex)
 
 ---
 
@@ -109,16 +239,16 @@ We are launching a **Crowdfunding & Co-creation Program** to bridge the gap betw
 ### How to Participate:
 
 1. **Hardware Providers (算力众筹)**:
-   * If you have access to GPU/NPU hardware (NVIDIA A10/L40S/RTX4090, AMD MI300, Huawei Ascend 910B/910C, Hygon DCU) and are willing to provide a temporary remote test environment (SSH, Dev Container, or Jupyter Notebook) for debugging, please **[Open an Issue with the `hardware-provider` label](https://github.com/inferlooplabs/inferloop/issues/new?title=[Hardware]+Lending+<GPU_MODEL>+for+Testing)**.
+   * If you have access to GPU/NPU hardware (NVIDIA A10/L40S/RTX4090, AMD MI300, Huawei Ascend 910B/910C, Hygon DCU) and are willing to provide a temporary remote test environment (SSH, Dev Container, or Jupyter Notebook) for debugging, please **[Open an Issue with the `hardware-provider` label](https://github.com/loopforge-labs/inferloop/issues/new?title=[Hardware]+Lending+<GPU_MODEL>+for+Testing)**.
    * Our core engineering team will log into your environment, adapt the native kernels (CANN, ROCm, cuBLAS), and ensure the benchmarking suite passes.
 
 2. **Paper Co-authorship (论文众筹)**:
    * Our preprint paper is hosted in `papers/inferloop/preprint/main.tex`. 
    * If you contribute significant hardware resources or help implement/optimize core C++ operators (e.g., adapting CANN attention ops or ROCm GEMM kernels), you will be invited as a **Co-author** on our TechRxiv preprint and subsequent formal conference submissions!
-   * Please pitch your ideas, claim tasks, or discuss optimization strategies in our **[GitHub Discussions](https://github.com/inferlooplabs/inferloop/discussions)**.
+   * Please pitch your ideas, claim tasks, or discuss optimization strategies in our **[GitHub Discussions](https://github.com/loopforge-labs/inferloop/discussions)**.
 
 ### 🔒 Privacy & Open Source Compliance
-* **No Public Emails**: To protect your privacy and prevent spam, we do not list personal emails or WeChat contacts. All technical discussions, hardware coordination, and task assignments are conducted openly and transparently via GitHub Issues and Discussions.
+* **Preferred Public Channels**: For general technical discussions, hardware coordination, and task assignments, please use GitHub Issues and Discussions. For direct commercial contact or private security coordination, see [COMMERCIAL.md](COMMERCIAL.md) and [SECURITY.md](SECURITY.md).
 * **Commit Privacy**: We highly recommend configuring Git to use GitHub's `noreply` email address before pushing commits to prevent your real email from being exposed in the public `git log`:
   ```bash
   git config --global user.email "YOUR_GITHUB_ID+username@users.noreply.github.com"
@@ -131,7 +261,7 @@ InferLoop is licensed under the [GNU Affero General Public License v3.0 only](LI
 
 This means the project is distributed under a strong copyleft license, including for networked use covered by the AGPL.
 
-For commercial cooperation, commercial licensing, production support, or custom backend and hardware integration, see [COMMERCIAL.md](COMMERCIAL.md) and contact InferLoopLabs separately through GitHub Issues or Discussions.
+For commercial cooperation, commercial licensing, production support, or custom backend and hardware integration, see [COMMERCIAL.md](COMMERCIAL.md). For private security reporting, see [SECURITY.md](SECURITY.md).
 
 ## 🤝 Project Policies
 

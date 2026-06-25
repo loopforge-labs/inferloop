@@ -83,8 +83,27 @@ endif()
 if(INFERLOOP_USE_CUDA_ENGINE)
     find_package(CUDAToolkit REQUIRED)
     enable_language(CUDA)
-    list(APPEND _SERVER_LINK_LIBRARIES CUDA::cudart CUDA::cublas)
-    list(APPEND _SERVER_COMPILE_DEFINITIONS INFERLOOP_HAS_CUDA_RUNTIME=1)
+    set_source_files_properties(
+        ${CMAKE_CURRENT_SOURCE_DIR}/ifl_cuda_engine.cpp
+        PROPERTIES LANGUAGE CUDA)
+    set(_INFERLOOP_VCPKG_TRIPLET_ROOT "${VCPKG_INSTALLED_DIR}/${VCPKG_TARGET_TRIPLET}")
+    find_library(INFERLOOP_LLAMA_LIB NAMES llama
+        PATHS "${_INFERLOOP_VCPKG_TRIPLET_ROOT}/lib" NO_DEFAULT_PATH REQUIRED)
+    find_library(INFERLOOP_GGML_LIB NAMES ggml
+        PATHS "${_INFERLOOP_VCPKG_TRIPLET_ROOT}/lib" NO_DEFAULT_PATH REQUIRED)
+    find_library(INFERLOOP_GGML_BASE_LIB NAMES ggml-base
+        PATHS "${_INFERLOOP_VCPKG_TRIPLET_ROOT}/lib" NO_DEFAULT_PATH REQUIRED)
+    find_library(INFERLOOP_GGML_CPU_LIB NAMES ggml-cpu
+        PATHS "${_INFERLOOP_VCPKG_TRIPLET_ROOT}/lib" NO_DEFAULT_PATH REQUIRED)
+    list(APPEND _SERVER_LINK_LIBRARIES
+        CUDA::cudart CUDA::cublas
+        ${INFERLOOP_LLAMA_LIB}
+        ${INFERLOOP_GGML_LIB}
+        ${INFERLOOP_GGML_BASE_LIB}
+        ${INFERLOOP_GGML_CPU_LIB})
+    list(APPEND _SERVER_COMPILE_DEFINITIONS
+        INFERLOOP_HAS_CUDA_RUNTIME=1
+        INFERLOOP_HAS_GGUF=1)
     set(INFERLOOP_FLASHINFER_INCLUDE_DIR
         "${PROJECT_SOURCE_DIR}/src/3rd/flashinfer/include" CACHE PATH
         "FlashInfer include directory (header-only)")
@@ -125,11 +144,47 @@ if(INFERLOOP_ENABLE_ASCEND_RUNTIME)
     endif()
 endif()
 
+set(_SERVER_PRESET_BASE_COMPILE_OPTIONS ${PROJECT_BASE_COMPILE_OPTIONS})
+set(_SERVER_PRESET_BASE_LINK_OPTIONS ${PROJECT_BASE_LINK_OPTIONS})
+set(_SERVER_PRESET_RELEASE_COMPILE_OPTIONS ${PROJECT_RELEASE_COMPILE_OPTIONS})
+set(_SERVER_PRESET_RELEASE_LINK_OPTIONS ${PROJECT_RELEASE_LINK_OPTIONS})
+list(REMOVE_ITEM _SERVER_PRESET_RELEASE_COMPILE_OPTIONS "-flto")
+list(REMOVE_ITEM _SERVER_PRESET_RELEASE_LINK_OPTIONS "-flto")
+set(_SERVER_RELEASE_LIKE_CFG "$<OR:$<CONFIG:Release>,$<CONFIG:RelWithDebInfo>,$<CONFIG:MinSizeRel>>")
+
 # ---------------------------------------------------------------------------
 # Single executable — all service sources compiled directly in (no plugin).
 # ---------------------------------------------------------------------------
 add_executable(inferloop_server ${_SERVER_SOURCES})
-project_configure_executable(inferloop_server)
+if(INFERLOOP_USE_CUDA_ENGINE)
+    project_set_output_directory(inferloop_server "${CMAKE_BINARY_DIR}/bin" RUNTIME)
+    set_property(TARGET inferloop_server APPEND PROPERTY
+        RUNTIME_DEPENDENCY_SET "executable_deps")
+    set_property(TARGET inferloop_server PROPERTY
+        POSITION_INDEPENDENT_CODE ${PROJECT_EXECUTABLE_PIE})
+    target_link_libraries(inferloop_server PRIVATE
+        project::language
+        project::warnings
+        project::platform
+        project::features
+        project::hardening
+        project::pal
+        $<TARGET_NAME_IF_EXISTS:project::strict_link>)
+    project_link_feature_dependencies(inferloop_server)
+    project_apply_ide_layout(inferloop_server)
+    set_property(TARGET inferloop_server PROPERTY INTERPROCEDURAL_OPTIMIZATION FALSE)
+    target_compile_options(inferloop_server PRIVATE
+        ${_SERVER_PRESET_BASE_COMPILE_OPTIONS}
+        $<${_SERVER_RELEASE_LIKE_CFG}:${_SERVER_PRESET_RELEASE_COMPILE_OPTIONS}>
+        $<$<COMPILE_LANGUAGE:CXX>:-fno-lto>
+        $<$<COMPILE_LANGUAGE:CUDA>:-Xcompiler=-fno-lto>)
+    target_link_options(inferloop_server PRIVATE
+        ${_SERVER_PRESET_BASE_LINK_OPTIONS}
+        $<${_SERVER_RELEASE_LIKE_CFG}:${_SERVER_PRESET_RELEASE_LINK_OPTIONS}>
+        -fno-lto)
+else()
+    project_configure_executable(inferloop_server)
+endif()
 
 target_sources(inferloop_server
     PRIVATE FILE_SET inferloop_server_headers
@@ -162,4 +217,26 @@ if(_SERVER_COMPILE_DEFINITIONS)
 endif()
 target_link_libraries(ifl_server_test_support PRIVATE ${_SERVER_LINK_LIBRARIES})
 inferloop_link_yaml_cpp(ifl_server_test_support)
-project_configure_static(ifl_server_test_support)
+if(INFERLOOP_USE_CUDA_ENGINE)
+    project_set_output_directory(ifl_server_test_support "${CMAKE_BINARY_DIR}/lib" ARCHIVE)
+    target_link_libraries(ifl_server_test_support PRIVATE
+        project::language
+        project::warnings
+        project::platform
+        project::features
+        project::hardening
+        project::pal)
+    project_apply_ide_layout(ifl_server_test_support)
+    set_property(TARGET ifl_server_test_support PROPERTY INTERPROCEDURAL_OPTIMIZATION FALSE)
+    target_compile_options(ifl_server_test_support PRIVATE
+        ${_SERVER_PRESET_BASE_COMPILE_OPTIONS}
+        $<${_SERVER_RELEASE_LIKE_CFG}:${_SERVER_PRESET_RELEASE_COMPILE_OPTIONS}>
+        $<$<COMPILE_LANGUAGE:CXX>:-fno-lto>
+        $<$<COMPILE_LANGUAGE:CUDA>:-Xcompiler=-fno-lto>)
+    target_link_options(ifl_server_test_support PRIVATE
+        ${_SERVER_PRESET_BASE_LINK_OPTIONS}
+        $<${_SERVER_RELEASE_LIKE_CFG}:${_SERVER_PRESET_RELEASE_LINK_OPTIONS}>
+        -fno-lto)
+else()
+    project_configure_static(ifl_server_test_support)
+endif()

@@ -11,9 +11,15 @@ inferloop:
   #   (-DINFERLOOP_USE_CUDA_ENGINE / -DINFERLOOP_USE_ASCEND / -DINFERLOOP_USE_DCU).
   # This 'backend' string is informational only — the engine reports its own
   # name at runtime. Default build with no flag = mock/stub engine (no GPU).
-  # Leave model_path empty for local mock / unit-test mode (no GPU required).
-  backend: "mock"
-  model_path: ""
+  # Real GPU mode requires:
+  #   1. a build with -DINFERLOOP_USE_CUDA_ENGINE=ON
+  #   2. a visible NVIDIA device at runtime
+  #   3. a GGUF model path below
+  # Leave model_path empty only for local mock / unit-test mode.
+  # Example:
+  #   model_path: "/home/fw/inferloop/models/qwen/qwen2.5-0.5b-instruct-q4_k_m.gguf"
+  backend: "cuda"
+  model_path: "/home/fw/inferloop/models/qwen/qwen2.5-0.5b-instruct-q4_k_m.gguf"
 
   # --- Scheduler capacity ---
   # Admission policy: vLLM-compatible greedy admission.
@@ -23,11 +29,11 @@ inferloop:
   # n_ctx: KV token capacity (0 = auto-derive from free GPU VRAM)
   # max_sequences: max in-flight sequences (0 = auto from n_ctx)
   # max_cached_jobs: local eviction cache capacity (0 = same as max_sequences)
-  n_ctx: 0
-  n_batch: 32768
+  n_ctx: 4096
+  n_batch: 4096
   n_ubatch: 512
-  max_sequences: 24
-  max_cached_jobs: 16
+  max_sequences: 8
+  max_cached_jobs: 8
   kv_bytes_per_token: 65536
   kv_safety_margin_mb: 512
 
@@ -50,7 +56,7 @@ inferloop:
   kv_block_size: 64
   kv_elem_bytes: 2
   engine_max_tokens: 0
-  eog_token: -1
+  eog_token: 2
 
 log_common:
   log_archive_switch: 0

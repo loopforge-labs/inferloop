@@ -10,6 +10,7 @@ Please use one of the following approaches:
 
 - open a GitHub Security Advisory or private security report if that feature is available
 - if private reporting is not available, open a minimal GitHub Issue without exploit details and request a private follow-up through repository maintainers
+- or email `fangw717161@gmail.com` for private security coordination
 
 ## What to Include
 

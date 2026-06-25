@@ -9,6 +9,7 @@
 #include <cstdlib>
 #include <cstdio>
 #include <cstring>
+#include <filesystem>
 #include <fmt/format.h>
 #include <memory>
 #include <utility>
@@ -240,6 +241,14 @@ std::int32_t CIflInferScheduler::OnInit() noexcept
     CInferSchedulerCfg cfg;
     (void)runtime::Config::getProfileNode("inferloop", cfg);
     m_modelPath = cfg.model_path.c_str();
+    const bool hasConfiguredModelPath = !m_modelPath.empty();
+    const bool modelFileExists =
+        hasConfiguredModelPath && std::filesystem::exists(std::filesystem::path(m_modelPath));
+    if (hasConfiguredModelPath && !modelFileExists)
+    {
+        RUNTIME_CORE_RUN_WARNING_LOG("[infer-sched] configured model_path does not exist: {}",
+                                     m_modelPath);
+    }
     if (cfg.kv_bytes_per_token > 0)
     {
         m_kvBytesPerToken = cfg.kv_bytes_per_token;
@@ -363,8 +372,26 @@ std::int32_t CIflInferScheduler::OnInit() noexcept
     }
     else
     {
-        RUNTIME_CORE_RUN_WARNING_LOG("[infer-sched] backend={} initialized without model_path, mock mode",
-                            m_llmBackend->Name());
+        if (!hasConfiguredModelPath)
+        {
+            RUNTIME_CORE_RUN_WARNING_LOG("[infer-sched] backend={} initialized without model_path, mock mode",
+                                         m_llmBackend->Name());
+        }
+        else if (!modelFileExists)
+        {
+            RUNTIME_CORE_RUN_WARNING_LOG("[infer-sched] backend={} skipped model load because "
+                                         "model file is missing: {}",
+                                         m_llmBackend->Name(),
+                                         m_modelPath);
+        }
+        else
+        {
+            RUNTIME_CORE_RUN_WARNING_LOG("[infer-sched] backend={} did not activate the configured "
+                                         "model because runtime hardware is unavailable; configured "
+                                         "model={}",
+                                         m_llmBackend->Name(),
+                                         m_modelPath);
+        }
     }
 
     // Phase 4: derive waiting-queue capacity -- proportional to concurrency capacity

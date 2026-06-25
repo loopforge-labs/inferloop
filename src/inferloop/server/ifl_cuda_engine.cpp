@@ -25,6 +25,11 @@
 #   include <cuda_fp16.h>
 #   include <cublas_v2.h>
 
+#   if defined(INFERLOOP_HAS_GGUF) && INFERLOOP_HAS_GGUF
+#       include <ggml.h>
+#       include <gguf.h>
+#   endif
+
 #   if defined(INFERLOOP_HAS_FLASHINFER) && INFERLOOP_HAS_FLASHINFER
 #       include <flashinfer/attention/handler.cuh>
         using PrefillHandlerT = flashinfer::BatchPrefillWithPagedKVCacheWrapper<half, half, int32_t>;
@@ -260,7 +265,14 @@ bool CIflInferEngine<HwOps>::LoadGgufWeights(const std::string& path) noexcept
     }
 
     // ---- Copy tensors to device and fill weight pointer table ----
-    m_weights.layers.resize(m_arch.numLayers);
+    if (!m_weights.Allocate(m_arch.numLayers))
+    {
+        RUNTIME_CORE_RUN_ERROR_LOG("[infer-engine] allocate layer weight table failed (%u layers)",
+                                   m_arch.numLayers);
+        gguf_free(gguf);
+        ggml_free(meta);
+        return false;
+    }
     size_t slab_offset = 0;
 
     auto place_tensor = [&](const char* name) -> void* {
@@ -268,9 +280,8 @@ bool CIflInferEngine<HwOps>::LoadGgufWeights(const std::string& path) noexcept
         if (!t) return nullptr;
         const size_t nbytes = ggml_nbytes(t);
         void* dev_ptr = static_cast<char*>(m_impl->d_weights) + slab_offset;
-        // Copy from GGUF mmap'd data to device (H→D).
-        // gguf_get_tensor_data gives a pointer into the mmap'd file region.
-        const void* host_data = gguf_get_tensor_data(gguf, name);
+        // The current gguf API exposes tensor payload through ggml_tensor::data.
+        const void* host_data = ggml_get_data(t);
         if (host_data)
             HwOps::MemcpyH2D(dev_ptr, host_data, nbytes, m_stream);
         slab_offset += (nbytes + 255) & ~static_cast<size_t>(255);
