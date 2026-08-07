@@ -1,0 +1,175 @@
+=====================================================================
+  InferLoop Edge Runtime (CPU Experience Edition)
+  Deterministic edge inference · closed-source · non-commercial use
+  https://inferloop.dev · fangw717161@gmail.com
+=====================================================================
+InferLoop Edge Runtime: operator GTest skipped (LLAMA preset)
+InferLoop Edge Runtime: Qwen2.5-7B-Instruct-Q4_K_M uses the HTTP qualification profile
+InferLoop Edge Runtime: Agent load-balancing unit GTest
+[==========] Running 73 tests from 3 test suites.
+[----------] Global test environment set-up.
+[----------] 1 test from InferloopAgentConfigContract
+[ RUN      ] InferloopAgentConfigContract.FailureOwnerCapacityHasStrictSharedIngressBounds
+[       OK ] InferloopAgentConfigContract.FailureOwnerCapacityHasStrictSharedIngressBounds (0 ms)
+[----------] 1 test from InferloopAgentConfigContract (0 ms total)
+
+[----------] 66 tests from InferloopAgentServiceTest
+[ RUN      ] InferloopAgentServiceTest.ConnectPullsCapacitySnapshotAndMarksDownstreamConnected
+[       OK ] InferloopAgentServiceTest.ConnectPullsCapacitySnapshotAndMarksDownstreamConnected (0 ms)
+[ RUN      ] InferloopAgentServiceTest.ConnectWithoutRegisteredDownstreamCreatesNoEntry
+[       OK ] InferloopAgentServiceTest.ConnectWithoutRegisteredDownstreamCreatesNoEntry (0 ms)
+[ RUN      ] InferloopAgentServiceTest.ServerRegisterCreatesDownstreamRecordsCapabilityAndPullsCapacitySnapshot
+[       OK ] InferloopAgentServiceTest.ServerRegisterCreatesDownstreamRecordsCapabilityAndPullsCapacitySnapshot (0 ms)
+[ RUN      ] InferloopAgentServiceTest.RegistrationsFromTwoCardsOnOneNodeStayDistinct
+[       OK ] InferloopAgentServiceTest.RegistrationsFromTwoCardsOnOneNodeStayDistinct (0 ms)
+[ RUN      ] InferloopAgentServiceTest.RegistrationWithoutEpochIsRejected
+[       OK ] InferloopAgentServiceTest.RegistrationWithoutEpochIsRejected (0 ms)
+[ RUN      ] InferloopAgentServiceTest.CapacitySnapshotForUnknownHandleIsDropped
+[       OK ] InferloopAgentServiceTest.CapacitySnapshotForUnknownHandleIsDropped (0 ms)
+[ RUN      ] InferloopAgentServiceTest.UnversionedCapacitySnapshotCannotAuthorizeDispatch
+2026-08-07 04:06:57 llm_agent_service.cpp-1833 WARNING [inferloop-agent] unversioned capacity snapshot for downstream handle=9, registeredEpoch=100, snapshotEpoch=0, seq=0, dropped
+2026-08-07 04:06:57 llm_agent_service.cpp-1833 WARNING [inferloop-agent] unversioned capacity snapshot for downstream handle=9, registeredEpoch=100, snapshotEpoch=100, seq=0, dropped
+[       OK ] InferloopAgentServiceTest.UnversionedCapacitySnapshotCannotAuthorizeDispatch (0 ms)
+[ RUN      ] InferloopAgentServiceTest.CapacitySnapshotRejectsStaleEpochOrSequence
+[       OK ] InferloopAgentServiceTest.CapacitySnapshotRejectsStaleEpochOrSequence (0 ms)
+[ RUN      ] InferloopAgentServiceTest.WaitingQueueWithoutCapacityPullsDownstreamOnce
+[       OK ] InferloopAgentServiceTest.WaitingQueueWithoutCapacityPullsDownstreamOnce (0 ms)
+[ RUN      ] InferloopAgentServiceTest.CapacitySnapshotFlushesQueuedRequestToServer
+[       OK ] InferloopAgentServiceTest.CapacitySnapshotFlushesQueuedRequestToServer (0 ms)
+[ RUN      ] InferloopAgentServiceTest.MultimodalForwardPreservesAbsoluteImageExpiry
+[       OK ] InferloopAgentServiceTest.MultimodalForwardPreservesAbsoluteImageExpiry (0 ms)
+[ RUN      ] InferloopAgentServiceTest.ImmediateForwardPreservesLargeInlineMultimodalPayload
+[       OK ] InferloopAgentServiceTest.ImmediateForwardPreservesLargeInlineMultimodalPayload (0 ms)
+[ RUN      ] InferloopAgentServiceTest.DispatchCapacityChangesOnlyOnFreshCapacitySnapshot
+[       OK ] InferloopAgentServiceTest.DispatchCapacityChangesOnlyOnFreshCapacitySnapshot (0 ms)
+[ RUN      ] InferloopAgentServiceTest.AbsoluteSnapshotCannotRegrantRequestsStillInTransit
+[       OK ] InferloopAgentServiceTest.AbsoluteSnapshotCannotRegrantRequestsStillInTransit (0 ms)
+[ RUN      ] InferloopAgentServiceTest.QueuedDeadlineIsDeductedOnceNotTwice
+[       OK ] InferloopAgentServiceTest.QueuedDeadlineIsDeductedOnceNotTwice (0 ms)
+[ RUN      ] InferloopAgentServiceTest.QueuedRequestDeadlineTimerFailsWithoutDispatch
+[       OK ] InferloopAgentServiceTest.QueuedRequestDeadlineTimerFailsWithoutDispatch (0 ms)
+[ RUN      ] InferloopAgentServiceTest.QueuedDeadlineFailureRetriesExactlyOnceAndReleasesLargePayload
+[       OK ] InferloopAgentServiceTest.QueuedDeadlineFailureRetriesExactlyOnceAndReleasesLargePayload (0 ms)
+[ RUN      ] InferloopAgentServiceTest.SmallRemainingDeadlineFailsFastBeforeDispatch
+[       OK ] InferloopAgentServiceTest.SmallRemainingDeadlineFailsFastBeforeDispatch (0 ms)
+[ RUN      ] InferloopAgentServiceTest.TokenMessageForwardsToOriginalSourceAndCapturesFirstTokenState
+[       OK ] InferloopAgentServiceTest.TokenMessageForwardsToOriginalSourceAndCapturesFirstTokenState (0 ms)
+[ RUN      ] InferloopAgentServiceTest.CancelAfterFirstTokenRearmsIndependentTerminalGrace
+[       OK ] InferloopAgentServiceTest.CancelAfterFirstTokenRearmsIndependentTerminalGrace (0 ms)
+[ RUN      ] InferloopAgentServiceTest.TokenEgressFailureWithoutDeadlineUsesBoundedDedupGrace
+[       OK ] InferloopAgentServiceTest.TokenEgressFailureWithoutDeadlineUsesBoundedDedupGrace (0 ms)
+[ RUN      ] InferloopAgentServiceTest.CancelGraceDoesNotExtendAndReapsRouteWhenTerminalIsLost
+[       OK ] InferloopAgentServiceTest.CancelGraceDoesNotExtendAndReapsRouteWhenTerminalIsLost (0 ms)
+[ RUN      ] InferloopAgentServiceTest.OldDispatchGenerationCannotConsumeReusedCompositeRequestKey
+[       OK ] InferloopAgentServiceTest.OldDispatchGenerationCannotConsumeReusedCompositeRequestKey (0 ms)
+[ RUN      ] InferloopAgentServiceTest.CancelRouteCapacityClosesAdmissionWithoutEvictingReservations
+[       OK ] InferloopAgentServiceTest.CancelRouteCapacityClosesAdmissionWithoutEvictingReservations (0 ms)
+[ RUN      ] InferloopAgentServiceTest.InferResponseForwardsAndDoesNotRefreshCapacityState
+[       OK ] InferloopAgentServiceTest.InferResponseForwardsAndDoesNotRefreshCapacityState (0 ms)
+[ RUN      ] InferloopAgentServiceTest.TerminalSendFailureRetainsGenerationAndRetriesExactlyOnce
+[       OK ] InferloopAgentServiceTest.TerminalSendFailureRetainsGenerationAndRetriesExactlyOnce (0 ms)
+[ RUN      ] InferloopAgentServiceTest.SameLocalRequestIdFromTwoIngressServicesRoutesIndependently
+[       OK ] InferloopAgentServiceTest.SameLocalRequestIdFromTwoIngressServicesRoutesIndependently (0 ms)
+[ RUN      ] InferloopAgentServiceTest.SameCompositeRequestRetryIsIgnoredWithoutFailingLiveRoute
+[       OK ] InferloopAgentServiceTest.SameCompositeRequestRetryIsIgnoredWithoutFailingLiveRoute (0 ms)
+[ RUN      ] InferloopAgentServiceTest.CancelSameLocalRequestIdAffectsOnlyMatchingIngressService
+[       OK ] InferloopAgentServiceTest.CancelSameLocalRequestIdAffectsOnlyMatchingIngressService (0 ms)
+[ RUN      ] InferloopAgentServiceTest.DisconnectFlushesInflightRequestsAsSendFail
+[       OK ] InferloopAgentServiceTest.DisconnectFlushesInflightRequestsAsSendFail (0 ms)
+[ RUN      ] InferloopAgentServiceTest.CancelRemovesQueuedAndInflightEntriesWithoutEmittingFailures
+[       OK ] InferloopAgentServiceTest.CancelRemovesQueuedAndInflightEntriesWithoutEmittingFailures (0 ms)
+[ RUN      ] InferloopAgentServiceTest.CanceledInflightRequestDropsTokenAndFinalResponse
+[       OK ] InferloopAgentServiceTest.CanceledInflightRequestDropsTokenAndFinalResponse (0 ms)
+[ RUN      ] InferloopAgentServiceTest.MissingDownstreamFailsFastAsSendFail
+[       OK ] InferloopAgentServiceTest.MissingDownstreamFailsFastAsSendFail (0 ms)
+[ RUN      ] InferloopAgentServiceTest.ImmediateFailureOutboxIsHardBoundedAndExhaustionFailsProcessClosed
+[       OK ] InferloopAgentServiceTest.ImmediateFailureOutboxIsHardBoundedAndExhaustionFailsProcessClosed (60 ms)
+[ RUN      ] InferloopAgentServiceTest.ImmediateDispatchSendFailureReleasesMovedPayloadRoute
+[       OK ] InferloopAgentServiceTest.ImmediateDispatchSendFailureReleasesMovedPayloadRoute (0 ms)
+[ RUN      ] InferloopAgentServiceTest.BackpressureNotifiesIngressPauseThenResume
+[       OK ] InferloopAgentServiceTest.BackpressureNotifiesIngressPauseThenResume (0 ms)
+[ RUN      ] InferloopAgentServiceTest.RequestTimeoutDropsLateInferResponse
+[       OK ] InferloopAgentServiceTest.RequestTimeoutDropsLateInferResponse (0 ms)
+[ RUN      ] InferloopAgentServiceTest.ExpireQueuedRequestsDropsOnlyDeadlineExpiredEntries
+[       OK ] InferloopAgentServiceTest.ExpireQueuedRequestsDropsOnlyDeadlineExpiredEntries (0 ms)
+[ RUN      ] InferloopAgentServiceTest.ExpireStaleQueuedRequestsUsesPerRequestDeadline
+[       OK ] InferloopAgentServiceTest.ExpireStaleQueuedRequestsUsesPerRequestDeadline (0 ms)
+[ RUN      ] InferloopAgentServiceTest.QueueFullRejectsWithoutDuplicatingGateCloseTransition
+[       OK ] InferloopAgentServiceTest.QueueFullRejectsWithoutDuplicatingGateCloseTransition (0 ms)
+[ RUN      ] InferloopAgentServiceTest.AvailableCapacityReopensClosedGateAndResumesIngress
+[       OK ] InferloopAgentServiceTest.AvailableCapacityReopensClosedGateAndResumesIngress (0 ms)
+[ RUN      ] InferloopAgentServiceTest.FailedIngressResumeIsRetriedOnNextQueueTimerTick
+[       OK ] InferloopAgentServiceTest.FailedIngressResumeIsRetriedOnNextQueueTimerTick (0 ms)
+[ RUN      ] InferloopAgentServiceTest.ZeroCapacityModeClosesAndReopensGateWithIngressNotifications
+[       OK ] InferloopAgentServiceTest.ZeroCapacityModeClosesAndReopensGateWithIngressNotifications (0 ms)
+[ RUN      ] InferloopAgentServiceTest.ZeroCapacityModeRejectsRequestWithoutQueueing
+[       OK ] InferloopAgentServiceTest.ZeroCapacityModeRejectsRequestWithoutQueueing (0 ms)
+[ RUN      ] InferloopAgentServiceTest.DownstreamAvailableCapacityUsesPublishedSnapshot
+[       OK ] InferloopAgentServiceTest.DownstreamAvailableCapacityUsesPublishedSnapshot (0 ms)
+[ RUN      ] InferloopAgentServiceTest.CapacitySnapshotAppliesAgentHighWatermark
+[       OK ] InferloopAgentServiceTest.CapacitySnapshotAppliesAgentHighWatermark (0 ms)
+[ RUN      ] InferloopAgentServiceTest.SelectDownstreamPrefersHigherAvailableProportion
+[       OK ] InferloopAgentServiceTest.SelectDownstreamPrefersHigherAvailableProportion (0 ms)
+[ RUN      ] InferloopAgentServiceTest.SelectDownstreamTreatsKvCliffAsSoftPressureNotCapacityZero
+[       OK ] InferloopAgentServiceTest.SelectDownstreamTreatsKvCliffAsSoftPressureNotCapacityZero (0 ms)
+[ RUN      ] InferloopAgentServiceTest.SelectDownstreamSeparatesTextAndMultimodalServices
+[       OK ] InferloopAgentServiceTest.SelectDownstreamSeparatesTextAndMultimodalServices (0 ms)
+[ RUN      ] InferloopAgentServiceTest.SelectDownstreamFallsBackToDualCapabilityVlmForText
+[       OK ] InferloopAgentServiceTest.SelectDownstreamFallsBackToDualCapabilityVlmForText (0 ms)
+[ RUN      ] InferloopAgentServiceTest.SelectDownstreamUsesUnifiedScoreAcrossTextAndDualCapabilityVlm
+[       OK ] InferloopAgentServiceTest.SelectDownstreamUsesUnifiedScoreAcrossTextAndDualCapabilityVlm (0 ms)
+[ RUN      ] InferloopAgentServiceTest.WaitingMultimodalHeadDoesNotBlockReadyTextAndRefreshesOnlyStarvedVlm
+2026-08-07 04:06:57 llm_agent_service.cpp-868 INFO [inferloop-agent] dispatch requestId=8002 to downstream handle=202 (taskId=1, seq=1)
+2026-08-07 04:06:57 dispatcher.inl-418 INFO Task ID 2 has been removed from task type 21
+2026-08-07 04:06:57 dispatcher.inl-425 INFO Task with ID 2 has been unregistered.
+2026-08-07 04:06:57 dispatcher_center.cpp-554 INFO Task immediately unregistered: type=21, id=2
+[       OK ] InferloopAgentServiceTest.WaitingMultimodalHeadDoesNotBlockReadyTextAndRefreshesOnlyStarvedVlm (0 ms)
+[ RUN      ] InferloopAgentServiceTest.SelectDownstreamUsesTokenHeadroomAsSoftTieBreaker
+[       OK ] InferloopAgentServiceTest.SelectDownstreamUsesTokenHeadroomAsSoftTieBreaker (0 ms)
+[ RUN      ] InferloopAgentServiceTest.ShouldKeepGateOpenReturnsFalseWhenNoConnectedDownstream
+[       OK ] InferloopAgentServiceTest.ShouldKeepGateOpenReturnsFalseWhenNoConnectedDownstream (0 ms)
+[ RUN      ] InferloopAgentServiceTest.ShouldKeepGateOpenReturnsFalseWhenConnectedButNoAvailableCapacity
+[       OK ] InferloopAgentServiceTest.ShouldKeepGateOpenReturnsFalseWhenConnectedButNoAvailableCapacity (0 ms)
+[ RUN      ] InferloopAgentServiceTest.ShouldKeepGateOpenReturnsTrueWhenAnyConnectedDownstreamHasCapacity
+[       OK ] InferloopAgentServiceTest.ShouldKeepGateOpenReturnsTrueWhenAnyConnectedDownstreamHasCapacity (0 ms)
+[ RUN      ] InferloopAgentServiceTest.ShouldKeepGateClosedWithoutAnnouncedCapacity
+[       OK ] InferloopAgentServiceTest.ShouldKeepGateClosedWithoutAnnouncedCapacity (0 ms)
+[ RUN      ] InferloopAgentServiceTest.SelectDownstreamUsesRoundRobinAcrossEqualCapacityPeers
+[       OK ] InferloopAgentServiceTest.SelectDownstreamUsesRoundRobinAcrossEqualCapacityPeers (0 ms)
+[ RUN      ] InferloopAgentServiceTest.SelectDownstreamReturnsNullWhenNoConnectedPeer
+[       OK ] InferloopAgentServiceTest.SelectDownstreamReturnsNullWhenNoConnectedPeer (0 ms)
+[ RUN      ] InferloopAgentServiceTest.DownstreamAvailableCapacityReturnsZeroWhenSnapshotNotAnnounced
+[       OK ] InferloopAgentServiceTest.DownstreamAvailableCapacityReturnsZeroWhenSnapshotNotAnnounced (0 ms)
+[ RUN      ] InferloopAgentServiceTest.SelectDownstreamHonorsNextPickForEqualCapacityCandidates
+[       OK ] InferloopAgentServiceTest.SelectDownstreamHonorsNextPickForEqualCapacityCandidates (0 ms)
+[ RUN      ] InferloopAgentServiceTest.SelectDownstreamReturnsNullWhenConnectedPeersHaveNoCapacity
+[       OK ] InferloopAgentServiceTest.SelectDownstreamReturnsNullWhenConnectedPeersHaveNoCapacity (0 ms)
+[ RUN      ] InferloopAgentServiceTest.CapacityAndResponsesRequireTheRegisteredDownstreamSource
+[       OK ] InferloopAgentServiceTest.CapacityAndResponsesRequireTheRegisteredDownstreamSource (0 ms)
+[ RUN      ] InferloopAgentServiceTest.IngressBusyReasonUsesFixedPriorityIndependentOfEndpointOrder
+[       OK ] InferloopAgentServiceTest.IngressBusyReasonUsesFixedPriorityIndependentOfEndpointOrder (0 ms)
+[ RUN      ] InferloopAgentServiceTest.PausedIngressPublishesBusyReasonAndRetryChangesWithoutResumeEdge
+[       OK ] InferloopAgentServiceTest.PausedIngressPublishesBusyReasonAndRetryChangesWithoutResumeEdge (0 ms)
+[ RUN      ] InferloopAgentServiceTest.EqualScoreRoundRobinAdvancesPastSelectedEndpointAcrossCapabilityHole
+[       OK ] InferloopAgentServiceTest.EqualScoreRoundRobinAdvancesPastSelectedEndpointAcrossCapabilityHole (0 ms)
+[----------] 66 tests from InferloopAgentServiceTest (63 ms total)
+
+[----------] 6 tests from InferloopAgentServiceCodec
+[ RUN      ] InferloopAgentServiceCodec.NewRegisterStrictlyDecodesLegacyBodyWithoutCapabilityTail
+[       OK ] InferloopAgentServiceCodec.NewRegisterStrictlyDecodesLegacyBodyWithoutCapabilityTail (0 ms)
+[ RUN      ] InferloopAgentServiceCodec.LegacyStrictRegisterDecoderRejectsNewCapabilityTail
+[       OK ] InferloopAgentServiceCodec.LegacyStrictRegisterDecoderRejectsNewCapabilityTail (0 ms)
+[ RUN      ] InferloopAgentServiceCodec.ForwardRequestRoundTripsNonZeroDispatchCausalityTail
+[       OK ] InferloopAgentServiceCodec.ForwardRequestRoundTripsNonZeroDispatchCausalityTail (0 ms)
+[ RUN      ] InferloopAgentServiceCodec.DispatchResponseZeroTailsMatchLegacyGoldensAndDecodeAsZero
+[       OK ] InferloopAgentServiceCodec.DispatchResponseZeroTailsMatchLegacyGoldensAndDecodeAsZero (0 ms)
+[ RUN      ] InferloopAgentServiceCodec.DispatchResponseGenerationTailsRoundTripAndLegacyDecodersRejectThem
+[       OK ] InferloopAgentServiceCodec.DispatchResponseGenerationTailsRoundTripAndLegacyDecodersRejectThem (0 ms)
+[ RUN      ] InferloopAgentServiceCodec.AdmissionRootValidatesCancelBoundsIncludingUnselectedOverlays
+[       OK ] InferloopAgentServiceCodec.AdmissionRootValidatesCancelBoundsIncludingUnselectedOverlays (0 ms)
+[----------] 6 tests from InferloopAgentServiceCodec (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 73 tests from 3 test suites ran. (64 ms total)
+[  PASSED  ] 73 tests.
+InferLoop Edge Runtime: PASS

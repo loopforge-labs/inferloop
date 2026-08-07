@@ -1,136 +1,16 @@
-# Build prerequisites
-*.d
-
-# Compiled object files
-*.slo
-*.lo
-*.o
-*.obj
-
-# Precompiled headers
-*.gch
-*.pch
-
-# Linker and debugger files
-*.ilk
-*.pdb
-*.dwo
-
-# Compiled libraries
-*.so
-*.so.*
-*.dylib
-*.dll
-*.lai
-*.la
-*.a
-*.lib
-
-# Fortran module files
-*.mod
-*.smod
-
-# Executables
-*.exe
-*.out
-*.app
-
-# Build directories
-/build/
-/Build/
-/build-*/
-/out/
-/out-*/
-/cmake-build-*/
-
-# CMake generated files
-/CMakeFiles/
-/CMakeCache.txt
-/cmake_install.cmake
-/Makefile
-/install_manifest.txt
-/compile_commands.json
-Testing/
-.cache/
-
-# Local runtime, test, and experiment directories
-/.dbg/
-/.debug-run/
-/log/
-/.runtime-test/
-/.testrun/
-/.tmp*/
-/.work/
-/.env
-/models/
-artifact/**/results/
-inferloop-release/results/
-papers/**/experiment/result/
-/configs/*.local
-/configs/*.env.local
-
-# Local dependency caches
-/.vcpkg-local/
-/.vcpkg-root/
-/.vcpkg-writable/
-/vcpkg_installed/
-
-# Editor and IDE metadata
-/.vs/
-/.vscode/
-/.idea/
-/.cursor/
-
-# Temporary files
-*.tmp
+release/
+!/README.md
+!/benchmark/README.md
+!/docs/
+!/docs/*.md
+!/models/qwen/README.md
+models/qwen/config.json
+models/qwen/generation_config.json
+models/qwen/model.safetensors
+models/qwen/model.gguf
+models/qwen/tokenizer.json
+models/qwen/tokenizer_config.json
+models/qwen7b-q4/
 *.log
-*.bak
-*.swp
-*.swo
-
-# Python cache
+!evidence/**/*.log
 __pycache__/
-*.py[cod]
-.venv/
-venv/
-env/
-ENV/
-
-# OS and shell leftovers
-.DS_Store
-/.bash_history
-
-# LaTeX build artifacts
-papers/**/article/*.aux
-papers/**/article/*.bbl
-papers/**/article/*.blg
-papers/**/article/*.fdb_latexmk
-papers/**/article/*.fls
-papers/**/article/*.lof
-papers/**/article/*.log
-papers/**/article/*.lot
-papers/**/article/*.nav
-papers/**/article/*.out
-papers/**/article/*.pdf
-papers/**/article/*.snm
-papers/**/article/*.synctex.gz
-papers/**/article/*.toc
-papers/**/article/*.xdv
-papers/**/article/*.build.log
-papers/**/preprint/*.aux
-papers/**/preprint/*.bbl
-papers/**/preprint/*.blg
-papers/**/preprint/*.fdb_latexmk
-papers/**/preprint/*.fls
-papers/**/preprint/*.lof
-papers/**/preprint/*.log
-papers/**/preprint/*.lot
-papers/**/preprint/*.nav
-papers/**/preprint/*.out
-papers/**/preprint/*.pdf
-papers/**/preprint/*.snm
-papers/**/preprint/*.synctex.gz
-papers/**/preprint/*.toc
-papers/**/preprint/*.xdv
-papers/**/preprint/*.build.log
-.dbg/

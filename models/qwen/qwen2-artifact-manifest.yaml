@@ -1,0 +1,17 @@
+schema: inferloop.qwen2.artifact-manifest.v1
+provider_abi: inferloop.qwen2.dense-paged.gguf-q4k-q6k.v1
+tokenizer_abi: huggingface.tokenizer-json.byte-level-bpe.v1
+model_config:
+  path: config.json
+  sha256: 7463bb0ea78315365e6c6b74de4e73bbcc8359dfb0c5a737584e077d42c0b03c
+generation_config:
+  path: generation_config.json
+  sha256: 3a8f9087e486054c8a4a08dae2e5a3ba62e23da212b5b8c08bc42cb983c3459f
+weights:
+  - path: model.gguf
+    sha256: 7376371b5fb12633c2d9fd4805c8312538072a59c1929db40c7d95794becab76
+tokenizer:
+  - path: tokenizer.json
+    sha256: c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539
+  - path: tokenizer_config.json
+    sha256: 5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583

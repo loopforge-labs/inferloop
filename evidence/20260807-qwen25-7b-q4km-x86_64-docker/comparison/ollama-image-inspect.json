@@ -1,0 +1,60 @@
+[
+    {
+        "Id": "sha256:26b5ca9df132347c5db2c095f84497f796be36df46b0ff27b78fd84fdeefa787",
+        "RepoTags": [
+            "ollama/ollama:0.11.4"
+        ],
+        "RepoDigests": [
+            "ollama/ollama@sha256:be17b353bf3cfab0b6980530284e64716a57589ed753a82d9a6a2a5fa9a61a31"
+        ],
+        "Comment": "buildkit.dockerfile.v0",
+        "Created": "2025-08-07T21:46:42.846554337Z",
+        "Config": {
+            "ExposedPorts": {
+                "11434/tcp": {}
+            },
+            "Env": [
+                "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "LD_LIBRARY_PATH=/usr/local/nvidia/lib:/usr/local/nvidia/lib64",
+                "NVIDIA_DRIVER_CAPABILITIES=compute,utility",
+                "NVIDIA_VISIBLE_DEVICES=all",
+                "OLLAMA_HOST=0.0.0.0:11434"
+            ],
+            "Entrypoint": [
+                "/bin/ollama"
+            ],
+            "Cmd": [
+                "serve"
+            ],
+            "Labels": {
+                "org.opencontainers.image.ref.name": "ubuntu",
+                "org.opencontainers.image.version": "24.04"
+            },
+            "ArgsEscaped": true
+        },
+        "Architecture": "amd64",
+        "Os": "linux",
+        "Size": 2276106209,
+        "GraphDriver": {
+            "Data": {
+                "LowerDir": "/var/lib/docker/overlay2/2019eb875a671654d6d574e4a9711e3eb4e41f1d103ed5a66936472af0d068e2/diff:/var/lib/docker/overlay2/e6863d56dfb75b0e8ed2e966acf42df7c6eecb1842b9e7a5e411ee9829073f1a/diff:/var/lib/docker/overlay2/f99172d2aeb805c739761d2eac27f00f78bfe09629cb2b2669633246bcdbce63/diff",
+                "MergedDir": "/var/lib/docker/overlay2/f619bd86236a16bff41079a611af2ff56c1a6fc42f511302c38dfd323134c65b/merged",
+                "UpperDir": "/var/lib/docker/overlay2/f619bd86236a16bff41079a611af2ff56c1a6fc42f511302c38dfd323134c65b/diff",
+                "WorkDir": "/var/lib/docker/overlay2/f619bd86236a16bff41079a611af2ff56c1a6fc42f511302c38dfd323134c65b/work"
+            },
+            "Name": "overlay2"
+        },
+        "RootFS": {
+            "Type": "layers",
+            "Layers": [
+                "sha256:107cbdaeec042e6154640c94972c638f4e2fee795902b149e8ce9acbd03d59d7",
+                "sha256:335ebee2f71b66cb8c809e506ed182de0f63e183225e9b9d4e292530375bbde3",
+                "sha256:48d09e206229ecd3c0cfa4cb9a6f09da0d334534f62214414c7d36ac6ebb3521",
+                "sha256:ebca07a53341743919bfce6219d0b7efed7e11e16ab3e251f90df32e5affca28"
+            ]
+        },
+        "Metadata": {
+            "LastTagTime": "0001-01-01T00:00:00Z"
+        }
+    }
+]

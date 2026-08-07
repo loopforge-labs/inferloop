@@ -1,0 +1,75 @@
+inferloop_agent_server:
+  listen_ip: "0.0.0.0"
+  listen_port: 5999
+  type: tcp
+
+inferloop_agent_http:
+  listen_ip: "0.0.0.0"
+  listen_port: 8443
+  enable_thinking_default: 0
+  http_timeout_sec: 300
+  pending_request_timeout_sec: 600
+  max_pending_requests: 1024
+  max_chat_text_bytes: 1048576
+  max_request_body_bytes: 16777216
+  max_stream_buffer_bytes: 1048576
+
+plugin_policy:
+  require_all_enabled: 1
+
+plugin:
+  - name: llm_agent_service
+    priority: 130
+    enable: 1
+  - name: llm_gpu_serving_service
+    priority: 120
+    enable: 1
+  - name: inferloop_agent_openai_service
+    priority: 110
+    enable: 1
+  - name: inferloop_static_web_service
+    priority: 105
+    enable: 1
+
+log_common:
+  log_archive_switch: 0
+  log_create_log_period: 1
+  log_create_log_period_switch: 1
+  log_suppression_duration_sec: 60
+
+log:
+  - name: run_log
+    max_file_size: 1048576
+    max_backup_number: 10
+    # INFO (3): keeps the Agent registration + dispatch trail (per-request
+    # downstream handle) so users can verify multi-device load balancing
+    # themselves from run.log.
+    log_level: 3
+  - name: inf_log
+    max_file_size: 1048576
+    max_backup_number: 10
+    log_level: 3
+  - name: stat_log
+    max_file_size: 1048576
+    max_backup_number: 10
+    log_level: 2
+
+monitor:
+  # LLAMA CPU forward is SynchronousBounded on the Reactor: a 7B prefill can
+  # exceed the old 60s window (10s × 6). Keep hard-exit, widen the budget.
+  heartbeat_interval_sec: 10
+  max_missed_heartbeats: 36
+  hard_exit_on_timeout: 1
+
+sys_param:
+  service_host_num: 1
+  garbage_reclaim_interval: 60
+  task_stack_size: 8
+  epoll_batch_size: 256
+  message_queue_size: 8192
+
+idp:
+  msg_buf_size: 16777216
+  send_queue_high_water_mark_bytes: 16777216
+  reconnect_time_out_value: 1
+  handshake_time_out_value: 10

@@ -1,0 +1,40 @@
+InferLoop Edge Runtime — License Agreement
+=========================================
+
+Copyright (c) 2026 InferLoop. All rights reserved.
+
+1. Closed Source
+   The software contained in this distribution ("Software") is proprietary
+   and closed source. No source code license is granted by this document.
+
+2. Free Experience License
+   You may download, install, and run the Software for personal or internal
+   evaluation purposes free of charge. This license covers a single device
+   and does not permit redistribution of the Software in any form, including
+   but not limited to rebundling into another product or service.
+
+3. Commercial Use
+   Commercial deployment, OEM/ODM integration, resale, hosting as a managed
+   service, or use in a production environment requires a separate written
+   license from InferLoop. Contact: fangw717161@gmail.com.
+
+4. Model Weights
+   The distribution may include model weights and tokenizers (e.g. the
+   Qwen2.5 series). Such artifacts are not part of the Software and remain
+   subject to their original model licenses (Qwen2.5 series: Apache License
+   2.0); you are responsible for compliance with those licenses and with the
+   SHA-256 identity constraints documented in the release evidence. The
+   source repository does not bundle weights - fetch them with the provided
+   download scripts.
+
+5. No Warranty
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+   OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+   MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+   IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+   CLAIM, DAMAGES OR OTHER LIABILITY ARISING FROM, OUT OF OR IN CONNECTION
+   WITH THE SOFTWARE.
+
+6. Export Compliance
+   You are responsible for complying with all applicable export control and
+   data protection laws.

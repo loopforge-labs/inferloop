@@ -1,0 +1,63 @@
+2026-08-07 04:06:57 monitor.cpp-79 INFO event=monitor_config_loaded heartbeat_interval_sec=10 max_missed_heartbeats=36 hard_exit_on_timeout=1
+2026-08-07 04:06:57 app_manager.cpp-488 INFO Plugin system enabled. Initializing plugin manager.
+2026-08-07 04:06:57 plugin_manager.cpp-90 INFO Loading plugins from config: /tmp/inferloop-edge-runtime/conf/inferloop_edge.yaml
+2026-08-07 04:06:57 plugin_manager.cpp-116 INFO Loading plugin 'llm_agent_service' (priority=130)
+2026-08-07 04:06:58 message_reactor.inl-485 WARNING [SendMsg] SendSdpMsg failed: MSG_TYPE=36 dest=[node=18-1, svc=26-1]
+2026-08-07 04:06:58 llm_agent_service.cpp-299 INFO [inferloop-agent] ready, downstream_count=0, admission: serverQueueHWM=0, reqCacheCapacity=8, reqCacheResumeThreshold=4, cancelTerminalGraceSec=120, cancelRouteCapacity=8, pendingFailureCapacity=1024
+2026-08-07 04:06:58 plugin_manager.cpp-116 INFO Loading plugin 'llm_gpu_serving_service' (priority=120)
+2026-08-07 04:06:58 qwen2_text_codec.cpp-133 INFO [qwen2-text] tokenizer Qualify done: path='/opt/inferloop-edge-runtime/models/qwen/tokenizer.json', vocabBound=151665, maxPieceBytes=128, accountedBytes=96787227, elapsed_ms=86
+2026-08-07 04:06:58 llm_llama_backend.cpp-448 INFO [llm-backend][llama] init: model=/opt/inferloop-edge-runtime/models/qwen/model.gguf, nGpuLayers=0, deviceId=0, nCtx=2048, nBatch=512, nUBatch=512, nThreads=8, nThreadsBatch=8
+2026-08-07 04:06:58 llm_llama_backend.cpp-501 ERROR [llm-backend][llama] memory admission rejected: reason=cgroup-limit, modelMB=4466, requiredMB=11044, limitMB=4096
+2026-08-07 04:06:58 native_decoder_model_adapter.cpp-258 ERROR [llm-native-adapter] backend failed to initialize model '/opt/inferloop-edge-runtime/models/qwen/model.gguf', hasModel=false
+2026-08-07 04:06:58 native_llm_request_runtime_lifecycle.cpp-339 ERROR [llm-native-runtime] model initialization failed for '/opt/inferloop-edge-runtime/models/qwen/model.gguf'
+2026-08-07 04:06:58 llm_gpu_serving_service_config.cpp-783 ERROR [llm-gpu-serving] runtime/endpoint contract rejected: expected identity=qwen2
+2026-08-07 04:06:58 task.cpp-380 WARNING event=task_oninit_failed task_type=21 task_id=1
+2026-08-07 04:06:58 llm_gpu_serving_service.cpp-45 WARNING [llm-gpu-serving] qualification trace records dropped: 0
+2026-08-07 04:06:58 dispatcher.inl-414 INFO Task type 21 is empty and has been removed.
+2026-08-07 04:06:58 dispatcher.inl-425 INFO Task with ID 1 has been unregistered.
+2026-08-07 04:06:58 dispatcher_center.cpp-554 INFO Task immediately unregistered: type=21, id=1
+2026-08-07 04:06:58 dispatcher_center.cpp-694 INFO UnSubscribeMsgTypeList, node type:18, task type:21
+2026-08-07 04:06:58 monitor.cpp-228 WARNING event=monitor_unregister_unknown svc_type=21 svc_id=1
+2026-08-07 04:06:58 task.cpp-124 ERROR event=thread_init_failed task_type=21 task_id=1
+2026-08-07 04:06:58 message_reactor.inl-76 ERROR Failed to initialize base task
+2026-08-07 04:06:58 dispatcher_center.cpp-376 WARNING call task Init() failed.
+2026-08-07 04:06:58 llm_single_device_service_plugin.h-266 ERROR [serving-plugin] register LLM GPU serving service 1 for device 0 failed
+2026-08-07 04:06:58 plugin_manager.cpp-252 ERROR Failed to initialize plugin: /tmp/inferloop-edge-runtime/plugin/libllm_gpu_serving_service.so.
+2026-08-07 04:06:58 plugin_manager.cpp-116 INFO Loading plugin 'inferloop_agent_openai_service' (priority=110)
+2026-08-07 04:06:58 server_http_dispatcher.cpp-445 INFO SdpService added URL: /v1/models with port: 8443
+2026-08-07 04:06:58 server_http_dispatcher.cpp-445 INFO SdpService added URL: /v1/chat/completions with port: 8443
+2026-08-07 04:06:58 plugin_manager.cpp-116 INFO Loading plugin 'inferloop_static_web_service' (priority=105)
+2026-08-07 04:06:58 server_http_dispatcher.cpp-445 INFO SdpService added URL: * with port: 8443
+2026-08-07 04:06:58 server_http_dispatcher.cpp-445 INFO SdpService added URL: /inferloop_web with port: 8443
+2026-08-07 04:06:58 server_http_dispatcher.cpp-445 INFO SdpService added URL: / with port: 8443
+2026-08-07 04:06:58 inferloop_static_web_service_plugin.cpp-64 INFO [inferloop-web] static web registered on inferloop_agent_http.listen_port=8443
+2026-08-07 04:06:58 app_manager.cpp-1133 ERROR required enabled-plugin audit failed: configured=4, loaded=3
+2026-08-07 04:06:58 app_manager.cpp-491 ERROR InitPluginManager failed, exiting application startup.
+2026-08-07 04:06:58 service.cpp-113 INFO Service exit requested (type:27, id:1) with param: 0
+2026-08-07 04:06:58 service.cpp-113 INFO Service exit requested (type:26, id:1) with param: 0
+2026-08-07 04:06:58 service.cpp-113 INFO Service exit requested (type:4, id:1) with param: 0
+2026-08-07 04:06:58 service.cpp-113 INFO Service exit requested (type:7, id:1) with param: 0
+2026-08-07 04:06:58 dispatcher.inl-414 INFO Task type 2 is empty and has been removed.
+2026-08-07 04:06:58 dispatcher.inl-425 INFO Task with ID 1 has been unregistered.
+2026-08-07 04:06:58 dispatcher.inl-414 INFO Task type 4 is empty and has been removed.
+2026-08-07 04:06:58 dispatcher.inl-425 INFO Task with ID 1 has been unregistered.
+2026-08-07 04:06:58 dispatcher_center.cpp-554 INFO Task immediately unregistered: type=4, id=1
+2026-08-07 04:06:58 server_http_dispatcher.cpp-496 INFO Completed unregistration of HTTP service with 3 URLs
+2026-08-07 04:06:58 dispatcher.inl-414 INFO Task type 27 is empty and has been removed.
+2026-08-07 04:06:58 dispatcher.inl-425 INFO Task with ID 1 has been unregistered.
+2026-08-07 04:06:58 dispatcher_center.cpp-554 INFO Task immediately unregistered: type=27, id=1
+2026-08-07 04:06:58 server_http_dispatcher.cpp-496 INFO Completed unregistration of HTTP service with 2 URLs
+2026-08-07 04:06:58 dispatcher.inl-414 INFO Task type 26 is empty and has been removed.
+2026-08-07 04:06:58 dispatcher.inl-425 INFO Task with ID 1 has been unregistered.
+2026-08-07 04:06:58 dispatcher_center.cpp-554 INFO Task immediately unregistered: type=26, id=1
+2026-08-07 04:06:58 dispatcher.inl-414 INFO Task type 1 is empty and has been removed.
+2026-08-07 04:06:58 dispatcher.inl-425 INFO Task with ID 1 has been unregistered.
+2026-08-07 04:06:58 dispatcher.inl-414 INFO Task type 20 is empty and has been removed.
+2026-08-07 04:06:58 dispatcher.inl-425 INFO Task with ID 1 has been unregistered.
+2026-08-07 04:06:58 dispatcher.inl-414 INFO Task type 7 is empty and has been removed.
+2026-08-07 04:06:58 dispatcher.inl-425 INFO Task with ID 1 has been unregistered.
+2026-08-07 04:06:58 dispatcher_center.cpp-554 INFO Task immediately unregistered: type=7, id=1
+2026-08-07 04:06:58 dispatcher.inl-414 INFO Task type 9 is empty and has been removed.
+2026-08-07 04:06:58 dispatcher.inl-425 INFO Task with ID 1 has been unregistered.
+2026-08-07 04:06:58 dispatcher.inl-414 INFO Task type 11 is empty and has been removed.
+2026-08-07 04:06:58 dispatcher.inl-425 INFO Task with ID 1 has been unregistered.

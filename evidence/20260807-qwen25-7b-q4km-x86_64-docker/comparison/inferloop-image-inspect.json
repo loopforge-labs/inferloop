@@ -1,0 +1,60 @@
+[
+    {
+        "Architecture": "amd64",
+        "Config": {
+            "Entrypoint": [
+                "/opt/inferloop-edge-runtime/run.sh"
+            ],
+            "Env": [
+                "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "LD_LIBRARY_PATH=/opt/inferloop-edge-runtime/lib:/opt/inferloop-edge-runtime/plugin",
+                "OPENBLAS_NUM_THREADS=1",
+                "INFERLOOP_WORK_ROOT=/tmp/inferloop-edge-runtime",
+                "INFERLOOP_MODEL_PROFILE=auto",
+                "INFERLOOP_QWEN2_MODEL_DIR=/opt/inferloop-edge-runtime/models/qwen",
+                "INFERLOOP_QWEN05B_MODEL=/opt/inferloop-edge-runtime/models/qwen",
+                "INFERLOOP_CPU_OP_THREADS=8"
+            ],
+            "Labels": {
+                "org.opencontainers.image.version": "24.04"
+            },
+            "WorkingDir": "/opt/inferloop-edge-runtime"
+        },
+        "Created": "2026-08-07T04:06:56.772639873Z",
+        "GraphDriver": {
+            "Data": {
+                "LowerDir": "/var/lib/docker/overlay2/3510f6b8f03ba45d1bbb42756e3760c4de28690dec87a963deddba6b43ec9b3e/diff:/var/lib/docker/overlay2/48f493ac83c9d68c38d7946dd2fda8087311644fdfc4c12ee703091a4076dfe0/diff:/var/lib/docker/overlay2/808bbf3b013dcdecf4ab0e313d1e2b6d9996494f0c6eab52179b21ecf2fc375b/diff:/var/lib/docker/overlay2/a6bcd6af1228c1eb1b2b06c7ca158a9a2ac73e77f158bef8b895f976d93930ac/diff:/var/lib/docker/overlay2/a4ade17e7d295123a7de4b4ff2ed2679bcc24857f453bc6aadf6b963d344eb35/diff:/var/lib/docker/overlay2/ff842eddb9c77b01c5bdd7f4d1721bff626df980a2a2dbd4bae781a9b3079cab/diff:/var/lib/docker/overlay2/4be222ace214d5027f02ea5416420cee3239ec130fed20a54c9e546cdb64e885/diff:/var/lib/docker/overlay2/081ffa79ab2bf1ff49214e57253c6c700c21aa41773177c1c1378fa854671e36/diff:/var/lib/docker/overlay2/17df74c80c13e03bae377a9625e2bcb48171fc6f5f4620488cb704da028f913f/diff",
+                "MergedDir": "/var/lib/docker/overlay2/9d747ca9592934e77ec0254b84866adc67f972b08a50f04bb080b476a65d5b2f/merged",
+                "UpperDir": "/var/lib/docker/overlay2/9d747ca9592934e77ec0254b84866adc67f972b08a50f04bb080b476a65d5b2f/diff",
+                "WorkDir": "/var/lib/docker/overlay2/9d747ca9592934e77ec0254b84866adc67f972b08a50f04bb080b476a65d5b2f/work"
+            },
+            "Name": "overlay2"
+        },
+        "Id": "sha256:501602100738ddf54567430161dd5f658d4cb12f399aba718b41609a3fff6edc",
+        "Metadata": {
+            "LastTagTime": "2026-08-07T12:06:57.039125851+08:00"
+        },
+        "Os": "linux",
+        "Parent": "sha256:29210e723d522879269972b0a9c5ba877cd78878f43b0c255ae186252e51bda0",
+        "RepoDigests": [],
+        "RepoTags": [
+            "inferloop-edge-runtime:0.1.2-qwen7b-q4km"
+        ],
+        "RootFS": {
+            "Layers": [
+                "sha256:f103cd120fdd6cbc7f3d0e1d5bfb3e16290c32ead7b822d15c34460ecdf64b29",
+                "sha256:4d7d4f1b4b64e8fb8f883e489fca4cc31143cd167a6a39f9aabf30f0b0ac363b",
+                "sha256:6dfcbaff1cf25039bb1495426ae4c35a9cdde12e20aa5bf278781afb1c76ee8a",
+                "sha256:83ea4fb8e2ba36e3bb85f1e00f4abcbfc9825fccaedcfaf50561165951460509",
+                "sha256:fe5aa110dfc12506cac4d10afdd79f2c22bdf09a4c5c0db90a9e9688f3e8b0d2",
+                "sha256:2c3a81abcb262cd57b1af1d8dba7994ae85b3271fd75cd8714bfc2569406b003",
+                "sha256:eb79dbad4d36bfe53f0e94b84b2137a7b285e94983fe0c693fd27cc2350fe5fb",
+                "sha256:eed695745a75219b6d0075922859fbffdcbbabf1406488c4372b261290d346f9",
+                "sha256:18a55f662d09d09833adf6724b06b9cd845bf2edd8bf0aeb83c6b85b4753fa81",
+                "sha256:2c32f5ec01eae253f5748c66216bb7dc03cb6fc7b47b5dfe735cc29761fb6cfc"
+            ],
+            "Type": "layers"
+        },
+        "Size": 4854303442
+    }
+]

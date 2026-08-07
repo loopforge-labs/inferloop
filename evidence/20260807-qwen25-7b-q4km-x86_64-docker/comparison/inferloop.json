@@ -1,0 +1,33 @@
+{
+  "engine": "inferloop",
+  "model": "qwen2.5-7b-instruct-q4_k_m",
+  "prompt": "Explain in one sentence why deterministic memory limits matter for edge AI.",
+  "max_tokens": 32,
+  "warmup_runs": 1,
+  "measured_runs": 3,
+  "ttft_ms_median": 395.352566,
+  "decode_tokens_per_sec_median": 9.751618364486323,
+  "runs": [
+    {
+      "ttft_ms": 393.901093,
+      "wall_ms": 2854.934151,
+      "completion_tokens": 24,
+      "decode_tokens_per_sec": 9.751618364486323,
+      "response": "Deterministic memory limits are crucial for edge AI because they ensure consistent performance and prevent crashes due to unexpected memory usage spikes."
+    },
+    {
+      "ttft_ms": 395.352566,
+      "wall_ms": 2871.015294,
+      "completion_tokens": 24,
+      "decode_tokens_per_sec": 9.687989927442363,
+      "response": "Deterministic memory limits are crucial for edge AI because they ensure consistent performance and prevent crashes due to unexpected memory usage fluctuations."
+    },
+    {
+      "ttft_ms": 417.124209,
+      "wall_ms": 2944.009939,
+      "completion_tokens": 25,
+      "decode_tokens_per_sec": 9.889987915856452,
+      "response": "Deterministic memory limits are crucial for edge AI because they ensure consistent performance and prevent runtime failures due to unexpected memory usage spikes."
+    }
+  ]
+}

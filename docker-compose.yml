@@ -1,0 +1,36 @@
+services:
+  # InferLoop Edge Runtime — CPU Experience Edition (closed-source freeware).
+  # Simulates a 16-GiB container budget on a 24/32-GB-class edge AI box and
+  # 8 CPU cores, running concurrent inference instances with incoming OpenAI
+  # requests distributed across them like a multi-card node.
+  #
+  # Each instance holds one complete model (0.5B FP16 ~1.2 GiB, 7B Q4 ~4.4 GiB),
+  # so concurrency is bounded by memory rather than by CPU thread count:
+  #   0.5B FP16: DEVICE_COUNT=4 -> ~4 GiB measured
+  #   7B Q4:    DEVICE_COUNT=1 -> ~4.5 GiB measured (qualified default)
+  inferloop-edge-runtime:
+    image: ${INFERLOOP_IMAGE:-inferloop-edge-runtime:0.1.2-qwen7b-q4km}
+    build: .
+    container_name: inferloop-edge-runtime
+    restart: unless-stopped
+    pids_limit: 512
+    ports:
+      - "8443:8443"
+    deploy:
+      resources:
+        limits:
+          cpus: "8"
+          memory: 16g
+          pids: 512
+    read_only: true
+    tmpfs:
+      - /tmp:size=256m
+    environment:
+      # LLAMA path: parallelism is llama.cpp n_threads via INFERLOOP_CPU_OP_THREADS.
+      # Do not force OMP_NUM_THREADS=1 (that collapses the ggml OpenMP pool).
+      OPENBLAS_NUM_THREADS: "1"
+      INFERLOOP_CPU_OP_THREADS: "8"
+      INFERLOOP_MODEL_PROFILE: ${INFERLOOP_MODEL_PROFILE:-auto}
+      INFERLOOP_CPU_DEVICE_COUNT: ${INFERLOOP_CPU_DEVICE_COUNT:-}
+    memswap_limit: 16g
+    command: ["serve"]

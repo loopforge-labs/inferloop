@@ -1,0 +1,5 @@
+preset=linux-release-cpu-llama
+model_profile=qwen25-7b-q4km
+image=inferloop-edge-runtime:0.1.2-qwen7b-q4km
+image_id=sha256:501602100738ddf54567430161dd5f658d4cb12f399aba718b41609a3fff6edc
+verified_at=2026-08-07T12:07:40+0800

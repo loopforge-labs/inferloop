@@ -1,0 +1,8 @@
+=====================================================================
+  InferLoop Edge Runtime (CPU Experience Edition)
+  Deterministic edge inference · closed-source · non-commercial use
+  https://inferloop.dev · fangw717161@gmail.com
+=====================================================================
+InferLoop Edge Runtime profile: standard (n_ctx=2048 n_batch=512, instances=1, threads=8)
+load_backend: loaded CPU backend from /opt/inferloop-edge-runtime/lib/libggml-cpu-alderlake.so
+2026-08-07 04:06:58 main.inl-65 ERROR Application manager initialization failed!

@@ -1,0 +1,139 @@
+2026-08-07 04:06:59 monitor.cpp-79 INFO event=monitor_config_loaded heartbeat_interval_sec=10 max_missed_heartbeats=36 hard_exit_on_timeout=1
+2026-08-07 04:06:59 app_manager.cpp-488 INFO Plugin system enabled. Initializing plugin manager.
+2026-08-07 04:06:59 plugin_manager.cpp-90 INFO Loading plugins from config: /tmp/inferloop-edge-runtime/conf/inferloop_edge.yaml
+2026-08-07 04:06:59 plugin_manager.cpp-116 INFO Loading plugin 'llm_agent_service' (priority=130)
+2026-08-07 04:06:59 message_reactor.inl-485 WARNING [SendMsg] SendSdpMsg failed: MSG_TYPE=36 dest=[node=18-1, svc=26-1]
+2026-08-07 04:06:59 llm_agent_service.cpp-299 INFO [inferloop-agent] ready, downstream_count=0, admission: serverQueueHWM=0, reqCacheCapacity=8, reqCacheResumeThreshold=4, cancelTerminalGraceSec=120, cancelRouteCapacity=8, pendingFailureCapacity=1024
+2026-08-07 04:06:59 plugin_manager.cpp-116 INFO Loading plugin 'llm_gpu_serving_service' (priority=120)
+2026-08-07 04:06:59 qwen2_text_codec.cpp-133 INFO [qwen2-text] tokenizer Qualify done: path='/opt/inferloop-edge-runtime/models/qwen/tokenizer.json', vocabBound=151665, maxPieceBytes=128, accountedBytes=96787227, elapsed_ms=87
+2026-08-07 04:06:59 llm_llama_backend.cpp-448 INFO [llm-backend][llama] init: model=/opt/inferloop-edge-runtime/models/qwen/model.gguf, nGpuLayers=0, deviceId=0, nCtx=2048, nBatch=512, nUBatch=512, nThreads=8, nThreadsBatch=8
+2026-08-07 04:07:00 message_reactor.inl-485 WARNING [SendMsg] SendSdpMsg failed: MSG_TYPE=36 dest=[node=18-1, svc=26-1]
+2026-08-07 04:07:01 message_reactor.inl-485 WARNING [SendMsg] SendSdpMsg failed: MSG_TYPE=36 dest=[node=18-1, svc=26-1]
+2026-08-07 04:07:02 message_reactor.inl-485 WARNING [SendMsg] SendSdpMsg failed: MSG_TYPE=36 dest=[node=18-1, svc=26-1]
+2026-08-07 04:07:02 llm_llama_backend.cpp-524 INFO [llm-backend][llama] model load done: elapsed_ms=3053
+2026-08-07 04:07:02 llm_llama_backend.cpp-576 INFO [llm-backend][llama] context init done: elapsed_ms=27, n_threads=8, n_threads_batch=8
+2026-08-07 04:07:02 llm_llama_backend.cpp-664 INFO [llm-backend][llama] threadpool warmup: rc=0, elapsed_ms=88
+2026-08-07 04:07:02 llm_agent_service.cpp-1781 INFO [inferloop-agent] GPU service registered, handle=65537, serviceType=21, accel=cpu, gpu=0, capabilities=1, maxQueueSlots=1, taskCap=2, tokenCap=2048
+2026-08-07 04:07:02 llm_single_device_service_plugin.h-274 INFO [serving-plugin] LLM GPU serving service registered: type=21, id=1, device=0
+2026-08-07 04:07:02 message_reactor.inl-485 WARNING [SendMsg] SendSdpMsg failed: MSG_TYPE=36 dest=[node=18-1, svc=26-1]
+2026-08-07 04:07:02 llm_single_device_service_plugin.h-282 INFO [serving-plugin] 1 accelerator(s), 1 LLM GPU serving reactor(s) created
+2026-08-07 04:07:02 llm_agent_service.cpp-1781 INFO [inferloop-agent] GPU service registered, handle=65537, serviceType=21, accel=cpu, gpu=0, capabilities=1, maxQueueSlots=1, taskCap=2, tokenCap=2048
+2026-08-07 04:07:02 plugin_manager.cpp-116 INFO Loading plugin 'inferloop_agent_openai_service' (priority=110)
+2026-08-07 04:07:02 llm_agent_service.cpp-1781 INFO [inferloop-agent] GPU service registered, handle=65537, serviceType=21, accel=cpu, gpu=0, capabilities=1, maxQueueSlots=1, taskCap=2, tokenCap=2048
+2026-08-07 04:07:02 llm_agent_service.cpp-1781 INFO [inferloop-agent] GPU service registered, handle=65537, serviceType=21, accel=cpu, gpu=0, capabilities=1, maxQueueSlots=1, taskCap=2, tokenCap=2048
+2026-08-07 04:07:02 server_http_dispatcher.cpp-445 INFO SdpService added URL: /v1/models with port: 8443
+2026-08-07 04:07:02 server_http_dispatcher.cpp-445 INFO SdpService added URL: /v1/chat/completions with port: 8443
+2026-08-07 04:07:02 plugin_manager.cpp-116 INFO Loading plugin 'inferloop_static_web_service' (priority=105)
+2026-08-07 04:07:02 server_http_dispatcher.cpp-445 INFO SdpService added URL: * with port: 8443
+2026-08-07 04:07:02 server_http_dispatcher.cpp-445 INFO SdpService added URL: /inferloop_web with port: 8443
+2026-08-07 04:07:02 server_http_dispatcher.cpp-445 INFO SdpService added URL: / with port: 8443
+2026-08-07 04:07:02 inferloop_static_web_service_plugin.cpp-64 INFO [inferloop-web] static web registered on inferloop_agent_http.listen_port=8443
+2026-08-07 04:07:02 app_manager.cpp-1138 INFO required enabled-plugin audit passed: loaded=4
+2026-08-07 04:07:02 app_manager.cpp-524 INFO Application startup successful. Node Type: 18, Node ID: 1
+2026-08-07 04:07:02 main.inl-70 INFO Application initialization completed, entering main loop
+2026-08-07 04:07:05 llm_agent_service.cpp-868 INFO [inferloop-agent] dispatch requestId=1 to downstream handle=65537 (taskId=1, seq=1)
+2026-08-07 04:07:05 llm_llama_backend.cpp-327 INFO [llm-backend][llama] decode: kind=prefill, n_tokens=25, rc=0, elapsed_ms=398, perf_p_eval_ms=0.000, perf_eval_ms=0.000, perf_n_p_eval=1, perf_n_eval=1
+2026-08-07 04:07:05 llm_llama_backend.cpp-327 INFO [llm-backend][llama] decode: kind=decode, n_tokens=1, rc=0, elapsed_ms=101, perf_p_eval_ms=0.000, perf_eval_ms=0.000, perf_n_p_eval=26, perf_n_eval=1
+2026-08-07 04:07:05 llm_llama_backend.cpp-327 INFO [llm-backend][llama] decode: kind=decode, n_tokens=1, rc=0, elapsed_ms=99, perf_p_eval_ms=0.000, perf_eval_ms=0.000, perf_n_p_eval=26, perf_n_eval=1
+2026-08-07 04:07:06 llm_llama_backend.cpp-327 INFO [llm-backend][llama] decode: kind=decode, n_tokens=1, rc=0, elapsed_ms=102, perf_p_eval_ms=0.000, perf_eval_ms=0.000, perf_n_p_eval=26, perf_n_eval=2
+2026-08-07 04:07:06 llm_llama_backend.cpp-327 INFO [llm-backend][llama] decode: kind=decode, n_tokens=1, rc=0, elapsed_ms=100, perf_p_eval_ms=0.000, perf_eval_ms=0.000, perf_n_p_eval=26, perf_n_eval=3
+2026-08-07 04:07:06 llm_llama_backend.cpp-327 INFO [llm-backend][llama] decode: kind=decode, n_tokens=1, rc=0, elapsed_ms=100, perf_p_eval_ms=0.000, perf_eval_ms=0.000, perf_n_p_eval=26, perf_n_eval=4
+2026-08-07 04:07:06 llm_llama_backend.cpp-327 INFO [llm-backend][llama] decode: kind=decode, n_tokens=1, rc=0, elapsed_ms=99, perf_p_eval_ms=0.000, perf_eval_ms=0.000, perf_n_p_eval=26, perf_n_eval=5
+2026-08-07 04:07:06 llm_llama_backend.cpp-327 INFO [llm-backend][llama] decode: kind=decode, n_tokens=1, rc=0, elapsed_ms=102, perf_p_eval_ms=0.000, perf_eval_ms=0.000, perf_n_p_eval=26, perf_n_eval=6
+2026-08-07 04:07:06 llm_llama_backend.cpp-327 INFO [llm-backend][llama] decode: kind=decode, n_tokens=1, rc=0, elapsed_ms=102, perf_p_eval_ms=0.000, perf_eval_ms=0.000, perf_n_p_eval=26, perf_n_eval=7
+2026-08-07 04:07:06 llm_llama_backend.cpp-327 INFO [llm-backend][llama] decode: kind=decode, n_tokens=1, rc=0, elapsed_ms=101, perf_p_eval_ms=0.000, perf_eval_ms=0.000, perf_n_p_eval=26, perf_n_eval=8
+2026-08-07 04:07:06 llm_llama_backend.cpp-327 INFO [llm-backend][llama] decode: kind=decode, n_tokens=1, rc=0, elapsed_ms=101, perf_p_eval_ms=0.000, perf_eval_ms=0.000, perf_n_p_eval=26, perf_n_eval=9
+2026-08-07 04:07:06 llm_llama_backend.cpp-327 INFO [llm-backend][llama] decode: kind=decode, n_tokens=1, rc=0, elapsed_ms=102, perf_p_eval_ms=0.000, perf_eval_ms=0.000, perf_n_p_eval=26, perf_n_eval=10
+2026-08-07 04:07:06 llm_llama_backend.cpp-327 INFO [llm-backend][llama] decode: kind=decode, n_tokens=1, rc=0, elapsed_ms=104, perf_p_eval_ms=0.000, perf_eval_ms=0.000, perf_n_p_eval=26, perf_n_eval=11
+2026-08-07 04:07:07 llm_llama_backend.cpp-327 INFO [llm-backend][llama] decode: kind=decode, n_tokens=1, rc=0, elapsed_ms=104, perf_p_eval_ms=0.000, perf_eval_ms=0.000, perf_n_p_eval=26, perf_n_eval=12
+2026-08-07 04:07:07 llm_llama_backend.cpp-327 INFO [llm-backend][llama] decode: kind=decode, n_tokens=1, rc=0, elapsed_ms=106, perf_p_eval_ms=0.000, perf_eval_ms=0.000, perf_n_p_eval=26, perf_n_eval=13
+2026-08-07 04:07:07 llm_llama_backend.cpp-327 INFO [llm-backend][llama] decode: kind=decode, n_tokens=1, rc=0, elapsed_ms=102, perf_p_eval_ms=0.000, perf_eval_ms=0.000, perf_n_p_eval=26, perf_n_eval=14
+2026-08-07 04:07:07 llm_llama_backend.cpp-327 INFO [llm-backend][llama] decode: kind=decode, n_tokens=1, rc=0, elapsed_ms=99, perf_p_eval_ms=0.000, perf_eval_ms=0.000, perf_n_p_eval=26, perf_n_eval=15
+2026-08-07 04:07:07 llm_llama_backend.cpp-327 INFO [llm-backend][llama] decode: kind=decode, n_tokens=1, rc=0, elapsed_ms=99, perf_p_eval_ms=0.000, perf_eval_ms=0.000, perf_n_p_eval=26, perf_n_eval=16
+2026-08-07 04:07:07 llm_llama_backend.cpp-327 INFO [llm-backend][llama] decode: kind=decode, n_tokens=1, rc=0, elapsed_ms=100, perf_p_eval_ms=0.000, perf_eval_ms=0.000, perf_n_p_eval=26, perf_n_eval=17
+2026-08-07 04:07:07 llm_llama_backend.cpp-327 INFO [llm-backend][llama] decode: kind=decode, n_tokens=1, rc=0, elapsed_ms=101, perf_p_eval_ms=0.000, perf_eval_ms=0.000, perf_n_p_eval=26, perf_n_eval=18
+2026-08-07 04:07:07 llm_llama_backend.cpp-327 INFO [llm-backend][llama] decode: kind=decode, n_tokens=1, rc=0, elapsed_ms=101, perf_p_eval_ms=0.000, perf_eval_ms=0.000, perf_n_p_eval=26, perf_n_eval=19
+2026-08-07 04:07:07 llm_llama_backend.cpp-327 INFO [llm-backend][llama] decode: kind=decode, n_tokens=1, rc=0, elapsed_ms=101, perf_p_eval_ms=0.000, perf_eval_ms=0.000, perf_n_p_eval=26, perf_n_eval=20
+2026-08-07 04:07:07 llm_llama_backend.cpp-327 INFO [llm-backend][llama] decode: kind=decode, n_tokens=1, rc=0, elapsed_ms=102, perf_p_eval_ms=0.000, perf_eval_ms=0.000, perf_n_p_eval=26, perf_n_eval=21
+2026-08-07 04:07:08 llm_llama_backend.cpp-327 INFO [llm-backend][llama] decode: kind=decode, n_tokens=1, rc=0, elapsed_ms=103, perf_p_eval_ms=0.000, perf_eval_ms=0.000, perf_n_p_eval=26, perf_n_eval=22
+2026-08-07 04:07:08 llm_llama_backend.cpp-327 INFO [llm-backend][llama] decode: kind=decode, n_tokens=1, rc=0, elapsed_ms=100, perf_p_eval_ms=0.000, perf_eval_ms=0.000, perf_n_p_eval=26, perf_n_eval=23
+2026-08-07 04:07:08 llm_llama_backend.cpp-327 INFO [llm-backend][llama] decode: kind=decode, n_tokens=1, rc=0, elapsed_ms=105, perf_p_eval_ms=0.000, perf_eval_ms=0.000, perf_n_p_eval=26, perf_n_eval=24
+2026-08-07 04:07:08 llm_agent_service.cpp-868 INFO [inferloop-agent] dispatch requestId=2 to downstream handle=65537 (taskId=1, seq=2)
+2026-08-07 04:07:08 llm_llama_backend.cpp-327 INFO [llm-backend][llama] decode: kind=prefill, n_tokens=25, rc=0, elapsed_ms=393, perf_p_eval_ms=0.000, perf_eval_ms=0.000, perf_n_p_eval=26, perf_n_eval=25
+2026-08-07 04:07:08 llm_llama_backend.cpp-327 INFO [llm-backend][llama] decode: kind=decode, n_tokens=1, rc=0, elapsed_ms=100, perf_p_eval_ms=0.000, perf_eval_ms=0.000, perf_n_p_eval=51, perf_n_eval=25
+2026-08-07 04:07:08 llm_llama_backend.cpp-327 INFO [llm-backend][llama] decode: kind=decode, n_tokens=1, rc=0, elapsed_ms=101, perf_p_eval_ms=0.000, perf_eval_ms=0.000, perf_n_p_eval=51, perf_n_eval=26
+2026-08-07 04:07:08 llm_llama_backend.cpp-327 INFO [llm-backend][llama] decode: kind=decode, n_tokens=1, rc=0, elapsed_ms=102, perf_p_eval_ms=0.000, perf_eval_ms=0.000, perf_n_p_eval=51, perf_n_eval=27
+2026-08-07 04:07:09 llm_llama_backend.cpp-327 INFO [llm-backend][llama] decode: kind=decode, n_tokens=1, rc=0, elapsed_ms=104, perf_p_eval_ms=0.000, perf_eval_ms=0.000, perf_n_p_eval=51, perf_n_eval=28
+2026-08-07 04:07:09 llm_llama_backend.cpp-327 INFO [llm-backend][llama] decode: kind=decode, n_tokens=1, rc=0, elapsed_ms=107, perf_p_eval_ms=0.000, perf_eval_ms=0.000, perf_n_p_eval=51, perf_n_eval=29
+2026-08-07 04:07:09 llm_llama_backend.cpp-327 INFO [llm-backend][llama] decode: kind=decode, n_tokens=1, rc=0, elapsed_ms=103, perf_p_eval_ms=0.000, perf_eval_ms=0.000, perf_n_p_eval=51, perf_n_eval=30
+2026-08-07 04:07:09 llm_llama_backend.cpp-327 INFO [llm-backend][llama] decode: kind=decode, n_tokens=1, rc=0, elapsed_ms=99, perf_p_eval_ms=0.000, perf_eval_ms=0.000, perf_n_p_eval=51, perf_n_eval=31
+2026-08-07 04:07:09 llm_llama_backend.cpp-327 INFO [llm-backend][llama] decode: kind=decode, n_tokens=1, rc=0, elapsed_ms=99, perf_p_eval_ms=0.000, perf_eval_ms=0.000, perf_n_p_eval=51, perf_n_eval=32
+2026-08-07 04:07:09 llm_llama_backend.cpp-327 INFO [llm-backend][llama] decode: kind=decode, n_tokens=1, rc=0, elapsed_ms=105, perf_p_eval_ms=0.000, perf_eval_ms=0.000, perf_n_p_eval=51, perf_n_eval=33
+2026-08-07 04:07:09 llm_llama_backend.cpp-327 INFO [llm-backend][llama] decode: kind=decode, n_tokens=1, rc=0, elapsed_ms=101, perf_p_eval_ms=0.000, perf_eval_ms=0.000, perf_n_p_eval=51, perf_n_eval=34
+2026-08-07 04:07:09 llm_llama_backend.cpp-327 INFO [llm-backend][llama] decode: kind=decode, n_tokens=1, rc=0, elapsed_ms=100, perf_p_eval_ms=0.000, perf_eval_ms=0.000, perf_n_p_eval=51, perf_n_eval=35
+2026-08-07 04:07:09 llm_llama_backend.cpp-327 INFO [llm-backend][llama] decode: kind=decode, n_tokens=1, rc=0, elapsed_ms=102, perf_p_eval_ms=0.000, perf_eval_ms=0.000, perf_n_p_eval=51, perf_n_eval=36
+2026-08-07 04:07:10 llm_llama_backend.cpp-327 INFO [llm-backend][llama] decode: kind=decode, n_tokens=1, rc=0, elapsed_ms=106, perf_p_eval_ms=0.000, perf_eval_ms=0.000, perf_n_p_eval=51, perf_n_eval=37
+2026-08-07 04:07:10 llm_llama_backend.cpp-327 INFO [llm-backend][llama] decode: kind=decode, n_tokens=1, rc=0, elapsed_ms=102, perf_p_eval_ms=0.000, perf_eval_ms=0.000, perf_n_p_eval=51, perf_n_eval=38
+2026-08-07 04:07:10 llm_llama_backend.cpp-327 INFO [llm-backend][llama] decode: kind=decode, n_tokens=1, rc=0, elapsed_ms=99, perf_p_eval_ms=0.000, perf_eval_ms=0.000, perf_n_p_eval=51, perf_n_eval=39
+2026-08-07 04:07:10 llm_llama_backend.cpp-327 INFO [llm-backend][llama] decode: kind=decode, n_tokens=1, rc=0, elapsed_ms=100, perf_p_eval_ms=0.000, perf_eval_ms=0.000, perf_n_p_eval=51, perf_n_eval=40
+2026-08-07 04:07:10 llm_llama_backend.cpp-327 INFO [llm-backend][llama] decode: kind=decode, n_tokens=1, rc=0, elapsed_ms=103, perf_p_eval_ms=0.000, perf_eval_ms=0.000, perf_n_p_eval=51, perf_n_eval=41
+2026-08-07 04:07:10 llm_llama_backend.cpp-327 INFO [llm-backend][llama] decode: kind=decode, n_tokens=1, rc=0, elapsed_ms=105, perf_p_eval_ms=0.000, perf_eval_ms=0.000, perf_n_p_eval=51, perf_n_eval=42
+2026-08-07 04:07:10 llm_llama_backend.cpp-327 INFO [llm-backend][llama] decode: kind=decode, n_tokens=1, rc=0, elapsed_ms=103, perf_p_eval_ms=0.000, perf_eval_ms=0.000, perf_n_p_eval=51, perf_n_eval=43
+2026-08-07 04:07:10 llm_llama_backend.cpp-327 INFO [llm-backend][llama] decode: kind=decode, n_tokens=1, rc=0, elapsed_ms=101, perf_p_eval_ms=0.000, perf_eval_ms=0.000, perf_n_p_eval=51, perf_n_eval=44
+2026-08-07 04:07:10 llm_llama_backend.cpp-327 INFO [llm-backend][llama] decode: kind=decode, n_tokens=1, rc=0, elapsed_ms=103, perf_p_eval_ms=0.000, perf_eval_ms=0.000, perf_n_p_eval=51, perf_n_eval=45
+2026-08-07 04:07:10 llm_llama_backend.cpp-327 INFO [llm-backend][llama] decode: kind=decode, n_tokens=1, rc=0, elapsed_ms=103, perf_p_eval_ms=0.000, perf_eval_ms=0.000, perf_n_p_eval=51, perf_n_eval=46
+2026-08-07 04:07:11 llm_llama_backend.cpp-327 INFO [llm-backend][llama] decode: kind=decode, n_tokens=1, rc=0, elapsed_ms=101, perf_p_eval_ms=0.000, perf_eval_ms=0.000, perf_n_p_eval=51, perf_n_eval=47
+2026-08-07 04:07:11 llm_llama_backend.cpp-327 INFO [llm-backend][llama] decode: kind=decode, n_tokens=1, rc=0, elapsed_ms=102, perf_p_eval_ms=0.000, perf_eval_ms=0.000, perf_n_p_eval=51, perf_n_eval=48
+2026-08-07 04:07:11 llm_agent_service.cpp-868 INFO [inferloop-agent] dispatch requestId=3 to downstream handle=65537 (taskId=1, seq=3)
+2026-08-07 04:07:11 llm_llama_backend.cpp-327 INFO [llm-backend][llama] decode: kind=prefill, n_tokens=25, rc=0, elapsed_ms=394, perf_p_eval_ms=0.000, perf_eval_ms=0.000, perf_n_p_eval=51, perf_n_eval=49
+2026-08-07 04:07:11 llm_llama_backend.cpp-327 INFO [llm-backend][llama] decode: kind=decode, n_tokens=1, rc=0, elapsed_ms=102, perf_p_eval_ms=0.000, perf_eval_ms=0.000, perf_n_p_eval=76, perf_n_eval=49
+2026-08-07 04:07:11 llm_llama_backend.cpp-327 INFO [llm-backend][llama] decode: kind=decode, n_tokens=1, rc=0, elapsed_ms=100, perf_p_eval_ms=0.000, perf_eval_ms=0.000, perf_n_p_eval=76, perf_n_eval=50
+2026-08-07 04:07:11 llm_llama_backend.cpp-327 INFO [llm-backend][llama] decode: kind=decode, n_tokens=1, rc=0, elapsed_ms=102, perf_p_eval_ms=0.000, perf_eval_ms=0.000, perf_n_p_eval=76, perf_n_eval=51
+2026-08-07 04:07:11 llm_llama_backend.cpp-327 INFO [llm-backend][llama] decode: kind=decode, n_tokens=1, rc=0, elapsed_ms=103, perf_p_eval_ms=0.000, perf_eval_ms=0.000, perf_n_p_eval=76, perf_n_eval=52
+2026-08-07 04:07:12 llm_llama_backend.cpp-327 INFO [llm-backend][llama] decode: kind=decode, n_tokens=1, rc=0, elapsed_ms=102, perf_p_eval_ms=0.000, perf_eval_ms=0.000, perf_n_p_eval=76, perf_n_eval=53
+2026-08-07 04:07:12 llm_llama_backend.cpp-327 INFO [llm-backend][llama] decode: kind=decode, n_tokens=1, rc=0, elapsed_ms=99, perf_p_eval_ms=0.000, perf_eval_ms=0.000, perf_n_p_eval=76, perf_n_eval=54
+2026-08-07 04:07:12 llm_llama_backend.cpp-327 INFO [llm-backend][llama] decode: kind=decode, n_tokens=1, rc=0, elapsed_ms=102, perf_p_eval_ms=0.000, perf_eval_ms=0.000, perf_n_p_eval=76, perf_n_eval=55
+2026-08-07 04:07:12 llm_llama_backend.cpp-327 INFO [llm-backend][llama] decode: kind=decode, n_tokens=1, rc=0, elapsed_ms=101, perf_p_eval_ms=0.000, perf_eval_ms=0.000, perf_n_p_eval=76, perf_n_eval=56
+2026-08-07 04:07:12 llm_llama_backend.cpp-327 INFO [llm-backend][llama] decode: kind=decode, n_tokens=1, rc=0, elapsed_ms=100, perf_p_eval_ms=0.000, perf_eval_ms=0.000, perf_n_p_eval=76, perf_n_eval=57
+2026-08-07 04:07:12 llm_llama_backend.cpp-327 INFO [llm-backend][llama] decode: kind=decode, n_tokens=1, rc=0, elapsed_ms=103, perf_p_eval_ms=0.000, perf_eval_ms=0.000, perf_n_p_eval=76, perf_n_eval=58
+2026-08-07 04:07:12 llm_llama_backend.cpp-327 INFO [llm-backend][llama] decode: kind=decode, n_tokens=1, rc=0, elapsed_ms=102, perf_p_eval_ms=0.000, perf_eval_ms=0.000, perf_n_p_eval=76, perf_n_eval=59
+2026-08-07 04:07:12 llm_llama_backend.cpp-327 INFO [llm-backend][llama] decode: kind=decode, n_tokens=1, rc=0, elapsed_ms=104, perf_p_eval_ms=0.000, perf_eval_ms=0.000, perf_n_p_eval=76, perf_n_eval=60
+2026-08-07 04:07:12 llm_llama_backend.cpp-327 INFO [llm-backend][llama] decode: kind=decode, n_tokens=1, rc=0, elapsed_ms=104, perf_p_eval_ms=0.000, perf_eval_ms=0.000, perf_n_p_eval=76, perf_n_eval=61
+2026-08-07 04:07:12 llm_llama_backend.cpp-327 INFO [llm-backend][llama] decode: kind=decode, n_tokens=1, rc=0, elapsed_ms=106, perf_p_eval_ms=0.000, perf_eval_ms=0.000, perf_n_p_eval=76, perf_n_eval=62
+2026-08-07 04:07:13 llm_llama_backend.cpp-327 INFO [llm-backend][llama] decode: kind=decode, n_tokens=1, rc=0, elapsed_ms=105, perf_p_eval_ms=0.000, perf_eval_ms=0.000, perf_n_p_eval=76, perf_n_eval=63
+2026-08-07 04:07:13 llm_llama_backend.cpp-327 INFO [llm-backend][llama] decode: kind=decode, n_tokens=1, rc=0, elapsed_ms=105, perf_p_eval_ms=0.000, perf_eval_ms=0.000, perf_n_p_eval=76, perf_n_eval=64
+2026-08-07 04:07:13 llm_llama_backend.cpp-327 INFO [llm-backend][llama] decode: kind=decode, n_tokens=1, rc=0, elapsed_ms=104, perf_p_eval_ms=0.000, perf_eval_ms=0.000, perf_n_p_eval=76, perf_n_eval=65
+2026-08-07 04:07:13 llm_llama_backend.cpp-327 INFO [llm-backend][llama] decode: kind=decode, n_tokens=1, rc=0, elapsed_ms=109, perf_p_eval_ms=0.000, perf_eval_ms=0.000, perf_n_p_eval=76, perf_n_eval=66
+2026-08-07 04:07:13 llm_llama_backend.cpp-327 INFO [llm-backend][llama] decode: kind=decode, n_tokens=1, rc=0, elapsed_ms=105, perf_p_eval_ms=0.000, perf_eval_ms=0.000, perf_n_p_eval=76, perf_n_eval=67
+2026-08-07 04:07:13 llm_llama_backend.cpp-327 INFO [llm-backend][llama] decode: kind=decode, n_tokens=1, rc=0, elapsed_ms=101, perf_p_eval_ms=0.000, perf_eval_ms=0.000, perf_n_p_eval=76, perf_n_eval=68
+2026-08-07 04:07:13 llm_llama_backend.cpp-327 INFO [llm-backend][llama] decode: kind=decode, n_tokens=1, rc=0, elapsed_ms=102, perf_p_eval_ms=0.000, perf_eval_ms=0.000, perf_n_p_eval=76, perf_n_eval=69
+2026-08-07 04:07:13 llm_llama_backend.cpp-327 INFO [llm-backend][llama] decode: kind=decode, n_tokens=1, rc=0, elapsed_ms=103, perf_p_eval_ms=0.000, perf_eval_ms=0.000, perf_n_p_eval=76, perf_n_eval=70
+2026-08-07 04:07:13 llm_llama_backend.cpp-327 INFO [llm-backend][llama] decode: kind=decode, n_tokens=1, rc=0, elapsed_ms=102, perf_p_eval_ms=0.000, perf_eval_ms=0.000, perf_n_p_eval=76, perf_n_eval=71
+2026-08-07 04:07:14 llm_llama_backend.cpp-327 INFO [llm-backend][llama] decode: kind=decode, n_tokens=1, rc=0, elapsed_ms=101, perf_p_eval_ms=0.000, perf_eval_ms=0.000, perf_n_p_eval=76, perf_n_eval=72
+2026-08-07 04:07:14 llm_agent_service.cpp-868 INFO [inferloop-agent] dispatch requestId=4 to downstream handle=65537 (taskId=1, seq=4)
+2026-08-07 04:07:14 llm_llama_backend.cpp-327 INFO [llm-backend][llama] decode: kind=prefill, n_tokens=25, rc=0, elapsed_ms=416, perf_p_eval_ms=0.000, perf_eval_ms=0.000, perf_n_p_eval=76, perf_n_eval=73
+2026-08-07 04:07:14 llm_llama_backend.cpp-327 INFO [llm-backend][llama] decode: kind=decode, n_tokens=1, rc=0, elapsed_ms=101, perf_p_eval_ms=0.000, perf_eval_ms=0.000, perf_n_p_eval=101, perf_n_eval=73
+2026-08-07 04:07:14 llm_llama_backend.cpp-327 INFO [llm-backend][llama] decode: kind=decode, n_tokens=1, rc=0, elapsed_ms=100, perf_p_eval_ms=0.000, perf_eval_ms=0.000, perf_n_p_eval=101, perf_n_eval=74
+2026-08-07 04:07:14 llm_llama_backend.cpp-327 INFO [llm-backend][llama] decode: kind=decode, n_tokens=1, rc=0, elapsed_ms=102, perf_p_eval_ms=0.000, perf_eval_ms=0.000, perf_n_p_eval=101, perf_n_eval=75
+2026-08-07 04:07:14 llm_llama_backend.cpp-327 INFO [llm-backend][llama] decode: kind=decode, n_tokens=1, rc=0, elapsed_ms=103, perf_p_eval_ms=0.000, perf_eval_ms=0.000, perf_n_p_eval=101, perf_n_eval=76
+2026-08-07 04:07:14 llm_llama_backend.cpp-327 INFO [llm-backend][llama] decode: kind=decode, n_tokens=1, rc=0, elapsed_ms=101, perf_p_eval_ms=0.000, perf_eval_ms=0.000, perf_n_p_eval=101, perf_n_eval=77
+2026-08-07 04:07:15 llm_llama_backend.cpp-327 INFO [llm-backend][llama] decode: kind=decode, n_tokens=1, rc=0, elapsed_ms=99, perf_p_eval_ms=0.000, perf_eval_ms=0.000, perf_n_p_eval=101, perf_n_eval=78
+2026-08-07 04:07:15 llm_llama_backend.cpp-327 INFO [llm-backend][llama] decode: kind=decode, n_tokens=1, rc=0, elapsed_ms=101, perf_p_eval_ms=0.000, perf_eval_ms=0.000, perf_n_p_eval=101, perf_n_eval=79
+2026-08-07 04:07:15 llm_llama_backend.cpp-327 INFO [llm-backend][llama] decode: kind=decode, n_tokens=1, rc=0, elapsed_ms=100, perf_p_eval_ms=0.000, perf_eval_ms=0.000, perf_n_p_eval=101, perf_n_eval=80
+2026-08-07 04:07:15 llm_llama_backend.cpp-327 INFO [llm-backend][llama] decode: kind=decode, n_tokens=1, rc=0, elapsed_ms=100, perf_p_eval_ms=0.000, perf_eval_ms=0.000, perf_n_p_eval=101, perf_n_eval=81
+2026-08-07 04:07:15 llm_llama_backend.cpp-327 INFO [llm-backend][llama] decode: kind=decode, n_tokens=1, rc=0, elapsed_ms=104, perf_p_eval_ms=0.000, perf_eval_ms=0.000, perf_n_p_eval=101, perf_n_eval=82
+2026-08-07 04:07:15 llm_llama_backend.cpp-327 INFO [llm-backend][llama] decode: kind=decode, n_tokens=1, rc=0, elapsed_ms=102, perf_p_eval_ms=0.000, perf_eval_ms=0.000, perf_n_p_eval=101, perf_n_eval=83
+2026-08-07 04:07:15 llm_llama_backend.cpp-327 INFO [llm-backend][llama] decode: kind=decode, n_tokens=1, rc=0, elapsed_ms=100, perf_p_eval_ms=0.000, perf_eval_ms=0.000, perf_n_p_eval=101, perf_n_eval=84
+2026-08-07 04:07:15 llm_llama_backend.cpp-327 INFO [llm-backend][llama] decode: kind=decode, n_tokens=1, rc=0, elapsed_ms=102, perf_p_eval_ms=0.000, perf_eval_ms=0.000, perf_n_p_eval=101, perf_n_eval=85
+2026-08-07 04:07:15 llm_llama_backend.cpp-327 INFO [llm-backend][llama] decode: kind=decode, n_tokens=1, rc=0, elapsed_ms=102, perf_p_eval_ms=0.000, perf_eval_ms=0.000, perf_n_p_eval=101, perf_n_eval=86
+2026-08-07 04:07:15 llm_llama_backend.cpp-327 INFO [llm-backend][llama] decode: kind=decode, n_tokens=1, rc=0, elapsed_ms=100, perf_p_eval_ms=0.000, perf_eval_ms=0.000, perf_n_p_eval=101, perf_n_eval=87
+2026-08-07 04:07:16 llm_llama_backend.cpp-327 INFO [llm-backend][llama] decode: kind=decode, n_tokens=1, rc=0, elapsed_ms=101, perf_p_eval_ms=0.000, perf_eval_ms=0.000, perf_n_p_eval=101, perf_n_eval=88
+2026-08-07 04:07:16 llm_llama_backend.cpp-327 INFO [llm-backend][llama] decode: kind=decode, n_tokens=1, rc=0, elapsed_ms=102, perf_p_eval_ms=0.000, perf_eval_ms=0.000, perf_n_p_eval=101, perf_n_eval=89
+2026-08-07 04:07:16 llm_llama_backend.cpp-327 INFO [llm-backend][llama] decode: kind=decode, n_tokens=1, rc=0, elapsed_ms=100, perf_p_eval_ms=0.000, perf_eval_ms=0.000, perf_n_p_eval=101, perf_n_eval=90
+2026-08-07 04:07:16 llm_llama_backend.cpp-327 INFO [llm-backend][llama] decode: kind=decode, n_tokens=1, rc=0, elapsed_ms=100, perf_p_eval_ms=0.000, perf_eval_ms=0.000, perf_n_p_eval=101, perf_n_eval=91
+2026-08-07 04:07:16 llm_llama_backend.cpp-327 INFO [llm-backend][llama] decode: kind=decode, n_tokens=1, rc=0, elapsed_ms=100, perf_p_eval_ms=0.000, perf_eval_ms=0.000, perf_n_p_eval=101, perf_n_eval=92
+2026-08-07 04:07:16 llm_llama_backend.cpp-327 INFO [llm-backend][llama] decode: kind=decode, n_tokens=1, rc=0, elapsed_ms=100, perf_p_eval_ms=0.000, perf_eval_ms=0.000, perf_n_p_eval=101, perf_n_eval=93
+2026-08-07 04:07:16 llm_llama_backend.cpp-327 INFO [llm-backend][llama] decode: kind=decode, n_tokens=1, rc=0, elapsed_ms=99, perf_p_eval_ms=0.000, perf_eval_ms=0.000, perf_n_p_eval=101, perf_n_eval=94
+2026-08-07 04:07:16 llm_llama_backend.cpp-327 INFO [llm-backend][llama] decode: kind=decode, n_tokens=1, rc=0, elapsed_ms=100, perf_p_eval_ms=0.000, perf_eval_ms=0.000, perf_n_p_eval=101, perf_n_eval=95
+2026-08-07 04:07:16 llm_llama_backend.cpp-327 INFO [llm-backend][llama] decode: kind=decode, n_tokens=1, rc=0, elapsed_ms=101, perf_p_eval_ms=0.000, perf_eval_ms=0.000, perf_n_p_eval=101, perf_n_eval=96
+2026-08-07 04:07:16 llm_llama_backend.cpp-327 INFO [llm-backend][llama] decode: kind=decode, n_tokens=1, rc=0, elapsed_ms=100, perf_p_eval_ms=0.000, perf_eval_ms=0.000, perf_n_p_eval=101, perf_n_eval=97

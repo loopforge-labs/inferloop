@@ -1,0 +1,51 @@
+{
+  "engine": "ollama",
+  "model": "qwen2.5-7b-q4km",
+  "prompt": "Explain in one sentence why deterministic memory limits matter for edge AI.",
+  "max_tokens": 32,
+  "warmup_runs": 1,
+  "measured_runs": 3,
+  "ttft_ms_median": 476.321049,
+  "decode_tokens_per_sec_median": 9.87280233035188,
+  "runs": [
+    {
+      "ttft_ms": 502.884667,
+      "wall_ms": 2932.810401,
+      "completion_tokens": 24,
+      "decode_tokens_per_sec": 9.87280233035188,
+      "engine_eval_count": 25,
+      "engine_decode_tokens_per_sec": 10.282194397500103,
+      "prompt_eval_count": 25,
+      "prompt_eval_duration_ns": 483306648,
+      "eval_duration_ns": 2431387604,
+      "load_duration_ns": 17261696,
+      "response": "Deterministic memory limits are crucial for edge AI because they ensure consistent performance and prevent crashes due to unexpected memory usage fluctuations."
+    },
+    {
+      "ttft_ms": 476.321049,
+      "wall_ms": 2909.216351,
+      "completion_tokens": 24,
+      "decode_tokens_per_sec": 9.860861004662832,
+      "engine_eval_count": 25,
+      "engine_decode_tokens_per_sec": 10.268360652471827,
+      "prompt_eval_count": 25,
+      "prompt_eval_duration_ns": 455518744,
+      "eval_duration_ns": 2434663219,
+      "load_duration_ns": 18210995,
+      "response": "Deterministic memory limits are crucial for edge AI because they ensure consistent performance and prevent crashes due to unexpected memory usage fluctuations."
+    },
+    {
+      "ttft_ms": 471.855055,
+      "wall_ms": 2997.83831,
+      "completion_tokens": 25,
+      "decode_tokens_per_sec": 9.894591641316383,
+      "engine_eval_count": 26,
+      "engine_decode_tokens_per_sec": 10.287398359505143,
+      "prompt_eval_count": 25,
+      "prompt_eval_duration_ns": 451868281,
+      "eval_duration_ns": 2527363974,
+      "load_duration_ns": 17323953,
+      "response": "Deterministic memory limits are crucial for edge AI because they ensure consistent performance and prevent runtime failures due to unexpected memory usage spikes."
+    }
+  ]
+}

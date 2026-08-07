@@ -1,0 +1,58 @@
+inferloop_agent_server:
+  listen_ip: "0.0.0.0"
+  listen_port: 5999
+  type: tcp
+
+inferloop_agent_downstream:
+  server_ip: "127.0.0.1"
+  server_port: 6001
+  server_list: ""
+  type: tcp
+
+inferloop_agent_credit:
+  disable_credit: 0
+  server_queue_high_watermark: 0
+  max_queue_wait_sec: 30
+  req_cache_capacity: 80
+  req_cache_resume_threshold: 50
+  itl_min_threshold_us: 0
+  itl_max_threshold_us: 0
+  itl_p_max: 80
+
+inferloop_openai_gateway:
+  listen_ip: "0.0.0.0"
+  listen_port: 8080
+  enable_https: 0
+  https_port: 8443
+  cert_file: ""
+  key_file: ""
+  ca_file: ""
+  model_name: "inferloop-default"
+
+log_common:
+  log_archive_switch: 0
+  log_create_log_period: 1
+  log_create_log_period_switch: 1
+  log_suppression_duration_sec: 60
+
+log:
+  - name: run_log
+    max_file_size: 1048576
+    max_backup_number: 10
+    log_level: 3
+  - name: inf_log
+    max_file_size: 1048576
+    max_backup_number: 10
+    log_level: 3
+  - name: stat_log
+    max_file_size: 1048576
+    max_backup_number: 10
+    log_level: 3
+
+sys_param:
+  service_container_num: 1
+  garbage_reclaim_interval: 60
+  task_stack_size: 8
+  epoll_batch_size: 256
+  message_queue_size: 8192
+  max_fds: 10240

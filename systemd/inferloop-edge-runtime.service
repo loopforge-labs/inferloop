@@ -1,0 +1,18 @@
+[Unit]
+Description=InferLoop Edge Runtime (CPU Experience Edition)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/opt/inferloop-edge-runtime/run.sh serve
+Environment=INFERLOOP_WORK_ROOT=/var/lib/inferloop-edge-runtime
+Environment=OPENBLAS_NUM_THREADS=1
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+StateDirectory=inferloop-edge-runtime
+
+[Install]
+WantedBy=multi-user.target

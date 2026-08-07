@@ -1,0 +1,13 @@
+InferLoop Edge Runtime
+======================
+
+Copyright (c) 2026 InferLoop. All rights reserved.
+
+InferLoop, InferLoop Edge Runtime and related marks are trademarks or
+registered trademarks of InferLoop.
+
+This distribution is closed source. Third-party components and their licenses
+are listed in THIRD_PARTY_NOTICES.md. Model weights, when included, are subject
+to their original model licenses (Qwen2.5 series: Apache License 2.0); the
+source repository does not bundle weights - fetch them with the provided
+download scripts.

@@ -1,0 +1,121 @@
+Test project ./out/linux-release-cpu-llama
+      Start 11: LlmServingLayeredArchitectureTests
+ 1/49 Test #11: LlmServingLayeredArchitectureTests .................................   Passed    0.84 sec
+      Start 13: LlmGpuServingQwen2NativeEngineLayering
+ 2/49 Test #13: LlmGpuServingQwen2NativeEngineLayering .............................   Passed    0.00 sec
+      Start 14: LlmEngineOpsProviderLayout
+ 3/49 Test #14: LlmEngineOpsProviderLayout .........................................   Passed    0.00 sec
+      Start 15: LlmServingCompositionTargetLayout
+ 4/49 Test #15: LlmServingCompositionTargetLayout ..................................   Passed    0.00 sec
+      Start 16: LlmGpuServingJetsonProfilingHarnessTests
+ 5/49 Test #16: LlmGpuServingJetsonProfilingHarnessTests ...........................   Passed    0.10 sec
+      Start 17: LlmModelProviderSelectionLLAMA_ALL
+ 6/49 Test #17: LlmModelProviderSelectionLLAMA_ALL .................................   Passed    0.00 sec
+      Start 18: LlmModelProviderSelectionTRTLLM_ALL
+ 7/49 Test #18: LlmModelProviderSelectionTRTLLM_ALL ................................   Passed    0.00 sec
+      Start 19: LlmModelProviderSelectionAUTO_ALL
+ 8/49 Test #19: LlmModelProviderSelectionAUTO_ALL ..................................   Passed    0.00 sec
+      Start 20: LlmModelProviderSelectionQWEN2_CPU
+ 9/49 Test #20: LlmModelProviderSelectionQWEN2_CPU .................................   Passed    0.00 sec
+      Start 21: LlmModelProviderSelectionQWEN2_CUDA
+10/49 Test #21: LlmModelProviderSelectionQWEN2_CUDA ................................   Passed    0.00 sec
+      Start 22: LlmModelProviderSelectionQWEN35_CUDA
+11/49 Test #22: LlmModelProviderSelectionQWEN35_CUDA ...............................   Passed    0.00 sec
+      Start 23: LlmModelProviderSelectionQWEN35_CUDA_SERVER
+12/49 Test #23: LlmModelProviderSelectionQWEN35_CUDA_SERVER ........................   Passed    0.00 sec
+      Start 24: LlmModelProviderSelectionQWEN35_CUDA_QUALIFICATION
+13/49 Test #24: LlmModelProviderSelectionQWEN35_CUDA_QUALIFICATION .................   Passed    0.00 sec
+      Start 25: LlmModelProviderSelectionQWEN2_ASCEND
+14/49 Test #25: LlmModelProviderSelectionQWEN2_ASCEND ..............................   Passed    0.00 sec
+      Start 26: LlmModelProviderSelectionQWEN2_DCU
+15/49 Test #26: LlmModelProviderSelectionQWEN2_DCU .................................   Passed    0.00 sec
+      Start 27: LlmModelProviderSelectionQWEN3_CUDA_SERVER
+16/49 Test #27: LlmModelProviderSelectionQWEN3_CUDA_SERVER .........................   Passed    0.00 sec
+      Start 28: LlmModelProviderSelectionQWEN35_SOURCES
+17/49 Test #28: LlmModelProviderSelectionQWEN35_SOURCES ............................   Passed    0.00 sec
+      Start 29: LlmModelProviderSelectionQWEN3_SOURCES
+18/49 Test #29: LlmModelProviderSelectionQWEN3_SOURCES .............................   Passed    0.00 sec
+      Start 30: LlmModelProviderSelectionQWEN2_SOURCES
+19/49 Test #30: LlmModelProviderSelectionQWEN2_SOURCES .............................   Passed    0.00 sec
+      Start 31: LlmModelProviderSelectionPROVIDER_CUDA_SOURCES
+20/49 Test #31: LlmModelProviderSelectionPROVIDER_CUDA_SOURCES .....................   Passed    0.00 sec
+      Start 32: LlmModelProviderSelectionPROVIDER_CUDA_SPLIT_SOURCES
+21/49 Test #32: LlmModelProviderSelectionPROVIDER_CUDA_SPLIT_SOURCES ...............   Passed    0.00 sec
+      Start 33: LlmModelProviderSelectionPROVIDER_NONCUDA_EXCLUDES_CUDA
+22/49 Test #33: LlmModelProviderSelectionPROVIDER_NONCUDA_EXCLUDES_CUDA ............   Passed    0.00 sec
+      Start 34: LlmModelProviderSelectionRejectsLLAMA_SERVER
+23/49 Test #34: LlmModelProviderSelectionRejectsLLAMA_SERVER .......................   Passed    0.00 sec
+      Start 35: LlmModelProviderSelectionRejectsTRTLLM_SERVER
+24/49 Test #35: LlmModelProviderSelectionRejectsTRTLLM_SERVER ......................   Passed    0.00 sec
+      Start 36: LlmModelProviderSelectionRejectsAUTO_SERVER
+25/49 Test #36: LlmModelProviderSelectionRejectsAUTO_SERVER ........................   Passed    0.00 sec
+      Start 37: LlmModelProviderSelectionRejectsQWEN35_CPU
+26/49 Test #37: LlmModelProviderSelectionRejectsQWEN35_CPU .........................   Passed    0.00 sec
+      Start 38: LlmModelProviderSelectionRejectsQWEN3_CPU
+27/49 Test #38: LlmModelProviderSelectionRejectsQWEN3_CPU ..........................   Passed    0.00 sec
+      Start 39: LlmModelProviderSelectionRejectsDEEPSEEK_CPU
+28/49 Test #39: LlmModelProviderSelectionRejectsDEEPSEEK_CPU .......................   Passed    0.00 sec
+      Start 40: LlmModelProviderSelectionRejectsAUTO_CPU
+29/49 Test #40: LlmModelProviderSelectionRejectsAUTO_CPU ...........................   Passed    0.00 sec
+      Start 41: LlmModelProviderSelectionRejectsQWEN2_CPU_SERVER
+30/49 Test #41: LlmModelProviderSelectionRejectsQWEN2_CPU_SERVER ...................   Passed    0.00 sec
+      Start 42: LlmModelProviderSelectionRejectsSERVER_MONITOR_OFF
+31/49 Test #42: LlmModelProviderSelectionRejectsSERVER_MONITOR_OFF .................   Passed    0.00 sec
+      Start 43: LlmModelProviderSelectionRejectsSERVER_HTTP2_OFF
+32/49 Test #43: LlmModelProviderSelectionRejectsSERVER_HTTP2_OFF ...................   Passed    0.00 sec
+      Start 44: LlmModelProviderSelectionRejectsAGENT_MONITOR_OFF
+33/49 Test #44: LlmModelProviderSelectionRejectsAGENT_MONITOR_OFF ..................   Passed    0.00 sec
+      Start 45: LlmModelProviderSelectionRejectsAGENT_HTTP2_OFF
+34/49 Test #45: LlmModelProviderSelectionRejectsAGENT_HTTP2_OFF ....................   Passed    0.00 sec
+      Start 46: LlmModelProviderSelectionRejectsSERVER_RTSP_ON
+35/49 Test #46: LlmModelProviderSelectionRejectsSERVER_RTSP_ON .....................   Passed    0.00 sec
+      Start 47: LlmModelProviderSelectionRejectsAGENT_RTSP_ON
+36/49 Test #47: LlmModelProviderSelectionRejectsAGENT_RTSP_ON ......................   Passed    0.00 sec
+      Start 48: LlmModelProviderSelectionRejectsSTALE_LINEINFO_CACHE
+37/49 Test #48: LlmModelProviderSelectionRejectsSTALE_LINEINFO_CACHE ...............   Passed    0.00 sec
+      Start 49: LlmModelProviderSelectionRejectsCUDA_SERVER_NO_ARCH
+38/49 Test #49: LlmModelProviderSelectionRejectsCUDA_SERVER_NO_ARCH ................   Passed    0.00 sec
+      Start 50: LlmModelProviderSelectionRejectsDCU_NO_ARCH
+39/49 Test #50: LlmModelProviderSelectionRejectsDCU_NO_ARCH ........................   Passed    0.00 sec
+      Start 51: LlmModelProviderSelectionRejectsQWEN3_ASCEND
+40/49 Test #51: LlmModelProviderSelectionRejectsQWEN3_ASCEND .......................   Passed    0.00 sec
+      Start 52: LlmModelProviderSelectionRejectsQWEN2_CUDA_SERVER
+41/49 Test #52: LlmModelProviderSelectionRejectsQWEN2_CUDA_SERVER ..................   Passed    0.00 sec
+      Start 53: LlmModelProviderSelectionRejectsQWEN2_ASCEND_SERVER
+42/49 Test #53: LlmModelProviderSelectionRejectsQWEN2_ASCEND_SERVER ................   Passed    0.00 sec
+      Start 54: LlmModelProviderSelectionRejectsQWEN2_DCU_SERVER
+43/49 Test #54: LlmModelProviderSelectionRejectsQWEN2_DCU_SERVER ...................   Passed    0.00 sec
+      Start 55: LlmModelProviderSelectionRejectsQWEN35_QUALIFICATION_TESTING_OFF
+44/49 Test #55: LlmModelProviderSelectionRejectsQWEN35_QUALIFICATION_TESTING_OFF ...   Passed    0.00 sec
+      Start 56: LlmModelProviderSelectionRejectsQWEN35_QUALIFICATION_METRICS_ON
+45/49 Test #56: LlmModelProviderSelectionRejectsQWEN35_QUALIFICATION_METRICS_ON ....   Passed    0.00 sec
+      Start 57: LlmModelProviderSelectionRejectsQWEN35_QUALIFICATION_NOT_RELEASE
+46/49 Test #57: LlmModelProviderSelectionRejectsQWEN35_QUALIFICATION_NOT_RELEASE ...   Passed    0.00 sec
+      Start 58: LlmModelProviderSelectionRejectsDEEPSEEK_UNIMPLEMENTED
+47/49 Test #58: LlmModelProviderSelectionRejectsDEEPSEEK_UNIMPLEMENTED .............   Passed    0.00 sec
+      Start 59: LlmCompiledModelProviderGuardTests
+48/49 Test #59: LlmCompiledModelProviderGuardTests .................................   Passed    0.00 sec
+      Start 60: LlmDirectModelProviderBindingTests
+49/49 Test #60: LlmDirectModelProviderBindingTests .................................   Passed    0.00 sec
+
+100% tests passed, 0 tests failed out of 49
+
+Label Time Summary:
+architecture      =   0.85 sec*proc (4 tests)
+cmake             =   0.10 sec*proc (42 tests)
+composition       =   0.00 sec*proc (1 test)
+dependency        =   0.84 sec*proc (1 test)
+direct            =   0.00 sec*proc (1 test)
+jetson            =   0.10 sec*proc (1 test)
+llm-serving       =   1.06 sec*proc (49 tests)
+model-provider    =   0.11 sec*proc (44 tests)
+native-engine     =   0.01 sec*proc (2 tests)
+ops               =   0.00 sec*proc (1 test)
+profiling         =   0.10 sec*proc (1 test)
+qwen2             =   0.00 sec*proc (1 test)
+registry          =   0.00 sec*proc (1 test)
+security          =   0.10 sec*proc (1 test)
+unified           =   0.00 sec*proc (1 test)
+unit              =   1.05 sec*proc (46 tests)
+
+Total Test time (real) =   1.07 sec

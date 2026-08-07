@@ -1,0 +1,65 @@
+inferloop_server:
+  listen_ip: "0.0.0.0"
+  listen_port: 6001
+  type: tcp
+
+inferloop_deploy:
+  gpu_count: 1
+
+inferloop:
+  # mock mode: empty model_path = no GPU/model required, synthetic tokens
+  backend: "llama"
+  model_path: ""
+  n_ctx: 0
+  n_batch: 32768
+  n_ubatch: 512
+  max_sequences: 8
+  max_cached_jobs: 8
+  kv_bytes_per_token: 65536
+  kv_safety_margin_mb: 0
+  n_threads: 0
+  n_threads_batch: 0
+  flash_attn: 1
+  offload_kqv: 1
+  n_gpu_layers: 0
+  trt_num_layers: 0
+  trt_num_kv_heads: 0
+  trt_head_dim: 0
+  trt_vocab_size: 0
+  trt_tokens_per_block: 64
+  trt_kv_elem_bytes: 2
+  trt_max_tokens: 0
+  # eog_token: -1 disables EOG-triggered early completion (required in mock mode)
+  eog_token: -1
+
+log_common:
+  log_archive_switch: 0
+  log_create_log_period: 1
+  log_create_log_period_switch: 1
+  log_suppression_duration_sec: 60
+
+log:
+  - name: run_log
+    max_file_size: 1048576
+    max_backup_number: 10
+    log_level: 3
+  - name: inf_log
+    max_file_size: 1048576
+    max_backup_number: 10
+    log_level: 3
+  - name: stat_log
+    max_file_size: 1048576
+    max_backup_number: 10
+    log_level: 3
+
+monitor:
+  heartbeat_interval_sec: 10
+  max_missed_heartbeats: 6
+
+sys_param:
+  service_container_num: 2
+  garbage_reclaim_interval: 60
+  task_stack_size: 8
+  epoll_batch_size: 256
+  message_queue_size: 8192
+  max_fds: 10240
