@@ -37,7 +37,7 @@ RUN mkdir -p ./lib ./bin ./plugin ./work \
                   ./bin/inferloop_edge ./plugin/*.so \
                   ./test_inferloop_agent_services \
     && chmod 0755 ./work ./models ./models/qwen \
-    && ldconfig
+    && ldconfig -n ./lib
 
 ENV LD_LIBRARY_PATH=/opt/inferloop-edge-runtime/lib:/opt/inferloop-edge-runtime/plugin
 # Do not pin OMP_NUM_THREADS=1: the LLAMA backend uses llama.cpp n_threads /
