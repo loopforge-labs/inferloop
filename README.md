@@ -10,3 +10,7 @@ This branch contains binary distribution assets only. It does not contain worksh
   SHA-256: 37263FD7246F7CDB58C140F22E7C36B1584D0D2BF8959E3F040FBE58411DA95B
 
 The HarmonyOS package uses existing local debug signing material and targets the matching x86_64 emulator.
+
+## Android
+
+- [Nexora Connect Android x64 Release 20261221](android/Nexora-Connect-Android-x64-Release-20261221.apk)
