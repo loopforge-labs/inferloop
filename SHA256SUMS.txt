@@ -1,3 +1,4 @@
 4194C0AF40B00DF0651B3F10DBA2A29D24D7DE5963C3EE4D49BD479CDBAE69E8  harmony/Nexora-Connect-HarmonyOS-x86_64-Release-20261222-signed.hap
-4e7d5bbe614695a6d5e26bd1fad8d83fc52db0cb6cbfc88b43c46c2cb082b64d  android/Nexora-Connect-Android-x64-Release-20261221.apk
+9ce062d6f6cc8998ae83a1af2c88d060e62977094dbe7a6220bf2ded8472e121  android/Nexora-Connect-Android-arm64-Release-0.2.47.apk
+1a843323b14538777273fe0f0bc3b61cb2203a57c4e81b41f697e991001c5abb  android/Nexora-Connect-Android-x86_64-Release-0.2.47.apk
 7EF9487C96444C7A8B818A5A5FB8E04A6D0F7DAB20930521C83A5B6738EC8DD0  windows/Nexora-Connect-Windows-x64-Release-20261222.zip
