@@ -4,6 +4,13 @@ This branch contains binary distribution assets only. It does not contain worksh
 
 $17EF9487C96444C7A8B818A5A5FB8E04A6D0F7DAB20930521C83A5B6738EC8DD0
 
+## HarmonyOS
+
+- [ARM64 Release 未签名 HAP · 2026-12-23](https://github.com/loopforge-labs/inferloop/raw/downloads/20261221-nexora-connect/harmony/Nexora-Connect-HarmonyOS-arm64-Release-20261223-unsigned.hap)
+  - SHA-256: `56ADBD7C9D4C24D97E124E1689A3108257ECFE1111298E3FE6B513ED3C1F9348`
+
+此包尚未签名，无法直接安装到手机。请使用匹配 `com.armoniax.chat.harmony` 和目标设备的证书与 Profile 完成签名。
+
 ## Android
 
 Nexora Connect 0.2.47 (20047) · Android 12+ · 2026-12-22
